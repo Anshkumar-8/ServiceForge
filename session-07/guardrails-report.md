@@ -60,11 +60,11 @@ Is adding a `confirmed` input acceptable given the Day 6 tool surface was fixed?
 ## 7. AI-use log
 | # | Prompt (short) | Returned | What I changed or rejected |
 |---|---|---|---|
-| 1 | Read the Day 7 material, build a gap table for mcp-server | 5-row gap table | |
-| 2 | Implement scope limits, confirmation, sanitization, budget | 5 modules plus 36 tests | Kept `customerName` unmasked |
-| 3 | Run an attack test before vs after | 10 attacks, table above | |
-
-(Fill in what you changed or rejected, in your own words.)
+| 1 | Read the Day 7 material, build a gap table for mcp-server | 5-row gap table | I kept the review focused on controls the server can enforce, rather than treating tool descriptions as security boundaries. I also kept the customer name visible because dispatchers need it to identify jobs; contact details and card-like numbers are still redacted. |
+| 2 | Implement scope limits, confirmation, sanitization, budget | 5 modules plus 36 tests | I made read-only access the default and kept write tools out of that scope. I added a confirmation requirement to the two write tools, but I would not describe the model-supplied flag as proof that a human approved the action. The shared wrapper applies the call budget and output sanitization to every tool. |
+| 3 | Run an attack test before vs after | 10 attacks, table above | I kept the excessive-quantity case as a control because the backend already rejected it; crediting that as a new guardrail would overstate the change. I also limited the result to the scripted tests: they show the server's behavior, not how a live model will respond. |
 
 ## 8. Reflection
-(Write this yourself: what surprised you, which guardrail mattered most, what you would do differently.)
+What stood out was how much stronger the protections are when they are enforced in the server rather than left in tool descriptions. Before the changes, the write tools were available by default and a burst of calls could all reach the backend; after them, the default is read-only and the server stops calls at its configured limit. The quantity attack was a useful reminder to distinguish an existing backend defense from something this work actually added.
+
+The most important guardrail is the write boundary: read-only by default, with a confirmation check before either write tool can reach the backend. It reduces risk, but it is not complete human approval because the model supplies `confirmed: true`. I would harden that next with host-side approval or a one-time token provided by the dispatcher. I would also add filtering to `get_jobs` so the server returns only the jobs needed for a question, then test the guardrails against cases beyond the scripted phrase list.
