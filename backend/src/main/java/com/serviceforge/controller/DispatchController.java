@@ -6,6 +6,7 @@ import com.serviceforge.service.InvalidBookingException;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -86,6 +87,32 @@ public class DispatchController {
             return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
         } catch (IllegalStateException e) {
             return ResponseEntity.status(409).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    @GetMapping("/api/reservations")
+    public ResponseEntity<?> listReservations(@RequestParam(required = false) String sku,
+                                              @RequestParam(required = false) Long jobId) {
+        try {
+            return ResponseEntity.ok(partService.listReservations(sku, jobId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    /** Id is taken as a string so a non-numeric id yields our ApiError 400 rather than a framework error. */
+    @DeleteMapping("/api/reservations/{id}")
+    public ResponseEntity<?> releaseReservation(@PathVariable String id) {
+        Long reservationId;
+        try {
+            reservationId = Long.valueOf(id);
+        } catch (NumberFormatException e) {
+            return ResponseEntity.status(400).body(new ApiError("reservation id must be a number, got '" + id + "'"));
+        }
+        try {
+            return ResponseEntity.ok(partService.release(reservationId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
         }
     }
 }

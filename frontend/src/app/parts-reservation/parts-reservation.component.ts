@@ -23,6 +23,7 @@ export class PartsReservationComponent implements OnInit {
 
   ngOnInit(): void {
     this.loadParts();
+    this.loadReservations();
   }
 
   loadParts(): void {
@@ -40,11 +41,37 @@ export class PartsReservationComponent implements OnInit {
     this.clearMessages();
     this.partsService.reserve(this.sku, this.jobId, this.quantity).subscribe({
       next: reservation => {
-        this.reservations.push(reservation);
         this.infoMessage = `Reserved ${reservation.quantity} x ${reservation.sku} for job ${reservation.jobId}.`;
         this.loadParts();
+        this.loadReservations();
       },
       error: err => this.showError(err, 'Could not reserve this part.')
+    });
+  }
+
+  loadReservations(): void {
+    this.partsService.getReservations().subscribe({
+      next: reservations => this.reservations = reservations,
+      error: err => this.showError(err, 'Could not load reservations.')
+    });
+  }
+
+  release(reservation: PartReservation): void {
+    if (!confirm(`Release reservation ${reservation.id} (${reservation.quantity} x ${reservation.sku} for job ${reservation.jobId})?`)) {
+      return;
+    }
+    this.clearMessages();
+    this.partsService.release(reservation.id).subscribe({
+      next: released => {
+        this.infoMessage = `Released ${released.quantity} x ${released.sku} (reservation ${released.id}).`;
+        this.loadParts();
+        this.loadReservations();
+      },
+      error: err => {
+        this.showError(err, 'Could not release this reservation.');
+        this.loadParts();
+        this.loadReservations();
+      }
     });
   }
 

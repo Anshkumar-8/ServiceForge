@@ -18,4 +18,12 @@ export class PartsService {
   reserve(sku: string, jobId: number, quantity: number): Observable<PartReservation> {
     return this.http.post<PartReservation>(`${this.baseUrl}/parts/${encodeURIComponent(sku)}/reservations`, { jobId, quantity });
   }
+
+  getReservations(): Observable<PartReservation[]> {
+    return this.http.get<PartReservation[]>(`${this.baseUrl}/reservations`);
+  }
+
+  release(id: number): Observable<PartReservation> {
+    return this.http.delete<PartReservation>(`${this.baseUrl}/reservations/${id}`);
+  }
 }

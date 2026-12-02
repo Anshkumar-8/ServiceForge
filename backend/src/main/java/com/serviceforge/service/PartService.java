@@ -70,6 +70,33 @@ public class PartService {
         }
     }
 
+    /** Removes a reservation (whole quantity); availability is derived, so stock is restored. Unknown id -> 404. */
+    public PartReservation release(Long id) {
+        synchronized (lock) {
+            for (java.util.Iterator<PartReservation> it = reservations.iterator(); it.hasNext(); ) {
+                PartReservation r = it.next();
+                if (r.getId().equals(id)) {
+                    it.remove();
+                    return r;
+                }
+            }
+            throw new IllegalArgumentException("No reservation with id " + id);
+        }
+    }
+
+    /** Current reservations in creation order, optionally filtered by sku and/or jobId. Unknown sku -> 404. */
+    public List<PartReservation> listReservations(String sku, Long jobId) {
+        synchronized (lock) {
+            if (sku != null) {
+                findPart(sku);
+            }
+            return reservations.stream()
+                    .filter(r -> sku == null || r.getSku().equals(sku))
+                    .filter(r -> jobId == null || r.getJobId().equals(jobId))
+                    .collect(Collectors.toList());
+        }
+    }
+
     private Part findPart(String sku) {
         return dataStore.findPartBySku(sku).orElseThrow(() -> new IllegalArgumentException(
                 "unknown sku '" + sku + "'; known skus are "
