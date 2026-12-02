@@ -80,7 +80,7 @@ public class DispatchController {
         try {
             Long jobId = body.get("jobId") instanceof Number ? ((Number) body.get("jobId")).longValue() : null;
             Integer quantity = body.get("quantity") instanceof Number ? ((Number) body.get("quantity")).intValue() : null;
-            return ResponseEntity.status(201).body(partService.reserve(sku, jobId, quantity));
+            return ResponseEntity.status(201).body(partService.reserve(sku, jobId, quantity, true));
         } catch (InvalidBookingException e) {
             return ResponseEntity.status(400).body(new ApiError(e.getMessage()));
         } catch (IllegalArgumentException e) {
