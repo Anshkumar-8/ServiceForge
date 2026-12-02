@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsc",
     "start": "node dist/index.js",
-    "test": "npm run build && node --test dist/client.test.js"
+    "test": "npm run build && node --test dist/client.test.js dist/scope.test.js dist/confirm.test.js dist/sanitize.test.js dist/budget.test.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "1.32.2",

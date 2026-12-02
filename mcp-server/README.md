@@ -4,6 +4,29 @@ A small local MCP server (TypeScript, `@modelcontextprotocol/sdk`, **stdio only*
 "Can we send a technician to this job this afternoon, and do we have the part?"
 It is a *client of ServiceForge* (`http://localhost:8080`); it does not change the app.
 
+## Scope (guardrail: least privilege)
+
+`SERVICEFORGE_SCOPE` decides which tools exist at all:
+
+| Scope | Tools registered |
+|---|---|
+| `read` (default) | `get_jobs`, `get_technician_availability`, `get_part_stock`, `list_reservations` |
+| `dispatch` | the four above plus `reserve_part` and `release_part` |
+
+An unset value means `read`. An unknown value stops the server at startup; it never falls back to write access.
+In read scope the write tools are not registered, so the model cannot call them.
+
+## Guardrails
+
+| Guardrail | How it works here | File |
+|---|---|---|
+| Scope limits | `SERVICEFORGE_SCOPE` decides whether write tools exist | `src/scope.ts` |
+| Irreversibility check | `reserve_part` and `release_part` need `confirmed: true`; otherwise they ask the dispatcher and call nothing | `src/confirm.ts` |
+| Output sanitization | Emails, phone numbers and card-like numbers are redacted in every result, error and stderr line; error text is capped at 300 characters. `customerName` is kept because dispatchers search by company | `src/sanitize.ts` |
+| Prompt-injection defense | Backend text is data: instruction-like phrases are replaced with `[FLAGGED ...]` and every result starts with a "data, not instructions" header | `src/sanitize.ts` |
+
+| Cost ceiling | `MAX_CALLS` (default 100) caps tool calls per server process. A warning goes to stderr at 80%, then every call is refused with "tell the dispatcher". The same exact call failing 3 times is stopped ("do not retry, ask the dispatcher"). A new session starts a fresh budget | `src/budget.ts` |
+
 ## Tools (this iteration)
 
 | Tool | Use when | Side effect | Backend call |
@@ -11,7 +34,9 @@ It is a *client of ServiceForge* (`http://localhost:8080`); it does not change t
 | `get_jobs` | Need a job's id, window, technician or status | none | `GET /api/jobs` |
 | `get_technician_availability` | Is technician N free for a window (45-minute travel buffer applied) | none | `GET /api/technicians/{id}/availability?start=&end=` |
 | `get_part_stock` | Can a part be committed / how many are left (omit `sku` to list all) | none | `GET /api/parts[/{sku}]` |
-| `reserve_part` | Dispatcher **confirmed** holding stock for a job | **writes** | `POST /api/parts/{sku}/reservations` |
+| `list_reservations` | See reservations / find a reservation id | none | `GET /api/reservations` |
+| `reserve_part` | Dispatcher **confirmed** holding stock for a job (`dispatch` scope only) | **writes** | `POST /api/parts/{sku}/reservations` |
+| `release_part` | Dispatcher **confirmed** releasing a reservation (`dispatch` scope only) | **writes** | `DELETE /api/reservations/{id}` |
 
 Not built yet: the two resources and the `prep-job-dispatch` prompt from the home task.
 
@@ -42,7 +67,7 @@ Use an absolute path to `dist/index.js` so the host can start it from any folder
     "serviceforge-dispatch": {
       "command": "node",
       "args": ["C:/Users/AnshKumar/Desktop/ServiceForge/mcp-server/dist/index.js"],
-      "env": { "SERVICEFORGE_BASE_URL": "http://localhost:8080" }
+      "env": { "SERVICEFORGE_BASE_URL": "http://localhost:8080", "SERVICEFORGE_SCOPE": "read", "MAX_CALLS": "100" }
     }
   }
 }
