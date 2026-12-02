@@ -84,6 +84,21 @@ public class TechnicianAvailabilityService {
         return dataStore.save(job);
     }
 
+    /**
+     * Read-only check used by the MCP dispatcher: true when no non-cancelled job of this technician
+     * overlaps [start, end] once the travel buffer is applied. Same rule as bookJob, without booking.
+     */
+    public boolean isAvailable(Long technicianId, LocalDateTime startTime, LocalDateTime endTime) {
+        if (!endTime.isAfter(startTime)) {
+            throw new InvalidBookingException("End time " + endTime + " must be after start time " + startTime);
+        }
+        dataStore.findTechnician(technicianId)
+                .orElseThrow(() -> new IllegalArgumentException("No technician with id " + technicianId));
+        return dataStore.getJobsForTechnician(technicianId).stream()
+                .filter(existing -> existing.getStatus() != JobStatus.CANCELLED)
+                .noneMatch(existing -> overlapsWithBuffer(existing, startTime, endTime));
+    }
+
     private boolean overlapsWithBuffer(Job existing, LocalDateTime newStart, LocalDateTime newEnd) {
         Duration buffer = Duration.ofMinutes(TRAVEL_BUFFER_MINUTES);
         return newStart.isBefore(existing.getEndTime().plus(buffer))
