@@ -6,7 +6,7 @@ The above import brings in the tool-agnostic project rules. Everything below is 
 
 ## Subagents
 
-This repo defines five subagents under `.claude/agents/`. The three pipeline steps in `pipeline/orchestration.md` are `ba-agent`, `developer-agent` and `tester-agent`; the design steps are `design-agent` and `design-review-agent`.
+This repo defines six subagents under `.claude/agents/`. The pipeline steps in `pipeline/orchestration.md` are `ba-agent`, `developer-agent`, `tester-agent` and, before any PR, `review-agent`; the design steps are `design-agent` and `design-review-agent`.
 
 - `ba-agent` — turns a feature intent into a committed spec under `pipeline/features/`.
 - `design-agent` — drafts an ADR from a committed spec.
@@ -14,7 +14,13 @@ This repo defines five subagents under `.claude/agents/`. The three pipeline ste
 - `developer-agent` — implements a committed spec into working code, loading the relevant skills and rules.
 - `tester-agent` — writes and runs tests against a spec's Definition of Done (and a feature's `test-plan.md` when one exists).
 
+- `review-agent` — read-only reviewer. Loads `.claude/rules/review-checklist-rule.md` by path, re-reads the spec, and returns a Pass / Fail / Needs Human Decision report ending in Ship or No-Ship. Invoke it explicitly; it is never auto-delegated.
+
 "Develop this feature: <intent>" goes through `pipeline/orchestration.md`, not straight to code.
+
+## Code-review standard
+
+The project's code-review standard is **`.claude/rules/review-checklist-rule.md`** (five areas: AC verification, quality, security, compliance, design alignment). Any review of generated code is judged against that file and nothing else. Reports go to `docs/reviews/<story-id>-review.md`. A `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks writes that contain a secret; its log is the evidence for checklist item SEC-3.1.
 
 ## Skills
 

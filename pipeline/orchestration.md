@@ -10,7 +10,7 @@ Anyone — human or agent — can kick this off with a single instruction:
 
 That one line is the only input. Everything else below is how it gets turned into a shipped feature.
 
-## The three steps
+## The steps (three build steps, then review)
 
 ### 1 — BA (turns intent into a spec)
 
@@ -33,6 +33,14 @@ That one line is the only input. Everything else below is how it gets turned int
 - **Role definition:** `.claude/agents/tester-agent.md`
 - **What it does:** writes and runs tests against the Definition of Done in the spec from step 1 — not against what the code happens to do, but against what it was supposed to do.
 - **Output:** test results. If they fail, the loop returns to step 2, not step 1 — the spec doesn't change because the code didn't meet it.
+
+### 4 — Review (challenges whether the proven code should ship)
+
+- **Role definition:** `.claude/agents/review-agent.md`; **standard:** `.claude/rules/review-checklist-rule.md` (the agent loads it by path before looking at any code).
+- **When:** after step 3 passes and before the PR. Invoke it explicitly with the base branch ("run review-agent on this branch against `<base>`"); do not rely on auto-delegation.
+- **What it does:** re-reads the spec fresh, reads the diff, walks the checklist, and returns a report. The caller saves it at `docs/reviews/<story-id>-review.md`. The agent is read-only.
+- **Secrets:** the `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks a write containing a secret before it lands. The review agent only verifies the hook's log; it does not re-scan.
+- **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 2. Only a human owns the final Ship call.
 
 ## Safe recovery
 
