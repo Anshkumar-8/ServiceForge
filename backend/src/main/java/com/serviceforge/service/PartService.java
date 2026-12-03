@@ -250,6 +250,9 @@ public class PartService {
                 && r.getSku().equals(part.getSku()) && r.getStatus().isActive());
     }
 
+    /** Upper bound for requestId and user: both are stored (requestId forever) and echoed in messages. */
+    static final int MAX_ID_TEXT_LENGTH = 100;
+
     private void validate(ReserveRequest req) {
         if (req == null) {
             throw new InvalidBookingException("request body is required");
@@ -257,8 +260,14 @@ public class PartService {
         if (req.getRequestId() == null || req.getRequestId().isBlank()) {
             throw new InvalidBookingException("requestId is required");
         }
+        if (req.getRequestId().length() > MAX_ID_TEXT_LENGTH) {
+            throw new InvalidBookingException("requestId must be at most " + MAX_ID_TEXT_LENGTH + " characters");
+        }
         if (req.getUser() == null || req.getUser().isBlank()) {
             throw new InvalidBookingException("user is required");
+        }
+        if (req.getUser().length() > MAX_ID_TEXT_LENGTH) {
+            throw new InvalidBookingException("user must be at most " + MAX_ID_TEXT_LENGTH + " characters");
         }
         // Length check only; the content of notes is never interpreted.
         if (req.getNotes() != null && req.getNotes().length() > 500) {

@@ -163,6 +163,8 @@ Decision: option 3 (human-approved). Original recommendation: option 3, limited 
 
 ## Artifacts this feature touches
 
+> **Note (C2 review):** this list is the plan, not what was built. The class names below were not all created; see `pipeline/decisions/feature-2-decisions.md` D15 for the real mapping (`PartService`, `PartReservation`, `DispatchController`, handlers in `ReservationController`).
+
 Developer step (built; tester adds the full DoD tests). Paths under `backend/src/main/java/com/serviceforge/` unless noted. `Job.java`, `JobStatus.java`, `BookJobRequest.java`, `TechnicianAvailabilityService.java`, `JobController.java` are untouched.
 
 Created (backend):
@@ -220,7 +222,7 @@ Tester step. `mvn test` in `backend/` (BUILD SUCCESS): 90 run, 0 failures, 0 err
 | R27 | service `R27_...`; http `R27_...` | PASS |
 | R28 | service `R28_featureOneModelAndBufferAreUnchanged`; http `R28_postApiJobs...`; existing Feature 1 tests unchanged | PASS |
 | R29 | `assertApiError` on every 400/404/409/503 in http tests; `R29_malformedJsonIs400WithApiError` | PASS |
-| R30 | Angular screen: no frontend test runner (no karma/jasmine in `frontend/package.json`), so checked by hand by the human on 2026-12-02 against the running backend: reserve Filter 16in x 2 for job 1 (HELD, available 5 -> 3), Confirm (CONFIRMED), Release (RELEASED, available back to 5), and Thermostat (stock 0) shows the "Part unavailable" error. All four steps passed. (Two UI defects found and fixed on the way: unstyled `select` in the component CSS, and a stale backend process without the new endpoints.) | VERIFIED (manual) |
+| R30 | **STALE, re-check needed (C2 review).** The note below was written for an earlier build; that screen had no Confirm button, so it cannot describe this code. A Confirm button was added on 2026-12-03 (decisions D18) and `ng build` compiles, but the four manual steps must be repeated by the human and the date recorded here. Earlier note: Angular screen: no frontend test runner (no karma/jasmine in `frontend/package.json`), so checked by hand by the human on 2026-12-02 against the running backend: reserve Filter 16in x 2 for job 1 (HELD, available 5 -> 3), Confirm (CONFIRMED), Release (RELEASED, available back to 5), and Thermostat (stock 0) shows the "Part unavailable" error. All four steps passed. (Two UI defects found and fixed on the way: unstyled `select` in the component CSS, and a stale backend process without the new endpoints.) | VERIFIED (manual) |
 | R31 | service `R31_...`; http `R31_getPartsIncludesUniqueSku...` | PASS |
 | R32 | service `R32_...`; http `R32_...` | PASS |
 | R33 | service `R33_...`; http `R33_...` (exact message) | PASS |

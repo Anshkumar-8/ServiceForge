@@ -281,6 +281,31 @@ class Feature2ReservationApiTest {
     }
 
     @Test
+    void r29_skuRouteMalformedOrMissingJsonIs400WithApiError() throws Exception {
+        apiError(mvc.perform(post("/api/parts/FLT-16/reservations").contentType(MediaType.APPLICATION_JSON)
+                .content("{bad")), 400)
+                .andExpect(jsonPath("$.message").value("request body is missing or is not valid JSON"));
+        apiError(mvc.perform(post("/api/parts/FLT-16/reservations").contentType(MediaType.APPLICATION_JSON)), 400)
+                .andExpect(jsonPath("$.message").value("request body is missing or is not valid JSON"));
+        assertEquals(5, available("FLT-16"));
+        assertEquals(0, activeRows());
+    }
+
+    @Test
+    void sec33_requestIdAndUserOverLimitAre400AndExactlyAtLimitIsAccepted() throws Exception {
+        List<Map<String, Object>> its = List.of(item(1, 1));
+        String tooLong = "x".repeat(101);
+        apiError(postReserve(1, body(tooLong, "Sam", null, its)), 400)
+                .andExpect(jsonPath("$.message").value("requestId must be at most 100 characters"));
+        apiError(postReserve(1, body("a", tooLong, null, its)), 400)
+                .andExpect(jsonPath("$.message").value("user must be at most 100 characters"));
+        assertEquals(10, available("CAP-40UF"));
+        assertEquals(0, activeRows());
+        postReserve(1, body("y".repeat(100), "u".repeat(100), null, its)).andExpect(status().isCreated());
+        assertEquals(9, available("CAP-40UF"));
+    }
+
+    @Test
     void r10_samePartListedTwiceIs400AndNothingReserved() throws Exception {
         apiError(postReserve(1, body("a", "Sam", null, List.of(item(1, 1), item(1, 2)))), 400)
                 .andExpect(jsonPath("$.message").value("part 1 is listed more than once"));

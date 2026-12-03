@@ -56,6 +56,22 @@ export class PartsReservationComponent implements OnInit {
     });
   }
 
+  confirm(reservation: PartReservation): void {
+    this.clearMessages();
+    this.partsService.confirm(reservation.id).subscribe({
+      next: confirmed => {
+        this.infoMessage = `Confirmed reservation ${confirmed.id} (${confirmed.quantity} x ${confirmed.sku}).`;
+        this.loadParts();
+        this.loadReservations();
+      },
+      error: err => {
+        this.showError(err, 'Could not confirm this reservation.');
+        this.loadParts();
+        this.loadReservations();
+      }
+    });
+  }
+
   release(reservation: PartReservation): void {
     if (!confirm(`Release reservation ${reservation.id} (${reservation.quantity} x ${reservation.sku} for job ${reservation.jobId})?`)) {
       return;

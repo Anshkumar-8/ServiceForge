@@ -10,4 +10,5 @@ export interface PartReservation {
   sku: string;
   jobId: number;
   quantity: number;
+  status?: string;
 }

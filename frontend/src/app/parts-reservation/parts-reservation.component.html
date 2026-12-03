@@ -37,7 +37,7 @@
   <h3>Current reservations</h3>
   <table *ngIf="reservations.length > 0">
     <thead>
-      <tr><th>ID</th><th>Job</th><th>Part</th><th>Quantity</th><th></th></tr>
+      <tr><th>ID</th><th>Job</th><th>Part</th><th>Quantity</th><th>Status</th><th></th></tr>
     </thead>
     <tbody>
       <tr *ngFor="let reservation of reservations">
@@ -45,7 +45,11 @@
         <td>{{ reservation.jobId }}</td>
         <td>{{ reservation.sku }}</td>
         <td>{{ reservation.quantity }}</td>
-        <td><button (click)="release(reservation)">Release</button></td>
+        <td>{{ reservation.status }}</td>
+        <td>
+          <button *ngIf="reservation.status === 'HELD'" (click)="confirm(reservation)">Confirm</button>
+          <button (click)="release(reservation)">Release</button>
+        </td>
       </tr>
     </tbody>
   </table>

@@ -23,6 +23,10 @@ export class PartsService {
     return this.http.get<PartReservation[]>(`${this.baseUrl}/reservations`);
   }
 
+  confirm(id: number): Observable<PartReservation> {
+    return this.http.post<PartReservation>(`${this.baseUrl}/reservations/${id}/confirm`, {});
+  }
+
   release(id: number): Observable<PartReservation> {
     return this.http.delete<PartReservation>(`${this.baseUrl}/reservations/${id}`);
   }

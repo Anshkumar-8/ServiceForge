@@ -6,7 +6,9 @@ import com.serviceforge.service.InvalidBookingException;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -88,6 +90,12 @@ public class DispatchController {
         } catch (IllegalStateException e) {
             return ResponseEntity.status(409).body(new ApiError(e.getMessage()));
         }
+    }
+
+    /** A missing or malformed JSON body on the sku route must also answer with an ApiError (R29). */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ResponseEntity<ApiError> unreadableBody(HttpMessageNotReadableException e) {
+        return ResponseEntity.status(400).body(new ApiError("request body is missing or is not valid JSON"));
     }
 
     @GetMapping("/api/reservations")
