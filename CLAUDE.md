@@ -6,19 +6,15 @@ The above import brings in the tool-agnostic project rules. Everything below is 
 
 ## Subagents
 
-This repo defines three subagents under `.claude/agents/`, matching the roles in `pipeline/orchestration.md`:
+This repo defines five subagents under `.claude/agents/`. The three pipeline steps in `pipeline/orchestration.md` are `ba-agent`, `developer-agent` and `tester-agent`; the design steps are `design-agent` and `design-review-agent`.
 
 - `ba-agent` — turns a feature intent into a committed spec under `pipeline/features/`.
+- `design-agent` — drafts an ADR from a committed spec.
+- `design-review-agent` — reviews the ADR against the spec and code (read-only).
 - `developer-agent` — implements a committed spec into working code, loading the relevant skills and rules.
-- `tester-agent` — writes and runs tests against a spec's Definition of Done.
+- `tester-agent` — writes and runs tests against a spec's Definition of Done (and a feature's `test-plan.md` when one exists).
 
-Invoke them the way you'd invoke any Claude Code subagent, e.g.:
-
-```
-"Develop this feature: <intent>" 
-→ Claude Code should route this through ba-agent, then developer-agent, then tester-agent,
-  per pipeline/orchestration.md — not write code directly.
-```
+"Develop this feature: <intent>" goes through `pipeline/orchestration.md`, not straight to code.
 
 ## Skills
 

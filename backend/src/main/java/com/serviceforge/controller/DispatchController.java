@@ -1,0 +1,118 @@
+package com.serviceforge.controller;
+
+import com.serviceforge.data.MockDataStore;
+import com.serviceforge.dto.ApiError;
+import com.serviceforge.service.InvalidBookingException;
+import com.serviceforge.service.PartService;
+import com.serviceforge.service.TechnicianAvailabilityService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** The four read/reserve operations exposed to the MCP dispatcher server. */
+@RestController
+public class DispatchController {
+
+    private final MockDataStore dataStore;
+    private final TechnicianAvailabilityService availabilityService;
+    private final PartService partService;
+
+    public DispatchController(MockDataStore dataStore, TechnicianAvailabilityService availabilityService,
+                              PartService partService) {
+        this.dataStore = dataStore;
+        this.availabilityService = availabilityService;
+        this.partService = partService;
+    }
+
+    @GetMapping("/api/jobs")
+    public ResponseEntity<?> getJobs() {
+        return ResponseEntity.ok(dataStore.getAllJobs());
+    }
+
+    /** start and end are ISO local date-times, e.g. 2026-12-02T14:00:00. */
+    @GetMapping("/api/technicians/{id}/availability")
+    public ResponseEntity<?> getAvailability(@PathVariable Long id, @RequestParam String start,
+                                             @RequestParam String end) {
+        try {
+            boolean free = availabilityService.isAvailable(id, LocalDateTime.parse(start), LocalDateTime.parse(end));
+            Map<String, Object> body = new LinkedHashMap<>();
+            body.put("technicianId", id);
+            body.put("start", start);
+            body.put("end", end);
+            body.put("available", free);
+            body.put("travelBufferMinutes", TechnicianAvailabilityService.TRAVEL_BUFFER_MINUTES);
+            return ResponseEntity.ok(body);
+        } catch (DateTimeParseException e) {
+            return ResponseEntity.status(400).body(new ApiError("start and end must be ISO date-times like 2026-12-02T14:00:00"));
+        } catch (InvalidBookingException e) {
+            return ResponseEntity.status(400).body(new ApiError(e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    @GetMapping("/api/parts")
+    public ResponseEntity<?> getParts() {
+        return ResponseEntity.ok(partService.listParts());
+    }
+
+    @GetMapping("/api/parts/{sku}")
+    public ResponseEntity<?> getPart(@PathVariable String sku) {
+        try {
+            return ResponseEntity.ok(partService.getPart(sku));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    @PostMapping("/api/parts/{sku}/reservations")
+    public ResponseEntity<?> reservePart(@PathVariable String sku, @RequestBody Map<String, Object> body) {
+        try {
+            Long jobId = body.get("jobId") instanceof Number ? ((Number) body.get("jobId")).longValue() : null;
+            Integer quantity = body.get("quantity") instanceof Number ? ((Number) body.get("quantity")).intValue() : null;
+            return ResponseEntity.status(201).body(partService.reserve(sku, jobId, quantity, true));
+        } catch (InvalidBookingException e) {
+            return ResponseEntity.status(400).body(new ApiError(e.getMessage()));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(409).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    @GetMapping("/api/reservations")
+    public ResponseEntity<?> listReservations(@RequestParam(required = false) String sku,
+                                              @RequestParam(required = false) Long jobId) {
+        try {
+            return ResponseEntity.ok(partService.listReservations(sku, jobId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        }
+    }
+
+    /** Id is taken as a string so a non-numeric id yields our ApiError 400 rather than a framework error. */
+    @DeleteMapping("/api/reservations/{id}")
+    public ResponseEntity<?> releaseReservation(@PathVariable String id) {
+        Long reservationId;
+        try {
+            reservationId = Long.valueOf(id);
+        } catch (NumberFormatException e) {
+            return ResponseEntity.status(400).body(new ApiError("reservation id must be a number, got '" + id + "'"));
+        }
+        try {
+            return ResponseEntity.ok(partService.release(reservationId));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
+        }
+    }
+}

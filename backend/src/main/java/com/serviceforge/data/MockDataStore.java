@@ -2,6 +2,7 @@ package com.serviceforge.data;
 
 import com.serviceforge.model.Job;
 import com.serviceforge.model.JobStatus;
+import com.serviceforge.model.Part;
 import com.serviceforge.model.Technician;
 import jakarta.annotation.PostConstruct;
 import org.springframework.stereotype.Component;
@@ -23,6 +24,7 @@ public class MockDataStore {
 
     private final List<Technician> technicians = new ArrayList<>();
     private final List<Job> jobs = new ArrayList<>();
+    private final List<Part> parts = new ArrayList<>();
     private final AtomicLong jobIdSequence = new AtomicLong(1);
 
     @PostConstruct
@@ -43,6 +45,12 @@ public class MockDataStore {
         jobs.add(new Job(nextJobId(), 2L, "Globex", LocalDateTime.now().withHour(10).withMinute(0).withSecond(0).withNano(0),
                 LocalDateTime.now().withHour(12).withMinute(0).withSecond(0).withNano(0),
                 JobStatus.SCHEDULED));
+
+        parts.add(new Part(1L, "CAP-40UF", "Capacitor 40uF", 10));
+        parts.add(new Part(2L, "CTR-24V", "Contactor 24V", 3));
+        parts.add(new Part(3L, "THM-STD", "Thermostat", 0));
+        parts.add(new Part(4L, "CMP-CLUTCH", "Compressor Clutch", 1));
+        parts.add(new Part(5L, "FLT-16", "Filter 16in", 5));
     }
 
     public List<Technician> getAllTechnicians() {
@@ -61,6 +69,22 @@ public class MockDataStore {
 
     public List<Job> getAllJobs() {
         return Collections.unmodifiableList(jobs);
+    }
+
+    public Optional<Job> findJob(Long id) {
+        return jobs.stream().filter(j -> j.getId().equals(id)).findFirst();
+    }
+
+    public List<Part> getAllParts() {
+        return Collections.unmodifiableList(parts);
+    }
+
+    public Optional<Part> findPartBySku(String sku) {
+        return parts.stream().filter(p -> p.getSku().equals(sku)).findFirst();
+    }
+
+    public Optional<Part> findPart(Long id) {
+        return parts.stream().filter(p -> p.getId() != null && p.getId().equals(id)).findFirst();
     }
 
     public Job save(Job job) {
