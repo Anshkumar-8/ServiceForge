@@ -4,7 +4,7 @@ This file is the entry point any coding agent (Claude Code, GitHub Copilot, Code
 
 ## What this repo is
 
-**ServiceForge** is a Field Service Management platform: work orders, technician scheduling, parts inventory, a customer portal, SLA tracking, mobile dispatch. This boilerplate ships with **Feature 1 — Technician Availability Calendar** already built, as the worked reference for everything built on top of it.
+**ServiceForge** is a Field Service Management platform: work orders, technician scheduling, parts inventory, a customer portal, SLA tracking, mobile dispatch. This boilerplate ships with **Feature 1 — Technician Availability Calendar** already built, as the worked reference for everything built on top of it. Feature 2 (parts reservation) and Feature 3 (release reservations) have since been built through the pipeline.
 
 - **Backend:** Java 17, Spring Boot 3, in-memory mock data (no real database — this is a training boilerplate, not a production system).
 - **Frontend:** Angular, calling the backend REST API, mock data end to end.
@@ -22,7 +22,7 @@ npm start                    # serves http://localhost:4200
 
 ## The one rule every agent follows here
 
-**"Develop this feature" is a standing instruction, not a one-off prompt.** Whenever anyone (human or agent) says "develop this feature: <intent>", the work must go through the pipeline defined in **[`pipeline/orchestration.md`](pipeline/orchestration.md)** — BA → Developer → Tester, in that order, with the relevant skills and rules loaded dynamically. Do not skip straight to writing code.
+**"Develop this feature" is a standing instruction, not a one-off prompt.** Whenever anyone (human or agent) says "develop this feature: <intent>", the work must go through the pipeline defined in **[`pipeline/orchestration.md`](pipeline/orchestration.md)** — memory read → BA → Design → Developer → Tester → Review → memory write, in that order, with the relevant skills and rules loaded dynamically. Do not skip straight to writing code. `bash pipeline/run-pipeline.sh <feature-number>` checks that every stage left its artifact and that the guardrails still hold.
 
 ## Where things live
 
@@ -33,7 +33,10 @@ npm start                    # serves http://localhost:4200
 | Skills (reusable how-to knowledge) | `.claude/skills/*/SKILL.md` |
 | Feature specifications (one file per feature — see the [feature-spec convention](pipeline/features/feature-1-technician-availability.md)) | `pipeline/features/feature-N-<slug>.md` |
 | Decisions made while building a feature (what later features must remember) | `pipeline/decisions/feature-N-decisions.md` |
-| Project-wide rules | added under `pipeline/rules/` as they're written — none exist yet; the first one gets created the first time a shipped bug needs a standing rule against recurring |
+| Project-wide rules | `pipeline/rules/` (no-overlap booking, job-notes injection) and `.claude/rules/review-checklist-rule.md` (the code-review standard). New ones are added the first time a shipped bug needs a standing rule |
+| Memory (decisions retrieved just in time) | `memory_pipeline/`; read with `pipeline/memory-read.sh`, write with `pipeline/memory-write.sh` |
+| Guardrails and the MCP dispatcher server | `mcp-server/`, `.mcp.json`, hooks in `.claude/settings.json` |
+| Review reports | `docs/reviews/feature-N-review.md` |
 
 ## Coding conventions
 
