@@ -1,0 +1,57 @@
+<div class="card">
+  <h2>Parts stock</h2>
+  <table *ngIf="parts.length > 0">
+    <thead>
+      <tr><th>SKU</th><th>Part</th><th>On hand</th><th>Available</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let part of parts">
+        <td>{{ part.sku }}</td>
+        <td>{{ part.name }}</td>
+        <td>{{ part.quantityOnHand }}</td>
+        <td>{{ part.available }}</td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="parts.length === 0">No parts loaded.</p>
+
+  <h3>Reserve a part for a job</h3>
+  <label>
+    Job ID
+    <input type="number" [(ngModel)]="jobId" name="jobId" min="1">
+  </label>
+  <label>
+    Part
+    <select [(ngModel)]="sku" name="sku">
+      <option *ngFor="let part of parts" [ngValue]="part.sku">{{ part.name }} ({{ part.available }} available)</option>
+    </select>
+  </label>
+  <label>
+    Quantity
+    <input type="number" [(ngModel)]="quantity" name="quantity" min="1">
+  </label>
+  <button (click)="reserve()">Reserve</button>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+  <p class="info" *ngIf="infoMessage">{{ infoMessage }}</p>
+
+  <h3>Current reservations</h3>
+  <table *ngIf="reservations.length > 0">
+    <thead>
+      <tr><th>ID</th><th>Job</th><th>Part</th><th>Quantity</th><th>Status</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let reservation of reservations">
+        <td>{{ reservation.id }}</td>
+        <td>{{ reservation.jobId }}</td>
+        <td>{{ reservation.sku }}</td>
+        <td>{{ reservation.quantity }}</td>
+        <td>{{ reservation.status }}</td>
+        <td>
+          <button *ngIf="reservation.status === 'HELD'" (click)="confirm(reservation)">Confirm</button>
+          <button (click)="release(reservation)">Release</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <p *ngIf="reservations.length === 0">No reservations.</p>
+</div>
