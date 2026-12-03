@@ -106,4 +106,103 @@
   "content" : "Parts and reservations live in a new PartStore with its own lock; MockDataStore gains only findJob(id) so Feature 1 stays unchanged.",
   "status" : "active",
   "supersededBy" : null
+}, {
+  "id" : "mem-013",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/review",
+  "timestamp" : "2026-12-03T09:29:29.867940200Z",
+  "typeTag" : "decision",
+  "content" : "requestId and user are limited to 100 characters (400 ApiError) because requestId is stored forever in the idempotency map and echoed in the 409 message; found by the C2 review.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-014",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/review",
+  "timestamp" : "2026-12-03T09:29:30.546054200Z",
+  "typeTag" : "decision",
+  "content" : "A malformed or missing JSON body on POST /api/parts/{sku}/reservations returns an ApiError 400, not Spring's default error body; found by the C2 review.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-015",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/review",
+  "timestamp" : "2026-12-03T09:29:31.248680Z",
+  "typeTag" : "decision",
+  "content" : "The Angular parts screen has a Confirm button on HELD reservations; D11 and R30 require it, and the first screen had only Reserve and Release.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-016",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/review",
+  "timestamp" : "2026-12-03T09:29:31.961275900Z",
+  "typeTag" : "fact",
+  "content" : "The review stage returned No-Ship twice before Ship-with-conditions: green tests missed the unbounded ids, the non-ApiError body and the missing Confirm button because no acceptance criterion stated them.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-017",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/secrets",
+  "timestamp" : "2026-12-03T09:29:32.725323400Z",
+  "typeTag" : "decision",
+  "content" : "A PreToolUse hook scans content before every Write or Edit and exits 2 on a secret; it fails closed on unreadable input; the review agent only verifies the hook log and never re-runs the scan.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-018",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/prove",
+  "timestamp" : "2026-12-03T09:29:33.493245Z",
+  "typeTag" : "decision",
+  "content" : "One active reservation per job and part is enforced on the job-scoped route and on the sku HTTP route; the three-argument service method skips it because Feature 3 race tests stack holds on purpose.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-019",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-2/prove",
+  "timestamp" : "2026-12-03T09:29:34.265732800Z",
+  "typeTag" : "fact",
+  "content" : "The spec Artifacts list names classes that were never built; the real classes are PartService, PartReservation, DispatchController and local handlers in ReservationController (decision D15).",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-020",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-4/design",
+  "timestamp" : "2026-12-03T09:59:00.058146400Z",
+  "typeTag" : "decision",
+  "content" : "Feature 4 threshold forms +3 and -0 are 400 and 00 is accepted; a literal plus in a query string decodes to a space, so a test must use the param form; bad input always returns an ApiError that names threshold and never echoes the value.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-021",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-4/review",
+  "timestamp" : "2026-12-03T09:59:00.891081500Z",
+  "typeTag" : "fact",
+  "content" : "The Feature 4 review found no Fail; its only open item is that the proposed design defaults D2, D3, D5, D6 and D7 await human confirmation.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-022",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-4/design",
+  "timestamp" : "2026-12-03T09:59:19.383691400Z",
+  "typeTag" : "decision",
+  "content" : "Feature 4 lists parts whose available quantity, not on-hand, is at or below a required digits-only threshold, sorted by available then part id.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-023",
+  "namespace" : "serviceforge:day10-pipeline-integration:dev",
+  "sourceTask" : "feature-4/design",
+  "timestamp" : "2026-12-03T09:59:20.248922900Z",
+  "typeTag" : "decision",
+  "content" : "PartService.listLowStock builds rows through row(), so availableOf stays the only availability calculation.",
+  "status" : "active",
+  "supersededBy" : null
 } ]

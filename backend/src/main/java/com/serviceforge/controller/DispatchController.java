@@ -68,6 +68,29 @@ public class DispatchController {
         return ResponseEntity.ok(partService.listParts());
     }
 
+    /**
+     * Feature 4: parts with available <= threshold. threshold is taken as an optional string so every bad form
+     * (missing, empty, signed, decimal, repeated, overflow) yields our ApiError 400. The raw value is never echoed.
+     */
+    @GetMapping("/api/parts/low-stock")
+    public ResponseEntity<?> getLowStockParts(@RequestParam(required = false) String threshold) {
+        final String problem = "threshold is required and must be a whole number from 0 to " + Integer.MAX_VALUE;
+        if (threshold == null || !threshold.matches("[0-9]+")) {
+            return ResponseEntity.status(400).body(new ApiError(problem));
+        }
+        int parsed;
+        try {
+            parsed = Integer.parseInt(threshold);
+        } catch (NumberFormatException e) {
+            return ResponseEntity.status(400).body(new ApiError(problem));
+        }
+        try {
+            return ResponseEntity.ok(partService.listLowStock(parsed));
+        } catch (InvalidBookingException e) {
+            return ResponseEntity.status(400).body(new ApiError(e.getMessage()));
+        }
+    }
+
     @GetMapping("/api/parts/{sku}")
     public ResponseEntity<?> getPart(@PathVariable String sku) {
         try {

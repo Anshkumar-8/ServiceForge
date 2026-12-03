@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -59,6 +60,26 @@ public class PartService {
     public List<Map<String, Object>> listParts() {
         synchronized (lock) {
             return dataStore.getAllParts().stream().map(this::row).collect(Collectors.toList());
+        }
+    }
+
+    /**
+     * Feature 4: parts whose available quantity is at or below threshold, lowest available first, ties by part id.
+     * Read-only snapshot under the lock; rows come from row(), so availableOf stays the only availability calculation.
+     * A negative threshold is rejected with InvalidBookingException (400).
+     */
+    public List<Map<String, Object>> listLowStock(int threshold) {
+        if (threshold < 0) {
+            throw new InvalidBookingException("threshold must be a whole number of 0 or more");
+        }
+        synchronized (lock) {
+            return dataStore.getAllParts().stream()
+                    .map(this::row)
+                    .filter(m -> ((Integer) m.get("available")) <= threshold)
+                    .sorted(Comparator
+                            .comparing((Map<String, Object> m) -> (Integer) m.get("available"))
+                            .thenComparing(m -> (Long) m.get("id")))
+                    .collect(Collectors.toList());
         }
     }
 
