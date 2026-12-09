@@ -1,0 +1,8 @@
+{
+  "name": "review-tools",
+  "description": "Deliberate draft-PR creation and checklist-traced PR review through the official GitHub MCP server, with a secrets-scan guard on file writes.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Anshkumar-8"
+  }
+}
