@@ -1,7 +1,24 @@
-<div class="app-shell">
-  <h1>ServiceForge</h1>
-  <p>Feature 1 — Technician Availability Calendar</p>
-  <app-technician-calendar></app-technician-calendar>
-  <p>Feature 2 — Parts Stock Reservation</p>
-  <app-parts-reservation></app-parts-reservation>
-</div>
+<header class="topbar">
+  <div class="topbar-inner">
+    <svg class="brand-mark" viewBox="0 0 48 48" role="img" aria-label="ServiceForge logo">
+      <rect width="48" height="48" rx="12" fill="#f28c28"/>
+      <path d="M13 31c0-6 4-9 9-9h3l-4-5h6l6 7-6 7h-6l3-4h-3c-3 0-4 1-4 4z" fill="#0b1f36"/>
+      <circle cx="35" cy="14" r="3" fill="#0b1f36"/>
+    </svg>
+    <div class="brand-text">
+      <h1>ServiceForge</h1>
+      <p>Field service management: schedule technicians, reserve parts</p>
+    </div>
+    <nav class="topnav" aria-label="Main">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Dashboard</a>
+      <a routerLink="/how-it-works" routerLinkActive="active">How it works</a>
+    </nav>
+    <div class="stack" aria-label="Technology">
+      <span>Java 17 · Spring Boot 3</span>
+      <span>Angular 17</span>
+      <span>MCP dispatcher</span>
+    </div>
+  </div>
+</header>
+
+<router-outlet></router-outlet>

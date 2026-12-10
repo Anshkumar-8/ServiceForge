@@ -1,10 +1,12 @@
 <div class="card">
   <h2>Technicians</h2>
-  <ul>
+  <ul class="chips">
     <li *ngFor="let tech of technicians">
-      <button (click)="selectTechnician(tech.id)"
-              [style.fontWeight]="tech.id === selectedTechnicianId ? 'bold' : 'normal'">
-        {{ tech.name }} ({{ tech.region }})
+      <button class="chip" type="button"
+              [class.active]="tech.id === selectedTechnicianId"
+              (click)="selectTechnician(tech.id)">
+        <span class="avatar" aria-hidden="true">{{ tech.name.charAt(0) }}</span>
+        <span>{{ tech.name }} ({{ tech.region }})</span>
       </button>
     </li>
   </ul>
@@ -12,34 +14,40 @@
 
 <div class="card" *ngIf="selectedTechnicianId !== null">
   <h3>Scheduled jobs</h3>
-  <table *ngIf="jobs.length > 0">
-    <thead>
-      <tr><th>Customer</th><th>Start</th><th>End</th><th>Status</th></tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let job of jobs">
-        <td>{{ job.customerName }}</td>
-        <td>{{ job.startTime }}</td>
-        <td>{{ job.endTime }}</td>
-        <td>{{ job.status }}</td>
-      </tr>
-    </tbody>
-  </table>
-  <p *ngIf="jobs.length === 0">No jobs scheduled yet.</p>
+  <div class="table-wrap" *ngIf="jobs.length > 0">
+    <table>
+      <thead>
+        <tr><th>Customer</th><th>Start</th><th>End</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let job of jobs">
+          <td>{{ job.customerName }}</td>
+          <td class="mono">{{ job.startTime }}</td>
+          <td class="mono">{{ job.endTime }}</td>
+          <td><span class="pill" [ngClass]="'pill-' + (job.status | lowercase)">{{ job.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="empty" *ngIf="jobs.length === 0">No jobs scheduled yet.</p>
 
   <h3>Book a new job</h3>
-  <label>
-    Customer name
-    <input type="text" [(ngModel)]="newCustomerName" name="customerName">
-  </label>
-  <label>
-    Start time
-    <input type="datetime-local" [(ngModel)]="newStartTime" name="startTime">
-  </label>
-  <label>
-    End time
-    <input type="datetime-local" [(ngModel)]="newEndTime" name="endTime">
-  </label>
-  <button (click)="bookJob()">Book job</button>
+  <div class="form-grid">
+    <label>
+      Customer name
+      <input type="text" [(ngModel)]="newCustomerName" name="customerName">
+    </label>
+    <label>
+      Start time
+      <input type="datetime-local" [(ngModel)]="newStartTime" name="startTime">
+    </label>
+    <label>
+      End time
+      <input type="datetime-local" [(ngModel)]="newEndTime" name="endTime">
+    </label>
+  </div>
+  <div class="form-actions">
+    <button class="btn-primary" (click)="bookJob()">Book job</button>
+  </div>
   <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
 </div>
