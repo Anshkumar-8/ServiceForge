@@ -26,21 +26,17 @@ That one line is the only input. Everything else below is how it gets turned int
    v                (guardrails: PreToolUse secrets hook blocks writes; PostToolUse runs the tests)
  4 TESTER       -- tests mapped to every AC, sabotage check -> tests + ac-coverage.md
    v
- 5 REVIEW       -- checklist, Ship / No-Ship         -> docs/reviews/feature-N-review.md      [human owns Ship]
+ 5 REVIEW       -- checklist, Ship / No-Ship         -> docs/reviews/feature-N-review.md      [recommendation, not approval]
    v
  6 MEMORY WRITE -- keep decisions and findings worth remembering (through the retain/discard filter)
    v
- 7 HUMAN SHIP GATE -- explicit Ship / No-Ship approval [flow stays open until answered]
-   | No-Ship: stop; do not open/merge a PR or ship
-   | Ship: ask permission to start PR preparation
+ 7 CREATE PR    -- commit feature changes, push branch, open PR [agent-owned]
    v
- 8 HUMAN PROCEED GATE -- approve specific commit/push/PR actions [flow stays open]
-   | No: stop before those actions; record the hold and keep the flow open
-   | Yes: perform only the approved actions, then track the PR to merge
+ 8 REVIEW PR    -- review the PR diff, post actionable review comments, fix and re-review
    v
- 9 PR / RELEASE LIFECYCLE -- CI, review, requested changes, merge, release/deploy
-   | obtain required human approvals before merge and production release/deploy
-   | close the flow only after merge and release/deploy confirmation (or N/A)
+ 9 HUMAN MERGE GATE -- only after all review comments/checks are resolved
+   | No/deferred: keep PR and flow open
+   | Yes: merge to main, verify merge, then close the feature flow
 ```
 
 Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> "<task>"`. It runs the deterministic gates (files, builds, tests, hooks, memory) and prints `[PASS]` / `[FAIL]` per stage. The agent stages themselves are run by the tool; the script proves each left its artifact and that nothing regressed.
@@ -96,29 +92,29 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **When:** after step 4 passes and before the PR. Invoke it explicitly with the base branch ("run review-agent on this branch against `<base>`"); do not rely on auto-delegation.
 - **What it does:** re-reads the spec fresh, reads the diff, walks the checklist, and returns a report. The caller saves it at `docs/reviews/<story-id>-review.md`. The agent is read-only.
 - **Secrets:** the `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks a write containing a secret before it lands. The review agent only verifies the hook's log; it does not re-scan.
-- **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. Only a human owns the final Ship call.
+- **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. This pre-PR recommendation is not a request for a separate Ship approval; the only human checkpoint in the PR lifecycle is the final merge gate.
 
-### 7 — Human Ship gate (the flow does not end at the review recommendation)
+### 7 — Create the PR (agent-owned)
 
-- **When:** after the review is complete and the memory write-back has run; before opening, merging, or shipping a PR.
-- **What it does:** present the review recommendation and material remaining findings to the feature owner, then ask for an explicit Ship or No-Ship decision using the interaction tool available in the current environment. A reviewer's "Ship" recommendation, approval of design assumptions, passing tests, and a passing deterministic gate are not Ship approval.
-- **If No-Ship or deferred:** keep the feature flow open and do not open/merge a PR or ship. Record the decision and any requested follow-up; return to the relevant pipeline stage if changes are needed. Do not describe the feature as shipped or the flow as complete.
-- **If Ship:** record the feature owner's decision in the review/decision record. This approves the feature's intent to ship, but does not authorize committing, pushing, opening/merging a PR, or deploying; continue to step 8.
-- **Automation boundary:** `pipeline/run-pipeline.sh` verifies deterministic artifacts and guardrails; it cannot grant or substitute for this human decision.
+- **When:** after tester, pre-PR review and memory write-back pass.
+- **What it does:** prepare the feature branch with only the intended feature changes, commit using repository conventions, push it, and open a PR against the repository's designated base branch. Use the repository's PR tooling when available; include a concise summary, test results and links to the spec/review artifacts.
+- **Human approval:** do not ask for a separate Ship or proceed approval to create the PR. The feature owner's final human checkpoint is step 9, after PR review comments and required checks are resolved.
+- **If blocked:** if credentials, permissions, a suitable base branch, or required PR tooling are unavailable, leave the feature flow open and report exactly what is needed. Do not claim a PR was created.
 
-### 8 — Human Proceed gate (explicit authorization for PR preparation)
+### 8 — Review the PR and resolve comments (agent-owned)
 
-- **When:** after Ship approval and before creating a commit, pushing a branch, or opening a PR.
-- **What it does:** summarize the exact proposed actions and affected branch/files, then ask the feature owner for explicit permission to proceed using the interaction tool available in the current environment. Ask separately for materially different or higher-impact actions; Ship approval from step 7 is not blanket authorization for them.
-- **If denied, deferred, or unclear:** do not commit, push, or open a PR. Record the hold, leave the feature flow open, and wait for direction.
-- **If approved:** perform only the authorized steps. Report their outcome and the resulting commit/PR links, then keep the flow open while the PR and release lifecycle continues.
+- **What it does:** inspect the actual PR diff and checks against the feature spec, review checklist and repository rules. Post actionable findings as PR review comments on the relevant changed lines (not only in a local report). If no findings remain, submit the appropriate approval/review outcome using available GitHub tooling.
+- **Resolution loop:** address each actionable comment with the smallest safe change, add/push the fix, rerun relevant tests and checks, and re-review the updated PR diff. Reply to or resolve each review thread only after its concern is demonstrably addressed. Repeat until all required checks pass and no blocking comments remain.
+- **Review tooling unavailable:** if the current environment cannot publish review comments or submit the review outcome, keep the flow open and report the blocker; do not treat a local-only review as completed PR review.
+- **No human checkpoint here:** do not ask the feature owner to approve PR creation or review completion. Keep the PR open until the review loop is complete, then proceed to step 9.
 
-### 9 — PR and release lifecycle (completion is explicit)
+### 9 — Final human merge gate and completion
 
-- **PR preparation and review:** follow the repository's contribution process. Run required checks, respond to review feedback, and return to implementation/testing/review as needed; update the review and decision records when behavior changes.
-- **Merge gate:** do not merge until required CI and repository reviews pass and the authorized human approval for merge is present. If merge authorization is not explicit or is deferred, stop before merging and keep the flow open.
-- **Release/deploy gate:** follow the repository's release process. Obtain explicit authorization before any production release or deployment when required by the repository or environment; never infer it from Ship or merge approval.
-- **Completion:** keep the feature flow open until the PR is merged and the release/deployment outcome is confirmed, or the feature owner explicitly records that release/deployment is not applicable. Report the final state and links. An open PR, a merge without release confirmation, or a recommendation alone is not completion.
+- **When:** only after the PR review loop is complete, all review comments are resolved, and required CI/checks pass.
+- **What it does:** summarize the PR link, review outcome, resolved comments and checks, then ask the feature owner for the final explicit decision: authorize merge to `main` or defer/decline. The human may give that approval in GitHub or by directly instructing the agent to merge.
+- **If deferred or declined:** do not merge. Leave the PR open, record the hold, and keep the feature flow open.
+- **If approved:** merge the PR to `main` using the repository's merge policy, then verify the PR is merged and the resulting commit is on `main`. If merge fails, report the blocker and keep the flow open; never claim completion based only on approval.
+- **Completion:** close the feature flow only after merge is verified. Release/deployment is not implied by merge and, if applicable, follows the repository's separate release process; do not add another human checkpoint to this feature flow for it.
 
 ### 0 and 6 — Memory (read before, write after)
 
