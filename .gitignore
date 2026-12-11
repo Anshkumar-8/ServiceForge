@@ -10,3 +10,6 @@ frontend/.angular/
 # OS/editor
 .DS_Store
 *.log
+
+# Local hook evidence
+.claude/hook-logs/

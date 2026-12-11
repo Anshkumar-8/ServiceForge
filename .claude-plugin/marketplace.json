@@ -1,0 +1,14 @@
+{
+  "name": "serviceforge-tools",
+  "description": "ServiceForge review workflow plugins for Claude Code.",
+  "owner": {
+    "name": "Anshkumar-8"
+  },
+  "plugins": [
+    {
+      "name": "review-tools",
+      "source": "./plugins/review-tools",
+      "description": "Draft-PR creation and checklist-traced PR review through GitHub MCP, with a secrets-scan guard."
+    }
+  ]
+}

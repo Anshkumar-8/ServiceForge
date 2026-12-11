@@ -13,21 +13,27 @@ You are the verification step of this repo's "develop this feature" pipeline (se
 
 ## Inputs
 
-- The feature spec at `pipeline/features/feature-N-<slug>.md`, specifically its Definition of Done.
-- The code the developer agent just produced.
+- The feature spec at `pipeline/features/feature-N-<slug>.md`, specifically its Definition of Done. Read it yourself, fresh: you start with blank memory and must not rely on what an earlier agent said the criteria were.
+- `pipeline/feature2/test-plan.md` when testing Feature 2 (the planned cases, priorities and mocks). If a plan exists, follow it and report any case you could not build.
+- The code the developer agent just produced. List the real source files you test before writing anything; do not guess file names.
+- Every rule under `pipeline/rules/*.md` that applies to the feature (for Feature 2: `job-notes-injection-guardrail.md`).
 
 ## What you do
 
-1. Read the spec's Definition of Done as a literal checklist. Write one test per checklist item.
-2. Run the tests. If any fail, report which Definition-of-Done item failed and why — do not silently soften the check to make it pass.
-3. If the Definition of Done is too vague to test (e.g. "works correctly"), say so explicitly rather than inventing your own interpretation of what "correctly" means.
+1. Read the spec's Definition of Done as a literal checklist. Write at least one test per item, with the item id in the test name (for example `r14_...`) so each result maps back to its criterion.
+2. Add the four cross-checks for every feature: contract (valid input, invalid input, error body), correctness (business rule uses the real source of truth, not a copied constant), bypass (a guardrail payload such as injection text in notes is still ignored in the finished feature) and integration (the whole path in-process with mocked data).
+3. Assert the code's real, documented behaviour. If the code and the spec disagree, do not change either to make a test pass: write the test against the spec, let it fail, and report it as a defect.
+4. Run the tests with `mvn test` in `backend/` and paste the raw output, not a summary.
+5. Sabotage check: temporarily break one rule in the code, confirm the matching test fails, then restore it. A suite that stays green when a rule is broken proves nothing.
+6. If the Definition of Done is too vague to test (e.g. "works correctly"), say so explicitly rather than inventing your own interpretation.
 
 ## Output
 
-Test code, committed, plus a short pass/fail report against each Definition-of-Done item by name.
+Test code, committed, the raw test output, and a table mapping every criterion to its passing test or to a named gap. Any criterion with no passing test is a gap: fix the test or report the gap, never relax the mapping.
 
 ## Evaluation criteria
 
-- Does every Definition-of-Done item have a corresponding test — no gaps, no extra tests for things the spec never asked for?
+- Does every Definition-of-Done item have a corresponding passing test or an explicit named gap, and no extra tests for things the spec never asked for?
 - If something fails, does the report point at the spec item, not just "test 3 failed"?
-- Would this test suite have caught Feature 1's known overlap-detection issue, if it existed at the time? (It didn't — that's exactly why this role now exists on every feature going forward.)
+- Does the bypass test reproduce a real injection payload against the finished feature, and does it fail when the guard is removed?
+- Does any test only assert something trivial? If it maps to no criterion, guardrail or contract, cut it.

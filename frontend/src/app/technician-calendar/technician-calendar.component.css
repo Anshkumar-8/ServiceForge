@@ -1,20 +1,49 @@
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-bottom: 16px;
-}
-
-th, td {
-  text-align: left;
-  padding: 6px 8px;
-  border-bottom: 1px solid #e2e8f0;
-}
-
-ul {
+ul.chips {
   list-style: none;
   padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-li {
-  margin-bottom: 4px;
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px 7px 8px;
+  background: #fff;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.chip:hover {
+  background: #f5f8fb;
+  border-color: #b9cbe0;
+}
+
+.chip.active {
+  background: var(--navy-800);
+  color: #fff;
+  border-color: var(--navy-800);
+  box-shadow: 0 6px 16px rgba(17, 48, 79, 0.28);
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: #e3ebf4;
+  color: var(--navy-800);
+}
+
+.chip.active .avatar {
+  background: var(--accent);
+  color: var(--navy-900);
 }

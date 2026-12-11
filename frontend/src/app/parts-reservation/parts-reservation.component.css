@@ -1,0 +1,38 @@
+.level-cell {
+  min-width: 150px;
+  white-space: nowrap;
+}
+
+.level {
+  display: inline-block;
+  vertical-align: middle;
+  width: 96px;
+  height: 8px;
+  border-radius: 999px;
+  background: #e6edf4;
+  overflow: hidden;
+}
+
+.level-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #1f9d73, #14805c);
+}
+
+.level.low .level-fill {
+  background: linear-gradient(90deg, #f6b24a, #e08a12);
+}
+
+.level.out .level-fill {
+  background: #e2515a;
+}
+
+.level-tag {
+  margin-left: 10px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warn);
+}

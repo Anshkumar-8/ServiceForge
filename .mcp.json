@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "serviceforge-dispatch": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["mcp-server/dist/index.js"],
+      "env": {
+        "SERVICEFORGE_BASE_URL": "http://localhost:8080"
+      }
+    }
+  }
+}
