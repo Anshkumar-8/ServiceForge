@@ -30,7 +30,7 @@ That one line is the only input. Everything else below is how it gets turned int
    v
  6 MEMORY WRITE -- keep decisions and findings worth remembering (through the retain/discard filter)
    v
- 7 CREATE PR    -- commit feature changes, push branch, open PR [agent-owned]
+ 7 CREATE PR    -- commit feature changes, push branch, open PR via GitHub integration [agent-owned]
    v
  8 REVIEW PR    -- review the PR diff, post actionable review comments, fix and re-review
    v
@@ -97,15 +97,17 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 ### 7 — Create the PR (agent-owned)
 
 - **When:** after tester, pre-PR review and memory write-back pass.
-- **What it does:** prepare the feature branch with only the intended feature changes, commit using repository conventions, push it, and open a PR against the repository's designated base branch. Use the repository's PR tooling when available; include a concise summary, test results and links to the spec/review artifacts.
-- **Human approval:** do not ask for a separate Ship or proceed approval to create the PR. The feature owner's final human checkpoint is step 9, after PR review comments and required checks are resolved.
-- **If blocked:** if credentials, permissions, a suitable base branch, or required PR tooling are unavailable, leave the feature flow open and report exactly what is needed. Do not claim a PR was created.
+- **Preflight:** verify the configured GitHub integration exposes authenticated pull-request create, read, review-write, and merge operations for this repository. In VS Code Copilot, the workspace `.mcp.json` uses the official GitHub MCP endpoint and IDE-managed OAuth; the Claude Code plugin uses `GITHUB_PERSONAL_ACCESS_TOKEN` from its runtime environment. Never print, request, or copy a token. Browser sign-in must be completed through the IDE's MCP authentication flow before using the server.
+- **What it does:** prepare the feature branch with only the intended feature changes, commit using repository conventions, push it, and open a draft PR against the repository's designated base branch using the GitHub create-PR integration. Include a concise summary, test results and links to the spec/review artifacts. Confirm creation by retrieving the PR and recording its URL and number.
+- **Invocation:** automatically invoke the repository's `create-pr` skill as part of this stage. The initiating feature request authorizes this workflow to create and open the PR; do not pause for a second "yes", ask the user to click GitHub, or provide manual PR creation as the normal fallback. The `create-pr` skill must follow this orchestration contract.
+- **If blocked:** if authentication, permissions, the base branch, or a required GitHub write operation is unavailable, stop at this stage, keep the flow open, and report the exact integration/tool error. Do not pretend browser login is API authentication, expose or solicit credentials, ask the user to create the PR manually, or claim a PR was created.
 
 ### 8 — Review the PR and resolve comments (agent-owned)
 
-- **What it does:** inspect the actual PR diff and checks against the feature spec, review checklist and repository rules. Post actionable findings as PR review comments on the relevant changed lines (not only in a local report). If no findings remain, submit the appropriate approval/review outcome using available GitHub tooling.
-- **Resolution loop:** address each actionable comment with the smallest safe change, add/push the fix, rerun relevant tests and checks, and re-review the updated PR diff. Reply to or resolve each review thread only after its concern is demonstrably addressed. Repeat until all required checks pass and no blocking comments remain.
-- **Review tooling unavailable:** if the current environment cannot publish review comments or submit the review outcome, keep the flow open and report the blocker; do not treat a local-only review as completed PR review.
+- **What it does:** automatically invoke the repository's `pr-review-agent` for the newly created PR. It fetches the PR metadata, files and diff through GitHub, applies the packaged review checklist, creates and submits one coherent review, and anchors each actionable finding as an inline PR review comment. Do not substitute a local-only review or ask the user to post comments.
+- **Resolution loop:** for each actionable review finding, make the smallest safe code change, add and push the fix, rerun relevant tests and required checks, and invoke `pr-review-agent` again against the updated PR diff. Reply to or resolve review threads only after the concern is demonstrably addressed. Repeat until all review comments are resolved and required checks pass.
+- **No findings:** still record the review outcome through the PR review integration. A successful local review without a submitted GitHub review is not completion of this stage.
+- **Review tooling unavailable:** if authenticated GitHub read/write review operations are unavailable, keep the flow open and report the exact integration/tool error. Do not request manual browser review or present manual comment posting as the normal fallback.
 - **No human checkpoint here:** do not ask the feature owner to approve PR creation or review completion. Keep the PR open until the review loop is complete, then proceed to step 9.
 
 ### 9 — Final human merge gate and completion

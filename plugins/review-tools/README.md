@@ -4,11 +4,11 @@ Two deliberate actions and one guard, packaged as one installable unit.
 
 | Component | Path | What it does |
 |---|---|---|
-| Skill `create-pr` | `skills/create-pr/SKILL.md` | Opens a **draft** PR through the GitHub MCP server. Explicit invocation only (`/review-tools:create-pr <base> <review-report>`). Refuses on `No-Ship`. Asks for a "yes" before the call. Never merges or pushes. |
-| Agent `pr-review-agent` | `agents/pr-review-agent.md` | Reviews a PR by number: fetch, create a pending review, anchor checklist-traced inline comments, submit once as `COMMENT`. Read tools plus two review tools only. |
+| Skill `create-pr` | `skills/create-pr/SKILL.md` | Opens and verifies a **draft** PR through the GitHub MCP server when invoked by orchestration after its gates pass. Refuses on `No-Ship`. Never merges or pushes. |
+| Agent `pr-review-agent` | `agents/pr-review-agent.md` | Invoked by orchestration to review a PR by number: fetch, create a pending review, anchor checklist-traced inline comments, submit once as `COMMENT`. Read tools plus two review tools only. |
 | Skill `review-checklist` | `skills/review-checklist/SKILL.md` | The five-area checklist the agent judges against. ServiceForge-specific text; replace the items for another project. |
 | Hook | `hooks/hooks.json`, `scripts/secrets-scan-hook.mjs` | PreToolUse on `Edit` and `Write`: blocks content that matches a secret pattern (exit 2). Logs to `.claude/hook-logs/` in the consuming project. |
-| MCP | `.mcp.json` | The official GitHub MCP server. The token is read from `GITHUB_PERSONAL_ACCESS_TOKEN`; no value is stored in the plugin. |
+| MCP | `.mcp.json` | The official GitHub MCP server. Claude Code reads the token from `GITHUB_PERSONAL_ACCESS_TOKEN`; no value is stored in the plugin. Copilot uses the workspace-root `.mcp.json` and the IDE's GitHub OAuth authorization. |
 
 ## Inspect before you install
 This plugin runs a hook command on every file write and starts a remote MCP connection. Read
@@ -26,8 +26,10 @@ Validate with `claude plugin validate ./plugins/review-tools`.
 ## Needs from you
 - `GITHUB_PERSONAL_ACCESS_TOKEN` in your environment, with pull request read and write on the target repository.
 - Only Claude Code is tested. The Copilot (VS Code) layout is different and is not covered here.
+- Orchestration owns invocation of PR creation and review. For Copilot, complete IDE GitHub OAuth authorization if prompted; browser sign-in alone does not prove that the MCP server is authenticated.
+- In VS Code Copilot, the workspace-root `.mcp.json` connects to the official remote GitHub MCP server without a static token header. Complete the IDE's GitHub authorization prompt, then reload/reconnect the workspace MCP server.
 
 ## Limits
 - `claude plugin validate` does not check that hook paths stay inside the plugin; `scripts/` is the only path used.
-- The GitHub tool names in the allowlists follow the course deck. They are unverified until the server runs with a token.
+- The GitHub tool names in the allowlists must match the connected GitHub MCP server's exposed tools.
 - A PR cannot prove local evidence (for example the secrets-scan log), so the reviewer marks those items Needs Human Decision.

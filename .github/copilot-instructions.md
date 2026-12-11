@@ -6,6 +6,8 @@ Read `AGENTS.md` at the repo root first — it is the tool-agnostic entry point 
 
 Any "develop this feature: `<intent>`" request must go through the pipeline in `pipeline/orchestration.md` (memory read → BA → Design → Developer → Tester → Review → memory write). Do not jump straight to writing code for a new feature.
 
+The workspace `.mcp.json` exposes the official GitHub MCP server for automated PR creation and review. It uses the IDE's GitHub OAuth authorization; approve the GitHub connection when VS Code prompts, rather than adding a token to the workspace config. If authenticated GitHub tools are unavailable, report the MCP/authentication blocker and keep the flow open.
+
 ## Role definitions
 
 The BA, Design, Design review, Developer, Tester and Review roles are defined in full under `.claude/agents/*.md`. They were written in Claude Code's subagent format (a small YAML header, then the role body) but the content is plain markdown — read and follow them the same way you'd follow any instruction file. Slash-command versions of the BA, Developer and Tester roles are in `.github/prompts/`; for the other roles read the agent file directly.
