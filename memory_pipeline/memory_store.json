@@ -205,4 +205,31 @@
   "content" : "PartService.listLowStock builds rows through row(), so availableOf stays the only availability calculation.",
   "status" : "active",
   "supersededBy" : null
+}, {
+  "id" : "mem-024",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "feature-4-approval",
+  "timestamp" : "2026-12-11T06:59:58.156288800Z",
+  "typeTag" : "decision",
+  "content" : "Feature 4 low-stock defaults were human-approved on 2026-12-11; no code changes were requested.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-025",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "feature-4-low-stock",
+  "timestamp" : "2026-12-11T07:00:02.482660200Z",
+  "typeTag" : "decision",
+  "content" : "Feature 4 compares a required digits-only threshold with derived available stock and sorts results by available then part id.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-026",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "feature-4-ship-approval",
+  "timestamp" : "2026-12-11T07:08:11.978943200Z",
+  "typeTag" : "decision",
+  "content" : "Feature 4 received explicit human Ship approval on 2026-12-11 after review and pipeline gates; proceed with repository PR/ship process.",
+  "status" : "active",
+  "supersededBy" : null
 } ]

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| **Status** | Candidate-built / in progress. Spec only; awaiting human review of the assumptions (A1-A8) and open questions (OQ1-OQ4) before the developer step. |
+| **Status** | Human Ship approval granted on 2026-12-11; proceeding through the repository PR/ship process. |
 | **One-line intent** | Let a dispatcher list, on demand, the parts whose available quantity (on hand minus active reservations) is at or below a threshold they supply. |
 | **Depends on** | Feature 2 decision **D3 "Availability"** in `pipeline/decisions/feature-2-decisions.md`: `availableOf` = on hand minus `HELD`/`CONFIRMED` reservations whose job is not `CANCELLED`; `REJECTED`/`RELEASED` rows do not count; on-hand is never decremented. This feature compares the threshold against that derived `available` value, never against `quantityOnHand`, and must reuse `PartService.availableOf()` rather than recompute it. Also reuses Feature 2 decision **D1** (row shape of `GET /api/parts`: `id, sku, name, quantityOnHand, stock, available`) and Feature 3 decision **D2** (availability stays derived; release restores stock, so a release immediately changes what this list returns). Error bodies follow Feature 2 decisions **D10** and **D17** (`ApiError` for 400, no Spring default body). The real classes are `PartService`, `PartReservation`, `DispatchController`, `ReservationController` (Feature 2 decision D15). Feature 1's "standard travel buffer is 45 minutes" decision is consumed by NOT applying it: nothing here books time. |
 | **In scope** | See "In scope" below (S1-S4). Summary: one new read-only endpoint `GET /api/parts/low-stock?threshold=N` in `DispatchController`, backed by a read-only `PartService` method, returning every part with `available <= N`. |
@@ -102,15 +102,15 @@ Seed: parts `CAP-40UF` (id 1) on hand 10, `CTR-24V` (id 2) 3, `THM-STD` (id 3) 0
 | AGENTS.md conventions | Package-by-layer, constructor injection, `ResponseEntity<T>`, in-memory only. |
 | Migration safety | Purely additive: one new route and one new read-only service method. No model or existing contract changes. |
 
-## Open questions / needs human decision
+## Resolved design questions
 
-- **OQ1:** Should `threshold` be required (assumed, A3) or default to something (for example 5)? Assumed required so "low" is never a hidden number.
-- **OQ2:** Should results include the reserved quantity (`reserved = quantityOnHand - available`)? Assumed no; the row shape is exactly Feature 2 D1 (A6).
-- **OQ3:** Is a sort order wanted other than most-urgent-first (A7)? Assumed no.
-- **OQ4:** Forms like `+3`, `00`, `-0` (L11) are left to the developer's parser and pinned by a test; say so now if a stricter rule is wanted.
+- **OQ1:** `threshold` is required; there is no default.
+- **OQ2:** Rows keep the `GET /api/parts` shape and do not add `reserved`.
+- **OQ3:** Results sort by `available` ascending, then part `id` ascending.
+- **OQ4:** Threshold syntax is digits only: `+3` and `-0` return 400, while `00` is accepted as 0.
+- The service-level negative-threshold backstop is retained. Unsupported methods keep Spring's default 405 response body, and `low-stock` is reserved as a route segment.
+- The feature owner approved these defaults on 2026-12-11; they are recorded in `pipeline/decisions/feature-4-decisions.md`.
 
 ## Artifacts this feature touches
 
-Developer step (done): `backend/src/main/java/com/serviceforge/service/PartService.java` (added `listLowStock(int)` and a `Comparator` import; no existing method changed) and `backend/src/main/java/com/serviceforge/controller/DispatchController.java` (added `getLowStockParts` for `GET /api/parts/low-stock`; no existing method changed). Tests are still to be added by the tester agent.
-
-Filled in by the developer and tester agents. Originally expected: `backend/.../service/PartService.java` (new read-only method), `backend/.../controller/DispatchController.java` (new `GET /api/parts/low-stock`), and new backend tests. Untouched: `Job`, `JobStatus`, `BookJobRequest`, `TechnicianAvailabilityService`, `JobController`, `ReservationController`, `mcp-server/`, `frontend/`.
+Implemented in `backend/src/main/java/com/serviceforge/service/PartService.java` and `backend/src/main/java/com/serviceforge/controller/DispatchController.java`. Acceptance coverage is in `backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java` and `backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java`; results and the AC map are recorded under `pipeline/feature4/`. The review report is `docs/reviews/feature-4-review.md`. Untouched: `Job`, `JobStatus`, `BookJobRequest`, `TechnicianAvailabilityService`, `JobController`, `ReservationController`, `mcp-server/`, and `frontend/`.

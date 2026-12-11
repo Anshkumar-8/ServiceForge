@@ -30,7 +30,17 @@ That one line is the only input. Everything else below is how it gets turned int
    v
  6 MEMORY WRITE -- keep decisions and findings worth remembering (through the retain/discard filter)
    v
- PR / ship
+ 7 HUMAN SHIP GATE -- explicit Ship / No-Ship approval [flow stays open until answered]
+   | No-Ship: stop; do not open/merge a PR or ship
+   | Ship: ask permission to start PR preparation
+   v
+ 8 HUMAN PROCEED GATE -- approve specific commit/push/PR actions [flow stays open]
+   | No: stop before those actions; record the hold and keep the flow open
+   | Yes: perform only the approved actions, then track the PR to merge
+   v
+ 9 PR / RELEASE LIFECYCLE -- CI, review, requested changes, merge, release/deploy
+   | obtain required human approvals before merge and production release/deploy
+   | close the flow only after merge and release/deploy confirmation (or N/A)
 ```
 
 Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> "<task>"`. It runs the deterministic gates (files, builds, tests, hooks, memory) and prints `[PASS]` / `[FAIL]` per stage. The agent stages themselves are run by the tool; the script proves each left its artifact and that nothing regressed.
@@ -87,6 +97,28 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **What it does:** re-reads the spec fresh, reads the diff, walks the checklist, and returns a report. The caller saves it at `docs/reviews/<story-id>-review.md`. The agent is read-only.
 - **Secrets:** the `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks a write containing a secret before it lands. The review agent only verifies the hook's log; it does not re-scan.
 - **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. Only a human owns the final Ship call.
+
+### 7 — Human Ship gate (the flow does not end at the review recommendation)
+
+- **When:** after the review is complete and the memory write-back has run; before opening, merging, or shipping a PR.
+- **What it does:** present the review recommendation and material remaining findings to the feature owner, then ask for an explicit Ship or No-Ship decision using the interaction tool available in the current environment. A reviewer's "Ship" recommendation, approval of design assumptions, passing tests, and a passing deterministic gate are not Ship approval.
+- **If No-Ship or deferred:** keep the feature flow open and do not open/merge a PR or ship. Record the decision and any requested follow-up; return to the relevant pipeline stage if changes are needed. Do not describe the feature as shipped or the flow as complete.
+- **If Ship:** record the feature owner's decision in the review/decision record. This approves the feature's intent to ship, but does not authorize committing, pushing, opening/merging a PR, or deploying; continue to step 8.
+- **Automation boundary:** `pipeline/run-pipeline.sh` verifies deterministic artifacts and guardrails; it cannot grant or substitute for this human decision.
+
+### 8 — Human Proceed gate (explicit authorization for PR preparation)
+
+- **When:** after Ship approval and before creating a commit, pushing a branch, or opening a PR.
+- **What it does:** summarize the exact proposed actions and affected branch/files, then ask the feature owner for explicit permission to proceed using the interaction tool available in the current environment. Ask separately for materially different or higher-impact actions; Ship approval from step 7 is not blanket authorization for them.
+- **If denied, deferred, or unclear:** do not commit, push, or open a PR. Record the hold, leave the feature flow open, and wait for direction.
+- **If approved:** perform only the authorized steps. Report their outcome and the resulting commit/PR links, then keep the flow open while the PR and release lifecycle continues.
+
+### 9 — PR and release lifecycle (completion is explicit)
+
+- **PR preparation and review:** follow the repository's contribution process. Run required checks, respond to review feedback, and return to implementation/testing/review as needed; update the review and decision records when behavior changes.
+- **Merge gate:** do not merge until required CI and repository reviews pass and the authorized human approval for merge is present. If merge authorization is not explicit or is deferred, stop before merging and keep the flow open.
+- **Release/deploy gate:** follow the repository's release process. Obtain explicit authorization before any production release or deployment when required by the repository or environment; never infer it from Ship or merge approval.
+- **Completion:** keep the feature flow open until the PR is merged and the release/deployment outcome is confirmed, or the feature owner explicitly records that release/deployment is not applicable. Report the final state and links. An open PR, a merge without release confirmation, or a recommendation alone is not completion.
 
 ### 0 and 6 — Memory (read before, write after)
 

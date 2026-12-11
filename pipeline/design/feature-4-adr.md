@@ -1,6 +1,6 @@
 # ADR: Feature 4 - Low-stock parts list
 
-Status: DRAFT, not approved. Spec: `pipeline/features/feature-4-low-stock-list.md`.
+Status: APPROVED by the feature owner on 2026-12-11. Spec: `pipeline/features/feature-4-low-stock-list.md`.
 Checked against: `pipeline/rules/overlap-checks.md` (not triggered, no booking code), `pipeline/rules/job-notes-injection-guardrail.md` (not triggered, notes are never read), `pipeline/decisions/` Feature 1 to 3 (D3, D1, D10, D17 of Feature 2; D2 of Feature 3). No conflict between the spec and any rule.
 
 - **Context:** A dispatcher needs `GET /api/parts/low-stock?threshold=N` to list parts whose available quantity (on hand minus active holds, Feature 2 D3) is at or below N. The risks are a second, drifting copy of the availability sum, a bad `threshold` leaking Spring's default error body, and the new literal route being confused with `/api/parts/{sku}`.
@@ -11,13 +11,6 @@ Checked against: `pipeline/rules/overlap-checks.md` (not triggered, no booking c
 **Risk:** `GET /api/parts/low-stock` is answered by the `{sku}` route (for example after a route change or a mapping added later), so it returns a 404 `unknown sku 'low-stock'` `ApiError` that looks like a valid error and goes unnoticed, or a sku named `low-stock` is added later and becomes unreachable.
 **Response:** L1 asserts a 200 JSON array (not a 404 or object) on the exact path, and L14 asserts `GET /api/parts/FLT-16` still returns its old body, so a swap in either direction fails a test. A8 already records that no sku named `low-stock` exists in the seed. Any future part with that sku needs a new decision.
 
-## Assumptions (not decided by a human)
-- The spec's A1 to A8 and OQ1 to OQ4 are taken as written, except that OQ4 is answered here by the developer-side choice above (digits only, `00` accepted, `+3` and `-0` rejected). A human should confirm it.
-- The default Spring body on 405 and on a trailing-slash 404 is acceptable.
-- Reading `available` back out of the `row` map is acceptable (a small cast) in return for having a single calculation. A tiny private helper that returns both the part and its available value is an equivalent alternative.
+## Human approval
 
-## Unanswered questions for the human
-1. Is "digits only, so `+3` and `-0` are 400 and `00` is 200" the wanted rule for OQ4 and L11, or should leading zeros (`00`) also be 400?
-2. Is it acceptable that 405 responses for `POST`/`PUT`/`DELETE` keep Spring's default body?
-3. Should the service-level negative-value check (a backstop behind the controller parser) stay, or is that extra scope?
-4. Confirm the spec's A3 (threshold required, no default) and A8 (the `low-stock` sku is reserved by the route).
+On 2026-12-11, the feature owner approved the assumptions and defaults recorded in the spec and this ADR: required threshold; digits-only parsing (`00` accepted, `+3` and `-0` rejected); the existing row shape without a `reserved` field; availability/id sorting; the service-level negative backstop; the reserved `low-stock` route; 200 with `[]` for no matches; and Spring's default 405 response body. These decisions are recorded in `pipeline/decisions/feature-4-decisions.md`.
