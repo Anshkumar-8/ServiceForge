@@ -2,7 +2,7 @@
 
 - Story: `pipeline/features/feature-5-dispatcher-job-board.md`
 - Base: `main`
-- Head: `8bbf98aa112259d18e00e0973b742e9864a139e9` (PR #15 head)
+- Head: PR #15, branch `feature/5-dispatcher-job-board`
 - Date: 2026-12-12
 - Checklist: `.claude/rules/review-checklist-rule.md`
 
@@ -11,7 +11,7 @@
 | ID | Verdict | Evidence | Note |
 |---|---|---|---|
 | AC-1.1 | Pass | [DispatchController.java](/C:/Users/AnshKumar/Desktop/ServiceForge/backend/src/main/java/com/serviceforge/controller/DispatchController.java:44), [JobBoardService.java](/C:/Users/AnshKumar/Desktop/ServiceForge/backend/src/main/java/com/serviceforge/service/JobBoardService.java:23), [job-board.component.html](/C:/Users/AnshKumar/Desktop/ServiceForge/frontend/src/app/job-board/job-board.component.html:12), [job-board.service.ts](/C:/Users/AnshKumar/Desktop/ServiceForge/frontend/src/app/services/job-board.service.ts:13) | Production code covers API filtering, technician names, Angular route, table, filters and states. |
-| AC-1.2 | Needs Human Decision | [Feature5DispatcherJobBoardApiTest.java](/C:/Users/AnshKumar/Desktop/ServiceForge/backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java:47), [ac-coverage.md](/C:/Users/AnshKumar/Desktop/ServiceForge/pipeline/feature5/ac-coverage.md:10) | Date test uses only same-day seeded jobs and cannot prove that other dates are excluded. No automated Angular test runner or committed component tests exist; UI behavior was verified manually. |
+| AC-1.2 | Needs Human Decision | [Feature5DispatcherJobBoardApiTest.java](/C:/Users/AnshKumar/Desktop/ServiceForge/backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java:49), [ac-coverage.md](/C:/Users/AnshKumar/Desktop/ServiceForge/pipeline/feature5/ac-coverage.md:12) | The date test now verifies exclusion of a next-day job. UI-only criteria are explicitly marked manual/gap because no automated Angular tests exist. |
 | AC-1.3 | Pass | [JobBoardService.java](/C:/Users/AnshKumar/Desktop/ServiceForge/backend/src/main/java/com/serviceforge/service/JobBoardService.java:23) and backend tests | Date/status filtering and combined filtering use real source data and return DTO rows. |
 | AC-1.4 | Pass | [approvals.md](/C:/Users/AnshKumar/Desktop/ServiceForge/pipeline/runs/feature-5-dispatcher-job-board/20261212T171449Z-2614b88-11766/approvals.md) | Spec and design checkpoints have recorded human approvals; the spec contains no unresolved manual-only acceptance criterion. |
 | AC-1.5 | Pass | [feature-5-decisions.md](/C:/Users/AnshKumar/Desktop/ServiceForge/pipeline/decisions/feature-5-decisions.md) | The feature has no conflicting prior terminology; date/status semantics are explicitly recorded. |
@@ -59,13 +59,13 @@
 
 ## Findings
 
-- **AC-1.2:** Human decision is needed on whether manual UI verification can substitute for automated frontend tests; the backend date-filter test also needs a second date fixture to prove exclusion behavior.
+- **AC-1.2:** Human decision is needed on whether manual UI verification can substitute for automated frontend tests. The backend date-filter test now includes a next-day fixture and asserts that it is excluded.
 - **SEC-3.1:** Changed-file secret-scan evidence is missing from the hook log.
 
 The branch was rebuilt from `main` to remove unrelated inherited commits. The PR review's constructor-injection, malformed-response, and stale-request findings were fixed in the current head.
 
 Recommendation: Ship only after the named human resolves these items:
-1. Confirm whether to accept manual UI verification without automated Angular tests, or request tests before merge.
+1. Confirm whether to accept explicitly recorded manual UI evidence without automated Angular tests, or request tests before merge.
 2. Confirm the secrets-scan evidence gap is acceptable for changed Feature 5 files.
 
 This does not fail based on code behavior: the backend suite is green, the frontend build succeeds, and the browser route renders the required table and filters. It should not ship this way without explicit resolution of the two evidence gaps named above.

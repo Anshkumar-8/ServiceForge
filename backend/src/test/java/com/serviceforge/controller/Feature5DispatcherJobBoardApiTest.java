@@ -1,6 +1,7 @@
 package com.serviceforge.controller;
 
 import com.serviceforge.data.MockDataStore;
+import com.serviceforge.model.Job;
 import com.serviceforge.model.JobStatus;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.JobBoardService;
@@ -9,6 +10,8 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+
+import java.time.LocalDateTime;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
@@ -46,9 +49,12 @@ class Feature5DispatcherJobBoardApiTest {
     @Test
     void ac53_dateFilterMatchesLocalStartDate() throws Exception {
         String date = store.getAllJobs().get(0).getStartTime().toLocalDate().toString();
+        store.save(new Job(4L, 1L, "Next-day service", LocalDateTime.parse(date + "T09:00:00").plusDays(1),
+                LocalDateTime.parse(date + "T10:00:00").plusDays(1), JobStatus.SCHEDULED));
         mvc.perform(get("/api/jobs").param("date", date))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.length()").value(3));
+                .andExpect(jsonPath("$.length()").value(3))
+                .andExpect(jsonPath("$[?(@.customerName=='Next-day service')]").doesNotExist());
     }
 
     @Test
