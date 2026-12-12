@@ -3,6 +3,7 @@ package com.serviceforge.controller;
 import com.serviceforge.data.MockDataStore;
 import com.serviceforge.model.JobStatus;
 import com.serviceforge.service.PartService;
+import com.serviceforge.service.JobBoardService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,7 +27,8 @@ class Feature5DispatcherJobBoardApiTest {
         mvc = MockMvcBuilders.standaloneSetup(new DispatchController(
                 store,
                 new TechnicianAvailabilityService(store),
-                new PartService(store))).build();
+                new PartService(store),
+                new JobBoardService(store))).build();
     }
 
     @Test

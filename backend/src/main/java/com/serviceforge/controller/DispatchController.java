@@ -34,11 +34,11 @@ public class DispatchController {
     private final JobBoardService jobBoardService;
 
     public DispatchController(MockDataStore dataStore, TechnicianAvailabilityService availabilityService,
-                              PartService partService) {
+                              PartService partService, JobBoardService jobBoardService) {
         this.dataStore = dataStore;
         this.availabilityService = availabilityService;
         this.partService = partService;
-        this.jobBoardService = new JobBoardService(dataStore);
+        this.jobBoardService = jobBoardService;
     }
 
     @GetMapping("/api/jobs")

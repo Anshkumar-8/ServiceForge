@@ -4,6 +4,7 @@ import com.serviceforge.data.MockDataStore;
 import com.serviceforge.model.JobStatus;
 import com.serviceforge.model.PartReservation;
 import com.serviceforge.service.PartService;
+import com.serviceforge.service.JobBoardService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -44,7 +45,8 @@ class ReleaseReservationTest {
         store.seed();
         parts = new PartService(store);
         mvc = MockMvcBuilders.standaloneSetup(
-                new DispatchController(store, new TechnicianAvailabilityService(store), parts)).build();
+                new DispatchController(store, new TechnicianAvailabilityService(store), parts,
+                        new JobBoardService(store))).build();
     }
 
     private long reserve(String sku, long jobId, int qty) throws Exception {

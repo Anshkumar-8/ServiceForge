@@ -7,6 +7,7 @@ import com.serviceforge.model.JobStatus;
 import com.serviceforge.model.Part;
 import com.serviceforge.model.PartReservation;
 import com.serviceforge.service.CriticVerdict;
+import com.serviceforge.service.JobBoardService;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.junit.jupiter.api.BeforeEach;
@@ -45,7 +46,8 @@ class Feature4LowStockApiTest {
         parts = new PartService(store, (r, available) ->
                 criticApproves ? CriticVerdict.approve() : CriticVerdict.reject("no"));
         mvc = MockMvcBuilders.standaloneSetup(
-                new DispatchController(store, new TechnicianAvailabilityService(store), parts)).build();
+                new DispatchController(store, new TechnicianAvailabilityService(store), parts,
+                        new JobBoardService(store))).build();
     }
 
     private long reserveViaSku(String sku, long jobId, int qty) throws Exception {
@@ -274,7 +276,8 @@ class Feature4LowStockApiTest {
             }
         };
         MockMvc m = MockMvcBuilders.standaloneSetup(new DispatchController(richStore,
-                new TechnicianAvailabilityService(richStore), new PartService(richStore))).build();
+                new TechnicianAvailabilityService(richStore), new PartService(richStore),
+                new JobBoardService(richStore))).build();
         m.perform(get("/api/parts/low-stock?threshold=5")).andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(content().string("[]"));
