@@ -8,6 +8,8 @@ Any "develop this feature: `<intent>`" request must go through the pipeline in `
 
 The workspace `.mcp.json` exposes the official GitHub MCP server for automated PR creation and review. It uses the IDE's GitHub OAuth authorization; approve the GitHub connection when VS Code prompts, rather than adding a token to the workspace config. Use `pull_request_read` only for reads, `pull_request_review_write` for review create/submit operations, and `add_comment_to_pending_review` for inline findings. Never send review-write methods such as `create` or `submit_pending` to the read tool. After posting, fetch the review and comments to verify them and report their GitHub links in the chat. If authenticated GitHub tools are unavailable, report the MCP/authentication blocker and keep the flow open.
 
+At the start of each complete pipeline run, initialize its local/private evidence folder with `bash pipeline/start-run.sh <feature-number> <feature-slug>`, then follow the recording requirements in `pipeline/orchestration.md`. Never commit or push `pipeline/runs/`; the tracked templates are under `pipeline/run-evidence-template/`.
+
 ## Role definitions
 
 The BA, Design, Design review, Developer, Tester and Review roles are defined in full under `.claude/agents/*.md`. They were written in Claude Code's subagent format (a small YAML header, then the role body) but the content is plain markdown — read and follow them the same way you'd follow any instruction file. Slash-command versions of the BA, Developer and Tester roles are in `.github/prompts/`; for the other roles read the agent file directly.

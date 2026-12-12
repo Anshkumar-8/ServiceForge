@@ -41,6 +41,21 @@ That one line is the only input. Everything else below is how it gets turned int
 
 Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> "<task>"`. It runs the deterministic gates (files, builds, tests, hooks, memory) and prints `[PASS]` / `[FAIL]` per stage. The agent stages themselves are run by the tool; the script proves each left its artifact and that nothing regressed.
 
+## Per-run evidence (local and private)
+
+At the start of every complete pipeline run, initialize a local evidence folder:
+`bash pipeline/start-run.sh <feature-number> <feature-slug>`. The script copies the tracked templates from
+`pipeline/run-evidence-template/` into `pipeline/runs/feature-<number>-<slug>/<run-id>/` and prints the path.
+Record evidence there as each stage occurs; do not wait until the end to reconstruct it.
+
+- `manifest.md` tracks run identity, branch, timestamps, current stage and final status.
+- `stage-log.md` records stage status, agent/role invoked, key actions, artifacts, test/check results and resume point.
+- `memory.md` records the memory query/branch, token ceiling and the token count reported by the memory tool, plus returned reference IDs and write outcomes. Do not copy full memory contents; if a count is not reported, mark it "not reported" rather than estimating.
+- `approvals.md` records each human checkpoint, exact decision (approved / changes requested / deferred), timestamp, scope and a short quote or faithful summary of the approval. Never infer approval from silence.
+- `pull-request.md` records PR metadata, review URL, direct links to inline comments, check state, resolution commits, merge authorization and verified merge commit.
+
+These are operational evidence, not chain-of-thought. Record observable actions, decisions, outputs and links; never private reasoning, credentials, access tokens, or unnecessary personal data. The per-run folder is ignored by Git and must not be committed or pushed. The orchestration response should surface a concise run summary and links to the locally stored record, while GitHub PR/review links remain shareable. If a run stops, update the manifest and stage log with the blocker and exact resume point.
+
 ## Where each session's work lives in this flow
 
 | Session | Topic | Where it plugs in |
@@ -63,6 +78,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **What it does:** takes the raw intent, asks what it needs to (scope, dependencies on prior features, definition of done), and commits a new file at `pipeline/features/feature-N-<slug>.md` following the same template as `pipeline/features/feature-1-technician-availability.md`.
 - **What it must check first:** every existing file under `pipeline/features/` and `pipeline/decisions/`, so the new spec correctly names what it depends on instead of guessing.
 - **Output:** one committed spec file. Nothing gets built yet.
+- **Run evidence:** record the spec path, BA agent invocation, questions/answers that changed scope, and the human's spec approval in this run's stage log and approvals file.
 
 ### 2 — Design (turns the approved spec into an ADR that is challenged before any code)
 
@@ -70,6 +86,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **Inputs:** the spec from step 1, every file in `pipeline/rules/` and `pipeline/decisions/`, and the real backend code.
 - **Output:** an ADR and a design review (for Feature 2: `session-03/architecture-adr.md`, `session-03/design-review.md`), plus an implementation plan.
 - **Human checkpoint:** a human approves the ADR and review before step 3 starts. Open design questions are answered in the ADR, not guessed in code.
+- **Run evidence:** record the ADR/design-review paths, design agent invocations, resolved questions, and explicit human decision before proceeding.
 
 ### 3 — Developer (turns the spec into code)
 
@@ -78,6 +95,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **Rules it must follow:** everything under `pipeline/rules/*.md` (today: `overlap-checks.md`, the standing no-overlap booking rule from Session 2, and `job-notes-injection-guardrail.md`, the prompt-injection rule from Session 7). The first rule was written the first time a shipped bug needed one; new rules are added the same way.
 - **What it does:** implements the spec from step 1, in the backend and/or frontend as the spec requires, without expanding scope beyond what the spec says.
 - **Output:** working code, committed.
+- **Run evidence:** record the changed paths, commit(s), applicable skills/rules, and any guardrail outcomes; do not store credentials or full private prompts.
 
 ### 4 — Tester (checks the code against the spec)
 
@@ -85,6 +103,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **What it does:** writes and runs tests against the Definition of Done in the spec from step 1 — not against what the code happens to do, but against what it was supposed to do.
 - **Also reads:** `pipeline/feature2/test-plan.md` when one exists; the extended agent adds the four cross-checks and a sabotage check. The PostToolUse hook (`pipeline/feature2/run-feature2-tests.sh`) re-runs the suite after edits to reservation code.
 - **Output:** test results and an AC-to-test map (`pipeline/feature2/ac-coverage.md`). If they fail, the loop returns to step 3, not step 1 — the spec doesn't change because the code didn't meet it.
+- **Run evidence:** record exact test/build commands, pass/fail counts and output artifact paths. Link the reports; avoid copying excessive raw logs.
 
 ### 5 — Review (challenges whether the proven code should ship)
 
@@ -93,6 +112,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **What it does:** re-reads the spec fresh, reads the diff, walks the checklist, and returns a report. The caller saves it at `docs/reviews/<story-id>-review.md`. The agent is read-only.
 - **Secrets:** the `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks a write containing a secret before it lands. The review agent only verifies the hook's log; it does not re-scan.
 - **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. This pre-PR recommendation is not a request for a separate Ship approval; the only human checkpoint in the PR lifecycle is the final merge gate.
+- **Run evidence:** record reviewer invocation, report path, recommendation and unresolved items.
 
 ### 7 — Create the PR (agent-owned)
 
@@ -101,6 +121,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **What it does:** prepare the feature branch with only the intended feature changes, commit using repository conventions, push it, and open a draft PR against the repository's designated base branch using the GitHub create-PR integration. Include a concise summary, test results and links to the spec/review artifacts. Confirm creation by retrieving the PR and recording its URL and number.
 - **Invocation:** automatically invoke the repository's `create-pr` skill as part of this stage. The initiating feature request authorizes this workflow to create and open the PR; do not pause for a second "yes", ask the user to click GitHub, or provide manual PR creation as the normal fallback. The `create-pr` skill must follow this orchestration contract.
 - **If blocked:** if authentication, permissions, the base branch, or a required GitHub write operation is unavailable, stop at this stage, keep the flow open, and report the exact integration/tool error. Do not pretend browser login is API authentication, expose or solicit credentials, ask the user to create the PR manually, or claim a PR was created.
+- **Run evidence:** record the verified PR number, URL, base/head and commit in `pull-request.md`; include the local run-record path in the response.
 
 ### 8 — Review the PR and resolve comments (agent-owned)
 
@@ -108,6 +129,7 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **Tool routing:** use GitHub `pull_request_read` only for `get`, `get_files`, `get_diff`, `get_reviews`, and `get_review_comments`. Create the review with `pull_request_review_write` (`method: create`), add each inline finding with `add_comment_to_pending_review`, then submit with `pull_request_review_write` (`method: submit_pending`, `event: COMMENT`). Never send `create` or `submit_pending` to `pull_request_read`. If any write fails, stop and report the exact error; do not claim comments were posted.
 - **What it does:** fetch the PR metadata, files and diff through GitHub, apply the packaged review checklist, create and submit one coherent review, and anchor each actionable finding as an inline PR review comment. Do not substitute a local-only review or ask the user to post comments.
 - **Visible result:** after submission, re-fetch the PR reviews and review comments and verify the submitted review and each intended inline comment exist. Return the PR URL, review URL, and a direct GitHub link for every posted inline comment in the orchestration response. If the review has no inline findings, say so explicitly and return the submitted review URL. Never report success based solely on a successful tool call without this read-back verification.
+- **Run evidence:** record the reviewer role, review recommendation, verified review/comment links, check status, and each resolution commit in `pull-request.md` and `stage-log.md`.
 - **Resolution loop:** for each actionable review finding, make the smallest safe code change, add and push the fix, rerun relevant tests and required checks, and invoke `pr-review-agent` again against the updated PR diff. Reply to or resolve review threads only after the concern is demonstrably addressed. Repeat until all review comments are resolved and required checks pass.
 - **No findings:** still record the review outcome through the PR review integration. A successful local review without a submitted GitHub review is not completion of this stage.
 - **Review tooling unavailable:** if authenticated GitHub read/write review operations are unavailable, keep the flow open and report the exact integration/tool error. Do not request manual browser review or present manual comment posting as the normal fallback.
@@ -120,11 +142,13 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **If deferred or declined:** do not merge. Leave the PR open, record the hold, and keep the feature flow open.
 - **If approved:** merge the PR to `main` using the repository's merge policy, then verify the PR is merged and the resulting commit is on `main`. If merge fails, report the blocker and keep the flow open; never claim completion based only on approval.
 - **Completion:** close the feature flow only after merge is verified. Release/deployment is not implied by merge and, if applicable, follows the repository's separate release process; do not add another human checkpoint to this feature flow for it.
+- **Run evidence:** record the explicit merge authorization in `approvals.md`; after verification, record the merge commit and final state in `manifest.md` and `pull-request.md`.
 
 ### 0 and 6 — Memory (read before, write after)
 
 - **Read (step 0):** before BA, design and developer, fetch only the facts relevant to the task: `java -Dmemory.store=memory_pipeline/memory_store.json -cp <classes+deps> memory.Main read <branch> "<task>"`. `bash pipeline/memory-read.sh "<task>"` does this for you. Output is capped at 500 tokens and namespaced `serviceforge:<branch>:dev`.
 - **Write (step 6):** after the review, propose each decision or finding worth keeping: `bash pipeline/memory-write.sh <branch> <type> <task-name> "<text>"`. The write path filters chatter and duplicates; only durable, approved facts are stored. Memory holds decisions, not conversation.
+- **Run evidence:** record the write proposal, memory tool outcome, retained/discarded result and any resulting reference ID; never copy credentials or the full memory store.
 - **Why:** a later feature must retrieve "stock is derived, never decremented" or "requestId is checked first" instead of re-deriving it or guessing.
 
 ## Guardrails (cross-cutting)
