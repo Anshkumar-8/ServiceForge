@@ -1,4 +1,4 @@
-[ {
+﻿[ {
   "id" : "mem-001",
   "namespace" : "serviceforge:main:dev",
   "sourceTask" : "feature-1/decisions",
