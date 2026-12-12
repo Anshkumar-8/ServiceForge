@@ -10,6 +10,12 @@ Anyone — human or agent — can kick this off with a single instruction:
 
 That one line is the only input. Everything else below is how it gets turned into a shipped feature.
 
+## User-facing feature default
+
+For any feature used by a dispatcher, technician, customer, or other human actor, the default deliverable includes a working, discoverable Angular frontend experience as well as any required backend/API changes. The BA must include frontend behavior and UI acceptance criteria in the spec; the design, developer, tester, and review stages must cover the end-to-end UI-to-API path. A backend endpoint alone does not complete a user-facing feature.
+
+API-only or otherwise non-UI work is allowed when the requester explicitly asks for it, or when the BA explains why the feature has no human-facing interaction and the feature owner approves that scope at the spec checkpoint. Record the exception and its approval in the spec and run evidence. Do not silently classify a user-facing request as backend-only or put the frontend out of scope merely for convenience.
+
 ## The pipeline at a glance
 
 ```
@@ -77,6 +83,7 @@ These are operational evidence, not chain-of-thought. Record observable actions,
 - **Skill it loads:** `.claude/skills/spec-generation-skill/SKILL.md`
 - **What it does:** takes the raw intent, asks what it needs to (scope, dependencies on prior features, definition of done), and commits a new file at `pipeline/features/feature-N-<slug>.md` following the same template as `pipeline/features/feature-1-technician-availability.md`.
 - **What it must check first:** every existing file under `pipeline/features/` and `pipeline/decisions/`, so the new spec correctly names what it depends on instead of guessing.
+- **User-facing scope:** unless the requester explicitly asks for API-only/non-UI work, specify the user-visible screen or interaction, where it is discoverable in the app, UI behavior and states (loading, empty, error, success as applicable), and frontend acceptance criteria with observable outcomes. Include required backend/API behavior, accessibility expectations, and frontend test expectations. If no UI applies, state why and get explicit feature-owner approval before design.
 - **Output:** one committed spec file. Nothing gets built yet.
 - **Run evidence:** record the spec path, BA agent invocation, questions/answers that changed scope, and the human's spec approval in this run's stage log and approvals file.
 
@@ -84,6 +91,7 @@ These are operational evidence, not chain-of-thought. Record observable actions,
 
 - **Role definitions:** `.claude/agents/design-agent.md` (drafts the ADR), then `.claude/agents/design-review-agent.md` (reviews it with Ask / Challenge / Decide; read-only).
 - **Inputs:** the spec from step 1, every file in `pipeline/rules/` and `pipeline/decisions/`, and the real backend code.
+- **User experience:** for user-facing work, include the screen/interaction, navigation or discoverability, component/service boundaries, UI states, accessibility and end-to-end data flow in the design. Keep the frontend aligned with the approved acceptance criteria.
 - **Output:** an ADR and a design review (for Feature 2: `session-03/architecture-adr.md`, `session-03/design-review.md`), plus an implementation plan.
 - **Human checkpoint:** a human approves the ADR and review before step 3 starts. Open design questions are answered in the ADR, not guessed in code.
 - **Run evidence:** record the ADR/design-review paths, design agent invocations, resolved questions, and explicit human decision before proceeding.
@@ -93,16 +101,17 @@ These are operational evidence, not chain-of-thought. Record observable actions,
 - **Role definition:** `.claude/agents/developer-agent.md`
 - **Skills it loads:** `.claude/skills/build-code-skill/SKILL.md` (stack conventions) and, if the change touches the data model, `.claude/skills/migration-safety-skill/SKILL.md`.
 - **Rules it must follow:** everything under `pipeline/rules/*.md` (today: `overlap-checks.md`, the standing no-overlap booking rule from Session 2, and `job-notes-injection-guardrail.md`, the prompt-injection rule from Session 7). The first rule was written the first time a shipped bug needed one; new rules are added the same way.
-- **What it does:** implements the spec from step 1, in the backend and/or frontend as the spec requires, without expanding scope beyond what the spec says.
+- **What it does:** implements the spec from step 1. For user-facing work this includes the Angular UI and the service-mediated backend/API integration; complete the visible interaction rather than shipping only its API. API-only work is implemented only under the approved exception above.
 - **Output:** working code, committed.
 - **Run evidence:** record the changed paths, commit(s), applicable skills/rules, and any guardrail outcomes; do not store credentials or full private prompts.
 
 ### 4 — Tester (checks the code against the spec)
 
 - **Role definition:** `.claude/agents/tester-agent.md`
-- **What it does:** writes and runs tests against the Definition of Done in the spec from step 1 — not against what the code happens to do, but against what it was supposed to do.
+- **What it does:** writes and runs tests against the Definition of Done in the spec from step 1 — not against what the code happens to do, but against what it was supposed to do. For user-facing work, verify the Angular UI and its service/API integration with frontend tests and a frontend build, in addition to backend tests where applicable. If the repo cannot support a required UI test, record the gap explicitly instead of treating a backend-only test as proof of the UI.
 - **Also reads:** `pipeline/feature2/test-plan.md` when one exists; the extended agent adds the four cross-checks and a sabotage check. The PostToolUse hook (`pipeline/feature2/run-feature2-tests.sh`) re-runs the suite after edits to reservation code.
 - **Output:** test results and an AC-to-test map (`pipeline/feature2/ac-coverage.md`). If they fail, the loop returns to step 3, not step 1 — the spec doesn't change because the code didn't meet it.
+- **Frontend validation:** run the frontend test/build commands required by the spec and report their exact outcome. A green backend suite does not establish that the feature is present or working in the app.
 - **Run evidence:** record exact test/build commands, pass/fail counts and output artifact paths. Link the reports; avoid copying excessive raw logs.
 
 ### 5 — Review (challenges whether the proven code should ship)

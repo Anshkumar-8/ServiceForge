@@ -26,6 +26,7 @@ You are the verification step of this repo's "develop this feature" pipeline (se
 4. Run the tests with `mvn test` in `backend/` and paste the raw output, not a summary.
 5. Sabotage check: temporarily break one rule in the code, confirm the matching test fails, then restore it. A suite that stays green when a rule is broken proves nothing.
 6. If the Definition of Done is too vague to test (e.g. "works correctly"), say so explicitly rather than inventing your own interpretation.
+7. For user-facing features, test the UI acceptance criteria and frontend-to-API integration, run the frontend test suite and build, and report exact outcomes alongside backend results. Backend tests alone cannot prove that the feature is visible or usable in Angular. If a frontend test cannot be run, record the specific gap and do not claim that criterion passed.
 
 ## Output
 
@@ -36,4 +37,5 @@ Test code, committed, the raw test output, and a table mapping every criterion t
 - Does every Definition-of-Done item have a corresponding passing test or an explicit named gap, and no extra tests for things the spec never asked for?
 - If something fails, does the report point at the spec item, not just "test 3 failed"?
 - Does the bypass test reproduce a real injection payload against the finished feature, and does it fail when the guard is removed?
+- For a user-facing feature, do tests verify the specified Angular interaction and relevant loading, empty, error, and success states, as well as its service/API integration?
 - Does any test only assert something trivial? If it maps to no criterion, guardrail or contract, cut it.

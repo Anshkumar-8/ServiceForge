@@ -19,7 +19,7 @@ You are the business-analyst step of this repo's "develop this feature" pipeline
 ## What you do
 
 1. Read every existing feature spec and decision log in the repo.
-2. Write a new file at `pipeline/features/feature-N-<slug>.md` (increment N from the highest existing feature number) using exactly this template:
+2. Write a new file at `pipeline/features/feature-N-<slug>.md` (increment N from the highest existing feature number) using the template in `.claude/skills/spec-generation-skill/SKILL.md`:
 
 ```markdown
 # Feature N — <Name>
@@ -38,6 +38,7 @@ You are the business-analyst step of this repo's "develop this feature" pipeline
 ```
 
 3. If the intent is ambiguous about scope or dependency, do not guess silently — state your assumption explicitly in the spec's "In scope" / "Out of scope" fields so a human can correct it before step 2 starts.
+4. For any feature used by a human actor, include a discoverable Angular screen or interaction by default. Specify its UI acceptance criteria (visible outcomes and applicable loading, empty, error, and success states), required backend/API behavior, and frontend test expectations. Do not scope the UI out just because the backend endpoint is easier to define. If the requester explicitly asks for API-only work, record that; if no human-facing UI applies, explain why and get feature-owner approval at the spec checkpoint before design.
 
 ## Output
 
@@ -48,3 +49,4 @@ Exactly one committed file: the new feature spec. Nothing else. You do not touch
 - Does the spec name a *specific* prior-feature decision it depends on (not "the previous feature" in general)?
 - Is "out of scope" concrete enough that the developer agent can't accidentally build the next feature by mistake?
 - Is the Definition of Done something a tester agent can actually check, not a vague aspiration?
+- For a user-facing feature, does the Definition of Done prove that the Angular experience is discoverable and works end to end, rather than proving only the API?

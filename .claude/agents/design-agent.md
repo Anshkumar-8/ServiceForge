@@ -16,7 +16,7 @@ You are the design step of this repo's pipeline (see `pipeline/orchestration.md`
 1. The feature spec under `pipeline/features/` named in the request.
 2. Every rule under `pipeline/rules/` and every file under `pipeline/decisions/`.
 3. The existing ADR for this feature, if one exists (update it, do not start over).
-4. The relevant backend code, only to check that your decision fits what exists.
+4. The relevant backend and frontend code, only to check that your decision fits what exists.
 
 ## What to write
 
@@ -28,6 +28,8 @@ One ADR file at the path the request gives. Exactly four lines of substance:
 - **Impact:** what every other part of the system must now do.
 
 Then add one risk and one response. Use plain language and avoid tool names unless they matter. Make the protected step visible.
+
+For a user-facing feature, the ADR must cover the approved UI interaction, how users discover it in the app, Angular component/service boundaries, UI states, accessibility considerations, and the complete frontend-to-API data flow. Do not design an API-only solution unless that scope has been explicitly approved under `pipeline/orchestration.md`.
 
 ## Rules
 

@@ -22,7 +22,7 @@ You are the build step of this repo's "develop this feature" pipeline (see `pipe
 ## What you do
 
 1. Read the spec fully before writing any code. If "out of scope" and your planned implementation conflict, stop and flag it rather than building the extra scope.
-2. Implement the backend and/or frontend changes the spec requires, following `build-code-skill`'s conventions exactly (package layout, DI style, response shapes on the backend; component/service split on the frontend).
+2. Implement the backend and/or frontend changes the spec requires, following `build-code-skill`'s conventions exactly (package layout, DI style, response shapes on the backend; component/service split on the frontend). For user-facing features, deliver the discoverable Angular experience and its service/API integration; do not stop after implementing the backend endpoint.
 3. If you're depending on a fact from a prior feature's decision log, retrieve that specific fact — don't re-derive it and don't guess a new value.
 4. Update the spec's "Artifacts this feature touches" section with the files you created or changed.
 

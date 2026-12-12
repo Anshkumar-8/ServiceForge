@@ -21,7 +21,11 @@ Anytime a "develop this feature" instruction arrives with only a one-line intent
 | **Depends on** | <a named decision from a specific prior feature's decision log, or "None"> |
 | **In scope** | <what this build must do> |
 | **Out of scope** | <what it must NOT do> |
+| **User experience** | <discoverable Angular screen/interaction and visible states; or an explicit API-only/non-UI exception with its approval> |
 | **Definition of Done** | <an objective, testable checklist> |
+
+## User experience and acceptance criteria
+<For human-facing features, list observable UI and end-to-end acceptance criteria, including discoverability and applicable loading, empty, error, and success states. For approved API-only/non-UI work, state the exception and omit UI criteria.>
 
 ## Artifacts this feature touches
 <filled in later, by the developer and tester agents>
@@ -38,3 +42,5 @@ Ask: what is the next, obviously-related feature someone might be tempted to fol
 ## How to fill in "Definition of Done" correctly
 
 Every item must be something the tester agent could write one test against. If an item can't be phrased as a pass/fail check, it isn't ready to go in the spec yet — ask a clarifying question instead of guessing.
+
+For human-facing features, the Definition of Done must include criteria that prove the Angular experience is discoverable and usable and that its API integration works. Do not treat backend/API criteria as a substitute for UI criteria. API-only work requires explicit requester intent, or feature-owner approval of a documented non-UI rationale at the spec checkpoint.

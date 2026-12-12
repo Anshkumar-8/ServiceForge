@@ -18,8 +18,8 @@ Needs Human Decision means the evidence is missing or ambiguous. It is never a p
 Review scope: the diff of the branch under review against its base (`git diff <base>...HEAD`), read as whole files. Do not review untouched code.
 
 ## 1. Jira AC verification (the story is `pipeline/features/feature-N-*.md`, re-read fresh)
-- [ ] **AC-1.1** For every AC id in the spec's Definition of Done, name the production code path (`file:line`) that implements it. An AC with no code path is **Fail**.
-- [ ] **AC-1.2** For every AC, name the test that covers it. A test that asserts only status code when the AC also states a body, a message or a stock change is **Fail** (superficial).
+- [ ] **AC-1.1** For every AC id in the spec's Definition of Done, name the production code path (`file:line`) that implements it, including Angular UI and service/API paths for human-facing criteria. An AC with no code path is **Fail**.
+- [ ] **AC-1.2** For every AC, name the test that covers it, including frontend/UI and integration tests for user-facing criteria. A test that asserts only status code when the AC also states a body, a message, a stock change, or a visible UI outcome is **Fail** (superficial).
 - [ ] **AC-1.3** AC met only on the surface: the code returns the right status but the stated side effect is missing (for example R24 says stock is restored: `availableOf` must actually stop counting the row). Missing side effect is **Fail**.
 - [ ] **AC-1.4** Any AC the spec marks manual (R30) or any `Needs human decision` question in the spec has a recorded human result. If not, **Needs Human Decision**.
 - [ ] **AC-1.5** Spec text that disagrees with the code (spec says "on hand", code says "available") is listed in `pipeline/decisions/`. Not listed is **Fail**.
@@ -30,6 +30,7 @@ Review scope: the diff of the branch under review against its base (`git diff <b
 - [ ] **QA-2.3** Scope creep: every new file and public endpoint traces to an AC id or a `D#` decision. One that traces to neither is **Fail**.
 - [ ] **QA-2.4** No dead code: no unused import, commented-out block, `TODO`, `System.out` or `printStackTrace` in changed files. Any is **Fail**.
 - [ ] **QA-2.5** Shared state touched by more than one request is guarded by the single `PartService` lock. A new read-modify-write outside the lock is **Fail**.
+- [ ] **QA-2.6** For human-facing features, the implemented Angular screen or interaction is discoverable from the app and covers the UI behavior/states promised by the spec. A backend-only implementation without an approved non-UI exception is **Fail**.
 
 ## 3. Security review
 - [ ] **SEC-3.1** The secrets-scan hook reported clean for this diff: `.claude/hook-logs/secrets-scan.log` has a `CLEAN` line for every changed file and no `BLOCKED` line without a later `CLEAN` line for the same file. Do **not** re-run the scan. Log missing or a file with no entry is **Needs Human Decision**; a `BLOCKED` with no later `CLEAN` is **Fail**.
