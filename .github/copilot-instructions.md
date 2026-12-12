@@ -6,7 +6,7 @@ Read `AGENTS.md` at the repo root first — it is the tool-agnostic entry point 
 
 Any "develop this feature: `<intent>`" request must go through the pipeline in `pipeline/orchestration.md` (memory read → BA → Design → Developer → Tester → Review → memory write). Do not jump straight to writing code for a new feature.
 
-The workspace `.mcp.json` exposes the official GitHub MCP server for automated PR creation and review. It uses the IDE's GitHub OAuth authorization; approve the GitHub connection when VS Code prompts, rather than adding a token to the workspace config. If authenticated GitHub tools are unavailable, report the MCP/authentication blocker and keep the flow open.
+The workspace `.mcp.json` exposes the official GitHub MCP server for automated PR creation and review. It uses the IDE's GitHub OAuth authorization; approve the GitHub connection when VS Code prompts, rather than adding a token to the workspace config. Use `pull_request_read` only for reads, `pull_request_review_write` for review create/submit operations, and `add_comment_to_pending_review` for inline findings. Never send review-write methods such as `create` or `submit_pending` to the read tool. After posting, fetch the review and comments to verify them and report their GitHub links in the chat. If authenticated GitHub tools are unavailable, report the MCP/authentication blocker and keep the flow open.
 
 ## Role definitions
 
