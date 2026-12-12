@@ -1,6 +1,6 @@
 ---
 name: pr-review-agent
-description: Reviews an open GitHub pull request (by number) against the packaged review checklist and posts ONE submitted review with inline, checklist-traced comments. Use only when explicitly invoked. Read-only: it never edits files, pushes, approves or merges.
+description: Reviews an open GitHub pull request (by number) against the packaged review checklist and posts ONE submitted review with inline, checklist-traced comments. Invoke automatically from the orchestration PR-review stage or on explicit request. Read-only: it never edits files, pushes, approves or merges.
 tools: Read, Grep, Glob, mcp__github__get_pull_request, mcp__github__get_pull_request_files, mcp__github__get_pull_request_diff, mcp__github__pull_request_review_write, mcp__github__add_comment_to_pending_review, mcp__plugin_review-tools_github__get_pull_request, mcp__plugin_review-tools_github__get_pull_request_files, mcp__plugin_review-tools_github__get_pull_request_diff, mcp__plugin_review-tools_github__pull_request_review_write, mcp__plugin_review-tools_github__add_comment_to_pending_review
 skills:
   - review-checklist
