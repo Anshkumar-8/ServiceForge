@@ -26,11 +26,17 @@ That one line is the only input. Everything else below is how it gets turned int
    v                (guardrails: PreToolUse secrets hook blocks writes; PostToolUse runs the tests)
  4 TESTER       -- tests mapped to every AC, sabotage check -> tests + ac-coverage.md
    v
- 5 REVIEW       -- checklist, Ship / No-Ship         -> docs/reviews/feature-N-review.md      [human owns Ship]
+ 5 REVIEW       -- checklist, Ship / No-Ship         -> docs/reviews/feature-N-review.md      [recommendation, not approval]
    v
  6 MEMORY WRITE -- keep decisions and findings worth remembering (through the retain/discard filter)
    v
- PR / ship
+ 7 CREATE PR    -- commit feature changes, push branch, open PR via GitHub integration [agent-owned]
+   v
+ 8 REVIEW PR    -- review the PR diff, post actionable review comments, fix and re-review
+   v
+ 9 HUMAN MERGE GATE -- only after all review comments/checks are resolved
+   | No/deferred: keep PR and flow open
+   | Yes: merge to main, verify merge, then close the feature flow
 ```
 
 Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> "<task>"`. It runs the deterministic gates (files, builds, tests, hooks, memory) and prints `[PASS]` / `[FAIL]` per stage. The agent stages themselves are run by the tool; the script proves each left its artifact and that nothing regressed.
@@ -86,7 +92,34 @@ Gate check for the whole chain: `bash pipeline/run-pipeline.sh <feature-number> 
 - **When:** after step 4 passes and before the PR. Invoke it explicitly with the base branch ("run review-agent on this branch against `<base>`"); do not rely on auto-delegation.
 - **What it does:** re-reads the spec fresh, reads the diff, walks the checklist, and returns a report. The caller saves it at `docs/reviews/<story-id>-review.md`. The agent is read-only.
 - **Secrets:** the `PreToolUse` hook (`pipeline/feature2/secrets-scan-hook.mjs`) blocks a write containing a secret before it lands. The review agent only verifies the hook's log; it does not re-scan.
-- **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. Only a human owns the final Ship call.
+- **Output:** per-item Pass / Fail / Needs Human Decision and a Ship | No-Ship recommendation. Any Fail returns the loop to step 3. This pre-PR recommendation is not a request for a separate Ship approval; the only human checkpoint in the PR lifecycle is the final merge gate.
+
+### 7 — Create the PR (agent-owned)
+
+- **When:** after tester, pre-PR review and memory write-back pass.
+- **Preflight:** verify the configured GitHub integration exposes authenticated pull-request create, read, review-write, and merge operations for this repository. In VS Code Copilot, the workspace `.mcp.json` uses the official GitHub MCP endpoint and IDE-managed OAuth; the Claude Code plugin uses `GITHUB_PERSONAL_ACCESS_TOKEN` from its runtime environment. Never print, request, or copy a token. Browser sign-in must be completed through the IDE's MCP authentication flow before using the server.
+- **What it does:** prepare the feature branch with only the intended feature changes, commit using repository conventions, push it, and open a draft PR against the repository's designated base branch using the GitHub create-PR integration. Include a concise summary, test results and links to the spec/review artifacts. Confirm creation by retrieving the PR and recording its URL and number.
+- **Invocation:** automatically invoke the repository's `create-pr` skill as part of this stage. The initiating feature request authorizes this workflow to create and open the PR; do not pause for a second "yes", ask the user to click GitHub, or provide manual PR creation as the normal fallback. The `create-pr` skill must follow this orchestration contract.
+- **If blocked:** if authentication, permissions, the base branch, or a required GitHub write operation is unavailable, stop at this stage, keep the flow open, and report the exact integration/tool error. Do not pretend browser login is API authentication, expose or solicit credentials, ask the user to create the PR manually, or claim a PR was created.
+
+### 8 — Review the PR and resolve comments (agent-owned)
+
+- **Trigger:** reaching this stage automatically invokes the repository's `pr-review-agent` for the newly created PR; no separate user request or approval is needed. In a runtime with named subagents, invoke that agent with the PR number and repository. In a runtime without registered subagents, the orchestration owner executes the same agent protocol directly from `plugins/review-tools/agents/pr-review-agent.md` and its preloaded checklist. The agent's "explicitly invoked" requirement means invocation by this orchestration stage is sufficient; it must never be treated as a reason to pause.
+- **Tool routing:** use GitHub `pull_request_read` only for `get`, `get_files`, `get_diff`, `get_reviews`, and `get_review_comments`. Create the review with `pull_request_review_write` (`method: create`), add each inline finding with `add_comment_to_pending_review`, then submit with `pull_request_review_write` (`method: submit_pending`, `event: COMMENT`). Never send `create` or `submit_pending` to `pull_request_read`. If any write fails, stop and report the exact error; do not claim comments were posted.
+- **What it does:** fetch the PR metadata, files and diff through GitHub, apply the packaged review checklist, create and submit one coherent review, and anchor each actionable finding as an inline PR review comment. Do not substitute a local-only review or ask the user to post comments.
+- **Visible result:** after submission, re-fetch the PR reviews and review comments and verify the submitted review and each intended inline comment exist. Return the PR URL, review URL, and a direct GitHub link for every posted inline comment in the orchestration response. If the review has no inline findings, say so explicitly and return the submitted review URL. Never report success based solely on a successful tool call without this read-back verification.
+- **Resolution loop:** for each actionable review finding, make the smallest safe code change, add and push the fix, rerun relevant tests and required checks, and invoke `pr-review-agent` again against the updated PR diff. Reply to or resolve review threads only after the concern is demonstrably addressed. Repeat until all review comments are resolved and required checks pass.
+- **No findings:** still record the review outcome through the PR review integration. A successful local review without a submitted GitHub review is not completion of this stage.
+- **Review tooling unavailable:** if authenticated GitHub read/write review operations are unavailable, keep the flow open and report the exact integration/tool error. Do not request manual browser review or present manual comment posting as the normal fallback.
+- **No human checkpoint here:** do not ask the feature owner to approve PR creation or review completion. Keep the PR open until the review loop is complete, then proceed to step 9.
+
+### 9 — Final human merge gate and completion
+
+- **When:** only after the PR review loop is complete, all review comments are resolved, and required CI/checks pass.
+- **What it does:** summarize the PR link, review outcome, resolved comments and checks, then ask the feature owner for the final explicit decision: authorize merge to `main` or defer/decline. The human may give that approval in GitHub or by directly instructing the agent to merge.
+- **If deferred or declined:** do not merge. Leave the PR open, record the hold, and keep the feature flow open.
+- **If approved:** merge the PR to `main` using the repository's merge policy, then verify the PR is merged and the resulting commit is on `main`. If merge fails, report the blocker and keep the flow open; never claim completion based only on approval.
+- **Completion:** close the feature flow only after merge is verified. Release/deployment is not implied by merge and, if applicable, follows the repository's separate release process; do not add another human checkpoint to this feature flow for it.
 
 ### 0 and 6 — Memory (read before, write after)
 

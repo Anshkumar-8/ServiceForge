@@ -1,11 +1,11 @@
 # Review report: Feature 4 (Low-stock list)
 
 - **Story:** `pipeline/features/feature-4-low-stock-list.md` (L1-L14 used as AC ids)
-- **Base:** `fc58322` (HEAD of `day10-pipeline-integration`). **Head:** uncommitted working tree
-- **Date:** 2026-12-03. **Reviewer:** `.claude/agents/review-agent.md` (read-only, invoked explicitly)
+- **Base:** `fc58322` (HEAD of `day10-pipeline-integration`). **Head:** `54aca67` (feature implementation)
+- **Review:** 2026-12-03. **Human resolution follow-up:** 2026-12-11. **Reviewer:** `.claude/agents/review-agent.md` (read-only, invoked explicitly; decision follow-up recorded by caller)
 - **Checklist:** `.claude/rules/review-checklist-rule.md`. **Secrets evidence:** `.claude/hook-logs/secrets-scan.log` (read, not re-run)
 - **Scope:** `PartService.java`, `DispatchController.java`, the two `Feature4LowStock*Test` files, the Feature 4 spec, decisions, ADR, design review and `pipeline/feature4/*`. Feature 2 item ids were applied to the equivalent Feature 4 artefact.
-- **Not run:** build, tests, secrets scan. The tester's 120-test result is context only, not evidence for any Pass.
+- The review agent did not run a build, tests or secrets scan. After the approval follow-up, the full backend suite was rerun with `mvn -q test` on 2026-12-11 and passed; the secrets scan was not rerun.
 
 ## 1. Jira AC verification
 | ID | Verdict | Evidence | Note |
@@ -13,7 +13,7 @@
 | AC-1.1 | Pass | `DispatchController:75-92` (`getLowStockParts`), `PartService:71-84` (`listLowStock`); every L1-L14 has a production path | Per-AC map below |
 | AC-1.2 | Pass | Every AC that states a body, an order or a state change is asserted on that, not only on status | L13 is status plus "state unchanged", as the spec allows |
 | AC-1.3 | Pass | L7/L8 follow a real `DELETE` and a job cancel and assert the part leaves the list; L3 asserts `quantityOnHand` 10 vs `available` 1; L10/L13 compare state before and after | Side effects observed, not assumed |
-| AC-1.4 | **Needs Human Decision** | Spec status says "awaiting human review of A1-A8 and OQ1-OQ4"; `feature-4-decisions.md` is "PROPOSED DEFAULTS, not yet confirmed"; design review lists 5 unanswered human questions | Code and tests already encode the defaults (F1) |
+| AC-1.4 | Pass | Feature owner approved the defaults on 2026-12-11; recorded in `pipeline/decisions/feature-4-decisions.md`, `pipeline/features/feature-4-low-stock-list.md`, and `pipeline/design/feature-4-adr.md` | No implementation change requested |
 | AC-1.5 | Pass | Digits-only is recorded in spec A4 and decisions D2; 405 body is D6, reserved route D5, negative backstop D3 | No code-vs-spec disagreement unrecorded |
 
 | AC | Production path | Test |
@@ -60,7 +60,7 @@
 ## 5. Design alignment
 | ID | Verdict | Evidence | Note |
 |---|---|---|---|
-| DES-5.1 | Pass | Feature 2 D3 reused through `row()`; Feature 4 D1-D7 match the code | The decisions themselves are unconfirmed (F1) |
+| DES-5.1 | Pass | Feature 2 D3 reused through `row()`; Feature 4 D1-D11 match the code | Defaults confirmed by feature owner |
 | DES-5.2 | Pass | No alert, reorder, stored threshold, pagination, MCP tool or Angular screen | |
 | DES-5.3 | Pass | No new package | |
 | DES-5.4 | Pass | `ReservationController` unchanged; `DELETE` still removes the row from availability | |
@@ -69,12 +69,13 @@
 None of the six fired on this diff, so this run does not by itself show the checklist flipping to No-Ship. That was shown on Feature 2 (`feature-2-review-history.md`: two No-Ships).
 
 ## Findings
-1. **F1 (AC-1.4, Needs Human Decision):** the feature owner confirms or changes D2 (digits-only), D3 (negative backstop), D5 (`low-stock` reserved), D6 (Spring default 405/404 bodies), D7 (sorting, no `reserved` field), A3 (`threshold` required), A8 (`[]` for no match) and the 5 open questions in the design review. Flip `feature-4-decisions.md` from PROPOSED to confirmed. If an answer changes, the developer and tester steps repeat for that item only.
-2. **F2 (info):** L13 checks status only; the real 405 body is Spring's default JSON. Part of F1.
-3. **F4 (weak test, not a Fail):** `l11_plusThreeEncodedIs400` stayed green under sabotage S4; the `.param("+3")` test is what pins the rule. On a real server `%2B3` does return a 400 (checked live on port 8085).
-4. **F5 (stale text):** spec status line still says "Spec only; awaiting human review" and the artifacts line says tests are still to be added. Update after F1.
+No blocking findings remain. The prior AC-1.4 process finding is resolved by the feature owner's approval on 2026-12-11 and is recorded in the decision log.
 
-**Recommendation: Ship only after the feature owner decides F1.** If every default is accepted, the recommendation becomes Ship with no code change.
+Informational: L13 checks the 405 status and unchanged state, not the Spring default response body; this is the explicitly approved behavior. The sabotage run also showed that `.param("+3")`, rather than the encoded `%2B3` test alone, pins rejection of a literal plus sign under standalone MockMvc.
+
+**Recommendation: Ship.**
+- **Final human decision:** the feature owner explicitly approved Ship on 2026-12-11 at the orchestration human gate. Recorded in `pipeline/decisions/feature-4-decisions.md`.
+- **Next:** proceed through the repository PR/ship process; approval does not mean a PR was merged or a deployment occurred.
 - **Works:** every L1-L14 has a production path and an asserting test; 120 tests green and seven sabotage breaks caught (context only).
-- **Should not ship this way:** the one open item is process. Behaviour is built on defaults no human has confirmed.
+- **Should ship this way:** approved defaults are recorded, and no implementation or test changes were requested.
 - **Clean areas:** secrets CLEAN, no change to `pom.xml`, Feature 1 contract, `ReservationController`, MCP server or frontend. The only source change is two additive blocks.

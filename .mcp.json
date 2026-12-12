@@ -1,5 +1,16 @@
 {
   "mcpServers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/",
+      "tools": [
+        "create_pull_request",
+        "pull_request_read",
+        "pull_request_review_write",
+        "add_comment_to_pending_review",
+        "merge_pull_request"
+      ]
+    },
     "serviceforge-dispatch": {
       "type": "stdio",
       "command": "node",

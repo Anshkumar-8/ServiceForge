@@ -91,10 +91,6 @@ Human decision is needed for: ADR questions 1, 2, 3 and 4 (answered below). I co
 3. **Service-level negative check.** Recommend keep. It costs two lines and guards any direct caller (the service is public, and other tests call it directly). Require a service test so it is not dead code, and make sure the controller catches the exception.
 4. **A3 (threshold required) and A8 (`low-stock` reserved).** Recommend confirm both. Required means "low" is never a hidden number (OQ1), and a default can be added later without breaking callers, while removing one cannot. Record `low-stock` as a reserved sku in the Feature 4 decisions file; no code enforces it.
 
-## Unanswered questions for the human
+## Human resolution
 
-1. Confirm digits-only (`+3` and `-0` are 400, `00` is 200), and agree that spec A4 should be reworded to match.
-2. Confirm Spring's default body for 405 and trailing-slash 404 is acceptable.
-3. Keep the service-level negative backstop, with its own service test?
-4. Confirm A3 (threshold required, no default) and A8 (`low-stock` is a reserved sku).
-5. Confirm OQ2 (no `reserved` field in rows) and OQ3 (no other sort order); the ADR does not address them and I found nothing in the code that contradicts the spec's assumed answers.
+On 2026-12-11, the feature owner approved the defaults in all five questions: digits-only parsing (`+3`/`-0` return 400; `00` is accepted), Spring's default 405 and trailing-slash 404 bodies, the service-level negative backstop with its test, a required threshold and reserved `low-stock` route, and the existing row shape with `available`/id sorting. See `pipeline/decisions/feature-4-decisions.md`.
