@@ -1,4 +1,4 @@
-# Feature 5 â€” AC coverage
+# Feature 5 — AC coverage
 
 | AC | Test | Result |
 |---|---|---|

@@ -1,4 +1,4 @@
-# Feature 5 â€” Decision Log
+# Feature 5 — Decision Log
 
 ## D1 Read-only API and DTO
 

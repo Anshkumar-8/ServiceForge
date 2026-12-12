@@ -1,4 +1,4 @@
-# Feature 5 — Dispatcher Job Board Design Review
+# Feature 5 � Dispatcher Job Board Design Review
 
 ## ASK
 
@@ -9,12 +9,12 @@
 
 ## CHALLENGE
 
-- **Cost: Low — UI discoverability.** The ADR changes the existing router/navigation. Evidence: `frontend/src/app/app.module.ts` and `app.component.html`. Proposed decision: add a hash-route `job-board` and a labeled top-nav link.
-- **Cost: Low — Response shape.** Existing `/api/jobs` already exists and returns raw `Job` rows. Evidence: `DispatchController.getJobs()` and `Job.getTechnicianId()`. Proposed decision: add a dedicated DTO row containing `technicianName` rather than changing the mutable `Job` model.
-- **Cost: Low — Status validation.** Repeated enum parsing could vary by controller. Proposed decision: parse status in a service method with a strict allow-list and return `ApiError` for other values.
-- **Cost: Medium — Invalid date strings.** Spring or Java parsing can accept unwanted formats if not strict. Proposed decision: require exactly `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` and `LocalDate.parse`, returning 400 for all parse failures.
-- **Cost: Low — Empty/error states.** A subscription may leave stale rows visible after a failed request. Proposed decision: clear rows before a request and set separate loading/error/empty state fields.
-- **Cost: Low — Accessibility.** A table and filter controls need labels and text status. Proposed decision: use a labeled date input, labeled select, `<table>/<th>` headers, and status text pills.
+- **Cost: Low � UI discoverability.** The ADR changes the existing router/navigation. Evidence: `frontend/src/app/app.module.ts` and `app.component.html`. Proposed decision: add a hash-route `job-board` and a labeled top-nav link.
+- **Cost: Low � Response shape.** Existing `/api/jobs` already exists and returns raw `Job` rows. Evidence: `DispatchController.getJobs()` and `Job.getTechnicianId()`. Proposed decision: add a dedicated DTO row containing `technicianName` rather than changing the mutable `Job` model.
+- **Cost: Low � Status validation.** Repeated enum parsing could vary by controller. Proposed decision: parse status in a service method with a strict allow-list and return `ApiError` for other values.
+- **Cost: Medium � Invalid date strings.** Spring or Java parsing can accept unwanted formats if not strict. Proposed decision: require exactly `^[0-9]{4}-[0-9]{2}-[0-9]{2}$` and `LocalDate.parse`, returning 400 for all parse failures.
+- **Cost: Low � Empty/error states.** A subscription may leave stale rows visible after a failed request. Proposed decision: clear rows before a request and set separate loading/error/empty state fields.
+- **Cost: Low � Accessibility.** A table and filter controls need labels and text status. Proposed decision: use a labeled date input, labeled select, `<table>/<th>` headers, and status text pills.
 
 ## DECIDE
 

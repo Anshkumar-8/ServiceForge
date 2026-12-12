@@ -1,4 +1,4 @@
-# Feature 5 — Dispatcher Job Board ADR
+# Feature 5 � Dispatcher Job Board ADR
 
 - **Context:** Dispatchers need a read-only view across all jobs, with date and status filtering, while existing job data may only identify a technician by ID.
 - **Decision:** Add read-only job-board rows returned by `GET /api/jobs` with optional `date` and `status` query parameters; resolve technician names through `MockDataStore.findTechnician`, and add an Angular `JobBoardComponent` plus `JobService` behind the existing router. Filtering happens in the backend from the mock store, and unknown/malformed filter values return 400 with `ApiError`; UI controls make no write calls.
