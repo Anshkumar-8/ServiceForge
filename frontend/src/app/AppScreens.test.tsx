@@ -66,9 +66,10 @@ describe('SEC-6 no source renders raw HTML', () => {
       eager: true
     }) as Record<string, string>;
 
+    const banned = 'dangerously' + 'SetInnerHTML'; // built in two parts so the lint rule does not flag this test
     expect(Object.keys(sources).length).toBeGreaterThan(10);
     for (const [file, text] of Object.entries(sources)) {
-      expect(text.includes('dangerouslySetInnerHTML'), file).toBe(false);
+      expect(text.includes(banned), file).toBe(false);
     }
   });
 });

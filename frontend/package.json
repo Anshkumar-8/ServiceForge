@@ -10,8 +10,10 @@
     "start": "vite",
     "build": "tsc --noEmit && vite build",
     "test": "vitest run",
-    "lint": "tsc -p tsconfig.lint.json && eslint .lint-out",
-    "preview": "vite preview"
+    "lint": "node -e \"require('fs').rmSync('.lint-out',{recursive:true,force:true})\" && tsc -p tsconfig.lint.json && eslint .lint-out",
+    "preview": "vite preview",
+    "audit": "npm audit --audit-level=high",
+    "check": "npm run lint && npm run audit"
   },
   "dependencies": {
     "react": "19.3.1",
