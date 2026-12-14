@@ -6,3 +6,4 @@
 - 2026-12-14T00:00:00Z | phase=E2 | step=target-architecture | iteration=2 | event=revised
 - 2026-12-14T00:00:00Z | phase=E2 | step=plan | iteration=1 | event=produced | check=e2-checks-plan-ok | modules=15 | tasks=38 | gate=pending-person
 - 2026-12-14T00:00:00Z | phase=E2 | step=stories | iteration=1 | event=produced | check=e2-checks-stories-ok | stories=25 | llds=15 | scenario-files=17 | ac-coverage=118/118-by-id | ac-without-runnable-assertion=18 | gate=pending-person
+- 2026-12-14T18:00:00Z | phase=build | task=T-08 | event=done | evidence=mvn test 127 pass (backend, Java 17) + npm test 36 pass (mcp-server) + ng build ok, subject source identical to legacy-frozen-v1 | ac=T-AC-3
