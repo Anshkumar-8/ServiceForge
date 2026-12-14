@@ -7,6 +7,7 @@ import com.serviceforge.model.Job;
 import com.serviceforge.model.JobStatus;
 import com.serviceforge.service.CriticVerdict;
 import com.serviceforge.service.DefaultReservationCritic;
+import com.serviceforge.service.JobBoardService;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.ReservationCritic;
 import com.serviceforge.service.TechnicianAvailabilityService;
@@ -74,7 +75,7 @@ class Feature2ReservationApiTest {
         };
         parts = new PartService(store, switchable);
         mvc = MockMvcBuilders.standaloneSetup(
-                new DispatchController(store, new TechnicianAvailabilityService(store), parts),
+                new DispatchController(store, new TechnicianAvailabilityService(store), parts, new JobBoardService(store)),
                 new ReservationController(parts),
                 new JobController(new TechnicianAvailabilityService(store))).build();
     }

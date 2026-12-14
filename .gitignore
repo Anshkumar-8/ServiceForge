@@ -13,3 +13,6 @@ frontend/.angular/
 
 # Local hook evidence
 .claude/hook-logs/
+
+# Private orchestration/memory run evidence (local only, not pushed)
+pipeline/runs/

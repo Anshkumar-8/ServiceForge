@@ -1,0 +1,57 @@
+<main class="app-shell">
+  <section class="job-board" aria-labelledby="job-board-title">
+    <div class="section-head">
+      <span class="step">5</span>
+      <div>
+        <p class="kicker">Dispatcher</p>
+        <h2 id="job-board-title" class="section-title">Job Board</h2>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="filters" aria-label="Job filters">
+        <label>
+          Date
+          <input type="date" [(ngModel)]="dateFilter" name="dateFilter" (change)="loadJobs()">
+        </label>
+        <label>
+          Status
+          <select [(ngModel)]="statusFilter" name="statusFilter" (change)="loadJobs()">
+            <option value="ALL">All</option>
+            <option value="SCHEDULED">Scheduled</option>
+            <option value="COMPLETED">Completed</option>
+            <option value="CANCELLED">Cancelled</option>
+          </select>
+        </label>
+      </div>
+
+      <p class="loading" *ngIf="loading" role="status">Loading jobs...</p>
+      <p class="error" *ngIf="errorMessage" role="alert">{{ errorMessage }}</p>
+
+      <div class="table-wrap" *ngIf="!loading && !errorMessage && jobs.length > 0">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Customer</th>
+              <th scope="col">Assigned technician</th>
+              <th scope="col">Start</th>
+              <th scope="col">End</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let job of jobs">
+              <td>{{ job.customerName }}</td>
+              <td>{{ job.technicianName }}</td>
+              <td class="mono">{{ job.startTime }}</td>
+              <td class="mono">{{ job.endTime }}</td>
+              <td><span class="pill" [ngClass]="'pill-' + (job.status | lowercase)">{{ job.status }}</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="empty" *ngIf="!loading && !errorMessage && jobs.length === 0">No jobs match the selected filters.</p>
+    </div>
+  </section>
+</main>

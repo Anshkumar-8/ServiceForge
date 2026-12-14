@@ -1,0 +1,5 @@
+.job-board { padding-top: 0; }
+.filters { display: flex; gap: 16px; align-items: flex-end; margin-bottom: 16px; }
+.filters label { display: flex; flex-direction: column; gap: 6px; font-weight: 700; }
+.filters input, .filters select { min-width: 180px; }
+.loading { color: #546b7a; }
