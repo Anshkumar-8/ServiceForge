@@ -57,7 +57,7 @@ public class MockDataStore {
     }
 
     public List<Technician> getAllTechnicians() {
-        return Collections.unmodifiableList(technicians);
+        return Collections.unmodifiableList(new ArrayList<>(technicians));
     }
 
     public Optional<Technician> findTechnician(Long id) {
@@ -65,13 +65,13 @@ public class MockDataStore {
     }
 
     public List<Job> getJobsForTechnician(Long technicianId) {
-        return jobs.stream()
+        return Collections.unmodifiableList(jobs.stream()
                 .filter(j -> j.getTechnicianId().equals(technicianId))
-                .collect(Collectors.toList());
+                .collect(Collectors.toList()));
     }
 
     public List<Job> getAllJobs() {
-        return Collections.unmodifiableList(jobs);
+        return Collections.unmodifiableList(new ArrayList<>(jobs));
     }
 
     public Optional<Job> findJob(Long id) {
@@ -79,7 +79,7 @@ public class MockDataStore {
     }
 
     public List<Part> getAllParts() {
-        return Collections.unmodifiableList(parts);
+        return Collections.unmodifiableList(new ArrayList<>(parts));
     }
 
     public Optional<Part> findPartBySku(String sku) {
