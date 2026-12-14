@@ -1,6 +1,6 @@
 # `modernization/` — structure and conventions
 
-Design-only package for modernizing ServiceForge. It changes no application code. Phase 2 (the migration) is built from these documents.
+Design-only package for modernizing ServiceForge. It changes no application code. The read-only inventory of current behavior is in [current-state.md](./current-state.md); Phase 2 (the migration) is built from the target documents below.
 
 ## Scope
 
@@ -20,6 +20,7 @@ Design-only package for modernizing ServiceForge. It changes no application code
 | Path | Contents |
 |---|---|
 | `status.md` | Append-only event log, one line per event |
+| `current-state.md` | Read-only inventory of current features, rules, dependencies, risks and tests |
 | `gates/target-gate.md` | Human approval record for the target design (`PENDING`) |
 | `target/target-architecture.md` | Nine-section target architecture |
 | `target/c4-target-state.md` | C4 system, container and component views |
