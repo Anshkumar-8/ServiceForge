@@ -48,3 +48,9 @@ Known risks, to be settled by building and testing, not assumed:
 - **Spring Boot 3.5.x** is the last 3.x line; its open-source support window should be checked before release.
 
 Lint rule sets (assumption A-6) are chosen in the tasks that add them (T-24, T-33, T-35).
+
+## Backend phase deviations (recorded after review, 2026-12-14)
+
+- **X6 `DispatchController.dataStore`:** the field is removed (it is injected and never read). The four-argument constructor, including the `MockDataStore` parameter, stays because five baseline test classes (including `standaloneSetup` tests) construct the controller with that shape and the baseline may not change. This follows `lld-specs/com-serviceforge-controller.md:39` and is a deviation from T-15's "X6 not carried".
+- **X2, X3 `Technician#setName` and `#setRegion`:** removed after a search showed no caller; `name` and `region` are now `final`. JSON output is unchanged (Jackson uses the getters). The owner is asked to confirm this is not a breach of the "Feature 1 contract" in checklist item CMP-4.4.
+- **X1 `CallBudget#callsUsed`:** lives in `mcp-server/` and is handled in the MCP phase (T-11 scope), not in the backend phase.

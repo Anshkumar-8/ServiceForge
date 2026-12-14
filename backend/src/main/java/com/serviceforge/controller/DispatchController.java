@@ -28,14 +28,14 @@ import java.util.Map;
 @RestController
 public class DispatchController {
 
-    private final MockDataStore dataStore;
     private final TechnicianAvailabilityService availabilityService;
     private final PartService partService;
     private final JobBoardService jobBoardService;
 
+    // The MockDataStore parameter is kept only because the baseline tests construct the controller with four
+    // arguments (X6, decision recorded in pipeline/decisions/migration-java21-react-decisions.md). It is not read.
     public DispatchController(MockDataStore dataStore, TechnicianAvailabilityService availabilityService,
                               PartService partService, JobBoardService jobBoardService) {
-        this.dataStore = dataStore;
         this.availabilityService = availabilityService;
         this.partService = partService;
         this.jobBoardService = jobBoardService;
