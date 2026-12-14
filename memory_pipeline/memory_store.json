@@ -259,4 +259,85 @@
   "content" : "PR review found and fixed unrelated branch history, missing constructor injection, malformed response handling and stale filter request risks.",
   "status" : "active",
   "supersededBy" : null
+}, {
+  "id" : "mem-030",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "migration-decisions",
+  "timestamp" : "2026-12-14T19:01:02.861992300Z",
+  "typeTag" : "decision",
+  "content" : "ServiceForge migration keeps legacy behaviour 1:1: ADR-007 unsynchronised booking, ADR-008 no authentication and ADR-012 Confirmed text are replicated; only UI stack labels change.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-031",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "migration-stack",
+  "timestamp" : "2026-12-14T19:01:05.156984100Z",
+  "typeTag" : "decision",
+  "content" : "Target stack pinned 2026-12-14: Java 21, Spring Boot 3.5.16, React 19.3.1, Vite 8.4.0, TypeScript 7.0.2, Vitest 5.1.2, MCP SDK 1.32.2, zod 4.6.7.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-032",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-baseline",
+  "timestamp" : "2026-12-14T19:01:07.678456600Z",
+  "typeTag" : "fact",
+  "content" : "Legacy frozen at git tag legacy-frozen-v1: 127 JUnit and 36 MCP baseline tests pass, and the Angular build compiles.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-033",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-parity",
+  "timestamp" : "2026-12-14T19:01:09.858805300Z",
+  "typeTag" : "fact",
+  "content" : "Parity harness parity/run.mjs replays 74 recorded legacy responses; the Java 21 backend shows 0 unexplained diffs; 11 framework 400 bodies have no message field.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-034",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-zod4",
+  "timestamp" : "2026-12-14T19:01:12.474304900Z",
+  "typeTag" : "fact",
+  "content" : "zod 4 changes 28 of 37 MCP tool validation error texts versus zod 3.25.76; the owner has not yet decided whether to accept it or pin zod 3.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-035",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-lint",
+  "timestamp" : "2026-12-14T19:01:14.748132600Z",
+  "typeTag" : "context",
+  "content" : "typescript-eslint does not load under TypeScript 7, so mcp-server and frontend lint run ESLint recommended rules on emitted JavaScript.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-036",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-frontend",
+  "timestamp" : "2026-12-14T19:01:17.347121600Z",
+  "typeTag" : "fact",
+  "content" : "React frontend has 81 Vitest tests passing including 13 ported Karma specs; browser click-through was not run.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-037",
+  "namespace" : "serviceforge:migration/java21-react:dev",
+  "sourceTask" : "migration-open-items",
+  "timestamp" : "2026-12-14T19:01:19.652376300Z",
+  "typeTag" : "context",
+  "content" : "Open owner decisions: zod version, MCP technicianId tool wording A B or C, Technician setters, and gate signatures; all gate files stay PENDING.",
+  "status" : "active",
+  "supersededBy" : null
+}, {
+  "id" : "mem-038",
+  "namespace" : "serviceforge:main:dev",
+  "sourceTask" : "modernization-gates",
+  "timestamp" : "2026-12-14T19:01:21.975620800Z",
+  "typeTag" : "fact",
+  "content" : "E2 target design scored 86.1; the as-is C4 set never cleared its review gate in six rounds and the owner accepted it as is.",
+  "status" : "active",
+  "supersededBy" : null
 } ]
