@@ -1,0 +1,50 @@
+# Migration to Java 21 and React: decisions (T-01 to T-07)
+
+Source of the design: `modernization/target/` (E2). Frozen legacy: git tag `legacy-frozen-v1`.
+Recorded 2026-12-14 on branch `migration/java21-react`. These are the owner's decisions, recorded here by the agent; no gate file has been signed.
+
+## Human decisions (T-01 to T-06), as given by the owner in the start prompt
+
+| Task | ADR | Decision |
+|---|---|---|
+| T-01 | ADR-007 unsynchronised job booking | Replicate the legacy behaviour (no new locking). |
+| T-02 | ADR-008 authentication on the six write routes | None. Replicate. Adding authentication is out of scope. |
+| T-03 | ADR-011 MCP tool text naming a `technicianId` field the rows lack | Fix the tool text only. Job row shape unchanged. The exact new wording is shown to the owner before it is committed (T-23). |
+| T-04 | ADR-012 "Confirmed" text after a critic rejection | Replicate. |
+| T-05 | Gate signatures and `gates/locks.json` | Not done. Gate files stay `PENDING`; only a person signs. |
+| T-06 | ADR-018 / C-3 stack labels in UI text | Update "Java 17" and "Angular 17" to the new stack names. Nothing else in the text changes. |
+
+## No database (ADR-005)
+
+The system stays mock and in-memory, seeded at start-up. No database dependency is introduced. This is the explicit decision `AGENTS.md` requires before any such change; here the decision is to keep the in-memory store.
+
+## Pinned versions (T-07, closes assumptions A-5 to A-8; T-AC-2)
+
+Rule: the highest stable release that is at least 14 days old on 2026-12-14, by semver within the line the project already uses. Looked up in the Maven Central and npm registries on that date, not from memory.
+
+| Component | Pin | Released | Where it is pinned (task) |
+|---|---|---|---|
+| Java | 21 (installed JDK 21.0.13) | n/a | `backend/pom.xml` `java.version` (T-13) |
+| Spring Boot parent | 3.5.16 (newest 3.x) | 2026-06-25 | `backend/pom.xml` parent (T-13) |
+| React, react-dom | 19.3.1 | 2026-10-14 | `frontend/package.json` + lock (T-25) |
+| Vite | 8.4.0 | 2026-11-26 | same |
+| @vitejs/plugin-react | 6.3.0 | 2026-11-09 | same |
+| Vitest | 5.1.2 | 2026-11-25 | same |
+| @testing-library/react | 16.3.3 | 2026-08-27 | same |
+| @testing-library/jest-dom | 8.0.0 | 2026-11-19 | same |
+| jsdom | 31.0.1 | 2026-11-13 | same |
+| TypeScript | 7.0.2 | 2026-07-08 | frontend (T-25) and `mcp-server` (T-21) |
+| ESLint | 10.16.0 | 2026-11-27 | frontend (T-33) and `mcp-server` (T-24) |
+| @types/react, @types/react-dom | 19.3.3 and 19.3.0 | 2026-11-25, 2026-09-09 | frontend |
+| react-router-dom | 7.18.7 | 2026-11-24 | frontend (hash routing, T-25) |
+| @modelcontextprotocol/sdk | 1.32.2 (unchanged: already the newest) | 2026-10-23 | `mcp-server/package.json` (T-21) |
+| zod | 4.6.7 (the SDK accepts `^3.25 \|\| ^4`) | 2026-10-12 | `mcp-server/package.json` (T-21) |
+| @types/node | 26.6.11 | 2026-11-26 | `mcp-server` (T-21) |
+| Node | Develop and test on the installed 24.22.1. Runtime floor `>=22.12` (required by Vite 8 and Vitest 5). The current Node LTS line is 26 and is not installed here. | n/a | `engines` fields |
+
+Known risks, to be settled by building and testing, not assumed:
+- **TypeScript 7** is a large jump from the legacy 5.x line. If a tool or the build breaks, fall back to the newest TypeScript that works and record it here.
+- **zod 4** may change the tool-schema rejection text the MCP server returns (AC-3.4). T-22 captures and compares it. A difference is reported to the owner, not absorbed.
+- **Spring Boot 3.5.x** is the last 3.x line; its open-source support window should be checked before release.
+
+Lint rule sets (assumption A-6) are chosen in the tasks that add them (T-24, T-33, T-35).
