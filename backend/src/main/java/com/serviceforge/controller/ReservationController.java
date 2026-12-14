@@ -43,28 +43,4 @@ public class ReservationController {
     public ResponseEntity<?> release(@PathVariable Long id) {
         return ResponseEntity.ok(partService.releaseHold(id));
     }
-
-    @ExceptionHandler({InvalidBookingException.class, HttpMessageNotReadableException.class,
-            org.springframework.web.method.annotation.MethodArgumentTypeMismatchException.class})
-    public ResponseEntity<ApiError> badRequest(Exception e) {
-        String message = e instanceof InvalidBookingException ? e.getMessage()
-                : e instanceof HttpMessageNotReadableException ? "request body is missing or is not valid JSON"
-                : "path id must be a number";
-        return ResponseEntity.status(400).body(new ApiError(message));
-    }
-
-    @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity<ApiError> notFound(IllegalArgumentException e) {
-        return ResponseEntity.status(404).body(new ApiError(e.getMessage()));
-    }
-
-    @ExceptionHandler(IllegalStateException.class)
-    public ResponseEntity<ApiError> conflict(IllegalStateException e) {
-        return ResponseEntity.status(409).body(new ApiError(e.getMessage()));
-    }
-
-    @ExceptionHandler(CriticUnavailableException.class)
-    public ResponseEntity<ApiError> criticUnavailable(CriticUnavailableException e) {
-        return ResponseEntity.status(503).body(new ApiError(e.getMessage()));
-    }
 }
