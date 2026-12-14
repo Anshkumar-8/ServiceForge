@@ -47,7 +47,8 @@ class Feature4LowStockApiTest {
                 criticApproves ? CriticVerdict.approve() : CriticVerdict.reject("no"));
         mvc = MockMvcBuilders.standaloneSetup(
                 new DispatchController(store, new TechnicianAvailabilityService(store), parts,
-                        new JobBoardService(store))).build();
+                        new JobBoardService(store)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
     }
 
     private long reserveViaSku(String sku, long jobId, int qty) throws Exception {
@@ -277,7 +278,8 @@ class Feature4LowStockApiTest {
         };
         MockMvc m = MockMvcBuilders.standaloneSetup(new DispatchController(richStore,
                 new TechnicianAvailabilityService(richStore), new PartService(richStore),
-                new JobBoardService(richStore))).build();
+                new JobBoardService(richStore)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
         m.perform(get("/api/parts/low-stock?threshold=5")).andExpect(status().isOk())
                 .andExpect(content().contentTypeCompatibleWith(MediaType.APPLICATION_JSON))
                 .andExpect(content().string("[]"));

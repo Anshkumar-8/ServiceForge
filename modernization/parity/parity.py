@@ -9,12 +9,24 @@ ROOT = Path(__file__).resolve().parent
 REQUESTS = ROOT / "request-set.json"
 
 
+def normalize_body(raw):
+    try:
+        value = json.loads(raw)
+    except json.JSONDecodeError:
+        return raw
+    if isinstance(value, dict):
+        value.pop("timestamp", None)
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
 def diff_response(left, right):
     diff = {}
     if left["status"] != right["status"]:
         diff["status"] = [left["status"], right["status"]]
-    if left["body"] != right["body"]:
-        diff["body"] = [left["body"], right["body"]]
+    left_body = normalize_body(left["body"])
+    right_body = normalize_body(right["body"])
+    if left_body != right_body:
+        diff["body"] = [left_body, right_body]
     for name in ALLOWLISTED_HEADERS:
         if left["headers"].get(name) != right["headers"].get(name):
             diff["header:" + name] = [left["headers"].get(name), right["headers"].get(name)]
@@ -58,6 +70,16 @@ def main():
         Path(sys.argv[3]).write_text(json.dumps(captured, indent=2, sort_keys=True), encoding="utf-8")
         print(sys.argv[3])
         return 0
+
+    if mode == "compare-baseline":
+        if len(sys.argv) != 4:
+            print("usage: parity.py compare-baseline BASELINE_JSON TARGET_URL", file=sys.stderr)
+            return 2
+        legacy = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+        target = replay(sys.argv[3])
+        diffs = {name: diff_response(legacy[name], target[name]) for name in legacy if diff_response(legacy[name], target[name])}
+        print(json.dumps(diffs, indent=2, sort_keys=True))
+        return 1 if diffs else 0
 
     if mode == "compare":
         if len(sys.argv) != 4:

@@ -46,7 +46,8 @@ class ReleaseReservationTest {
         parts = new PartService(store);
         mvc = MockMvcBuilders.standaloneSetup(
                 new DispatchController(store, new TechnicianAvailabilityService(store), parts,
-                        new JobBoardService(store))).build();
+                        new JobBoardService(store)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
     }
 
     private long reserve(String sku, long jobId, int qty) throws Exception {

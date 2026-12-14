@@ -1,5 +1,6 @@
 package com.serviceforge.service;
 
+import com.serviceforge.controller.ApiErrorAdvice;
 import com.serviceforge.controller.ReservationController;
 import com.serviceforge.data.MockDataStore;
 import org.junit.jupiter.api.Test;
@@ -18,7 +19,8 @@ class ReservationServiceSmokeTest {
     void reserveConfirmReleaseHappyPath() throws Exception {
         MockDataStore store = new MockDataStore();
         store.seed();
-        MockMvc mvc = MockMvcBuilders.standaloneSetup(new ReservationController(new PartService(store))).build();
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(new ReservationController(new PartService(store)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
 
         mvc.perform(post("/api/jobs/1/reservations").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"requestId\":\"r1\",\"user\":\"Sam\",\"items\":[{\"partId\":1,\"quantity\":4}]}"))

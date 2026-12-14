@@ -77,7 +77,8 @@ class Feature2ReservationApiTest {
         mvc = MockMvcBuilders.standaloneSetup(
                 new DispatchController(store, new TechnicianAvailabilityService(store), parts, new JobBoardService(store)),
                 new ReservationController(parts),
-                new JobController(new TechnicianAvailabilityService(store))).build();
+                new JobController(new TechnicianAvailabilityService(store)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
     }
 
     // ---- helpers ---------------------------------------------------------------------------------------------

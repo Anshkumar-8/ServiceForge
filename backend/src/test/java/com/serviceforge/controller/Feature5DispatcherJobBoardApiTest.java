@@ -31,7 +31,8 @@ class Feature5DispatcherJobBoardApiTest {
                 store,
                 new TechnicianAvailabilityService(store),
                 new PartService(store),
-                new JobBoardService(store))).build();
+                new JobBoardService(store)))
+                .setControllerAdvice(new ApiErrorAdvice()).build();
     }
 
     @Test

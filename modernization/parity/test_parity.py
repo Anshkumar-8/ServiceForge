@@ -15,6 +15,11 @@ class ParityDiffTests(unittest.TestCase):
         self.assertEqual(diff["status"], [200, 409])
         self.assertIn("body", diff)
 
+    def test_ignores_boot_timestamp_in_error_bodies(self):
+        left = {"status": 400, "body": '{"timestamp":"2026-01-01T00:00:00Z","status":400}', "headers": {}}
+        right = {"status": 400, "body": '{"timestamp":"2026-01-02T00:00:00Z","status":400}', "headers": {}}
+        self.assertEqual(diff_response(left, right), {})
+
     def test_ignores_unallowlisted_headers(self):
         left = {"status": 200, "body": "{}", "headers": {"date": "Mon"}}
         right = {"status": 200, "body": "{}", "headers": {"date": "Tue"}}
