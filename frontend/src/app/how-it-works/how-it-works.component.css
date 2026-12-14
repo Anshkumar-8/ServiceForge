@@ -55,4 +55,8 @@ code { font-family: Consolas, monospace; font-size: .84rem; background: #f1f5f9;
 .proof div { flex: 1 1 150px; background: var(--okbg); border-radius: 12px; padding: 14px; text-align: center; }
 .proof b { display: block; font-size: 1.7rem; color: var(--ok); line-height: 1.1; }
 .proof span { font-size: .8rem; color: var(--soft); }
+.phase-label { margin: 0 0 4px; color: var(--acc2); font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hcard h3 { margin: 0 0 16px; font-size: 1.1rem; }
+.intervention-card { height: 100%; padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: #f8fafc; }
+.intervention-card p { margin: 8px 0 0; color: var(--soft); font-size: .9rem; }
 @media (max-width: 600px) { .hw-hero { padding: 20px 16px; } .hw-title { font-size: 1.4rem; } }
