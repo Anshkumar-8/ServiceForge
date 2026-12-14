@@ -2,7 +2,9 @@ package com.serviceforge.controller;
 
 import com.serviceforge.data.MockDataStore;
 import com.serviceforge.dto.ApiError;
+import com.serviceforge.model.JobStatus;
 import com.serviceforge.service.InvalidBookingException;
+import com.serviceforge.service.JobBoardService;
 import com.serviceforge.service.PartService;
 import com.serviceforge.service.TechnicianAvailabilityService;
 import org.springframework.http.ResponseEntity;
@@ -16,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeParseException;
 import java.util.LinkedHashMap;
@@ -25,20 +28,44 @@ import java.util.Map;
 @RestController
 public class DispatchController {
 
-    private final MockDataStore dataStore;
     private final TechnicianAvailabilityService availabilityService;
     private final PartService partService;
+    private final JobBoardService jobBoardService;
 
+    // The MockDataStore parameter is kept only because the baseline tests construct the controller with four
+    // arguments (X6, decision recorded in pipeline/decisions/migration-java21-react-decisions.md). It is not read.
     public DispatchController(MockDataStore dataStore, TechnicianAvailabilityService availabilityService,
-                              PartService partService) {
-        this.dataStore = dataStore;
+                              PartService partService, JobBoardService jobBoardService) {
         this.availabilityService = availabilityService;
         this.partService = partService;
+        this.jobBoardService = jobBoardService;
     }
 
     @GetMapping("/api/jobs")
-    public ResponseEntity<?> getJobs() {
-        return ResponseEntity.ok(dataStore.getAllJobs());
+    public ResponseEntity<?> getJobs(@RequestParam(required = false) String date,
+                                     @RequestParam(required = false) String status) {
+        LocalDate parsedDate = null;
+        if (date != null) {
+            if (!date.matches("[0-9]{4}-[0-9]{2}-[0-9]{2}")) {
+                return ResponseEntity.status(400).body(new ApiError("date must use YYYY-MM-DD"));
+            }
+            try {
+                parsedDate = LocalDate.parse(date);
+            } catch (DateTimeParseException e) {
+                return ResponseEntity.status(400).body(new ApiError("date must use YYYY-MM-DD"));
+            }
+        }
+
+        JobStatus parsedStatus = null;
+        if (status != null) {
+            try {
+                parsedStatus = JobStatus.valueOf(status);
+            } catch (IllegalArgumentException e) {
+                return ResponseEntity.status(400).body(new ApiError("status must be SCHEDULED, COMPLETED, or CANCELLED"));
+            }
+        }
+
+        return ResponseEntity.ok(jobBoardService.listJobs(parsedDate, parsedStatus));
     }
 
     /** start and end are ISO local date-times, e.g. 2026-12-02T14:00:00. */

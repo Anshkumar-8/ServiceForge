@@ -1,0 +1,1491 @@
+{
+  "recordedAt": "2026-12-14T17:57:07.917Z",
+  "baseUrl": "http://localhost:8080",
+  "source": "git tag legacy-frozen-v1",
+  "count": 74,
+  "responses": [
+    {
+      "id": "R01",
+      "method": "GET",
+      "path": "/api/technicians",
+      "ac": "AC-1.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "name": "Jordan Reyes",
+          "region": "North"
+        },
+        {
+          "id": 2,
+          "name": "Priya Nair",
+          "region": "South"
+        },
+        {
+          "id": 3,
+          "name": "Sam Okafor",
+          "region": "East"
+        }
+      ]
+    },
+    {
+      "id": "R02",
+      "method": "GET",
+      "path": "/api/technicians/1",
+      "ac": "AC-1.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "name": "Jordan Reyes",
+        "region": "North"
+      }
+    },
+    {
+      "id": "R03",
+      "method": "GET",
+      "path": "/api/technicians/999",
+      "ac": "AC-1.2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No technician with id 999"
+      }
+    },
+    {
+      "id": "R04",
+      "method": "GET",
+      "path": "/api/technicians/abc",
+      "ac": "AC-1.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.515+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/technicians/abc"
+      }
+    },
+    {
+      "id": "R05",
+      "method": "GET",
+      "path": "/api/technicians/1/jobs",
+      "ac": "AC-1.4",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "technicianId": 1,
+          "customerName": "Acme Corp",
+          "startTime": "{{today}}T09:00:00",
+          "endTime": "{{today}}T11:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 2,
+          "technicianId": 1,
+          "customerName": "Northwind Traders",
+          "startTime": "{{today}}T14:00:00",
+          "endTime": "{{today}}T15:30:00",
+          "status": "SCHEDULED"
+        }
+      ]
+    },
+    {
+      "id": "R06",
+      "method": "GET",
+      "path": "/api/technicians/999/jobs",
+      "ac": "AC-1.4",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No technician with id 999"
+      }
+    },
+    {
+      "id": "R07",
+      "method": "GET",
+      "path": "/api/technicians/abc/jobs",
+      "ac": "AC-1.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.545+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/technicians/abc/jobs"
+      }
+    },
+    {
+      "id": "R10",
+      "method": "GET",
+      "path": "/api/jobs",
+      "ac": "AC-4.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "customerName": "Acme Corp",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T09:00:00",
+          "endTime": "{{today}}T11:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 3,
+          "customerName": "Globex",
+          "technicianName": "Priya Nair",
+          "startTime": "{{today}}T10:00:00",
+          "endTime": "{{today}}T12:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 2,
+          "customerName": "Northwind Traders",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T14:00:00",
+          "endTime": "{{today}}T15:30:00",
+          "status": "SCHEDULED"
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "method": "GET",
+      "path": "/api/jobs?date={{today}}",
+      "ac": "AC-4.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "customerName": "Acme Corp",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T09:00:00",
+          "endTime": "{{today}}T11:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 3,
+          "customerName": "Globex",
+          "technicianName": "Priya Nair",
+          "startTime": "{{today}}T10:00:00",
+          "endTime": "{{today}}T12:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 2,
+          "customerName": "Northwind Traders",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T14:00:00",
+          "endTime": "{{today}}T15:30:00",
+          "status": "SCHEDULED"
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "method": "GET",
+      "path": "/api/jobs?status=SCHEDULED",
+      "ac": "AC-4.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "customerName": "Acme Corp",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T09:00:00",
+          "endTime": "{{today}}T11:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 3,
+          "customerName": "Globex",
+          "technicianName": "Priya Nair",
+          "startTime": "{{today}}T10:00:00",
+          "endTime": "{{today}}T12:00:00",
+          "status": "SCHEDULED"
+        },
+        {
+          "id": 2,
+          "customerName": "Northwind Traders",
+          "technicianName": "Jordan Reyes",
+          "startTime": "{{today}}T14:00:00",
+          "endTime": "{{today}}T15:30:00",
+          "status": "SCHEDULED"
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "method": "GET",
+      "path": "/api/jobs?date=not-a-date",
+      "ac": "AC-4.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "date must use YYYY-MM-DD"
+      }
+    },
+    {
+      "id": "R14",
+      "method": "GET",
+      "path": "/api/jobs?status=BOGUS",
+      "ac": "AC-4.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "status must be SCHEDULED, COMPLETED, or CANCELLED"
+      }
+    },
+    {
+      "id": "R20",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?start={{today}}T12:00:00&end={{today}}T13:00:00",
+      "ac": "AC-3.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "technicianId": 1,
+        "start": "{{today}}T12:00:00",
+        "end": "{{today}}T13:00:00",
+        "available": true,
+        "travelBufferMinutes": 45
+      }
+    },
+    {
+      "id": "R21",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?start={{today}}T09:30:00&end={{today}}T10:30:00",
+      "ac": "AC-3.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "technicianId": 1,
+        "start": "{{today}}T09:30:00",
+        "end": "{{today}}T10:30:00",
+        "available": false,
+        "travelBufferMinutes": 45
+      }
+    },
+    {
+      "id": "R22",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?start={{today}}T11:30:00&end={{today}}T12:30:00",
+      "ac": "AC-3.8",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "technicianId": 1,
+        "start": "{{today}}T11:30:00",
+        "end": "{{today}}T12:30:00",
+        "available": false,
+        "travelBufferMinutes": 45
+      }
+    },
+    {
+      "id": "R23",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?end={{today}}T13:00:00",
+      "ac": "AC-3.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.588+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/technicians/1/availability"
+      }
+    },
+    {
+      "id": "R24",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?start={{today}}T12:00:00",
+      "ac": "AC-3.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.594+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/technicians/1/availability"
+      }
+    },
+    {
+      "id": "R25",
+      "method": "GET",
+      "path": "/api/technicians/1/availability",
+      "ac": "AC-3.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.596+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/technicians/1/availability"
+      }
+    },
+    {
+      "id": "R26",
+      "method": "GET",
+      "path": "/api/technicians/1/availability?start=bad&end=worse",
+      "ac": "AC-3.4",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "start and end must be ISO date-times like 2026-12-02T14:00:00"
+      }
+    },
+    {
+      "id": "R27",
+      "method": "GET",
+      "path": "/api/technicians/999/availability?start={{today}}T12:00:00&end={{today}}T13:00:00",
+      "ac": "AC-3.4",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No technician with id 999"
+      }
+    },
+    {
+      "id": "R30",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.1",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 4,
+        "technicianId": 2,
+        "customerName": "Parity Co",
+        "startTime": "{{today}}T16:00:00",
+        "endTime": "{{today}}T17:00:00",
+        "status": "SCHEDULED"
+      }
+    },
+    {
+      "id": "R31",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.9",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "Technician Priya Nair already has a job from {{today}}T16:00 to {{today}}T17:00 that conflicts with {{today}}T17:30 to {{today}}T18:30 (including a 45-minute travel buffer)"
+      }
+    },
+    {
+      "id": "R32",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.9",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 5,
+        "technicianId": 2,
+        "customerName": "Parity Three",
+        "startTime": "{{today}}T17:45:00",
+        "endTime": "{{today}}T18:45:00",
+        "status": "SCHEDULED"
+      }
+    },
+    {
+      "id": "R33",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.722+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/jobs"
+      }
+    },
+    {
+      "id": "R34",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.730+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/jobs"
+      }
+    },
+    {
+      "id": "R35",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.737+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/jobs"
+      }
+    },
+    {
+      "id": "R36",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.742+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/jobs"
+      }
+    },
+    {
+      "id": "R37",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.745+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/jobs"
+      }
+    },
+    {
+      "id": "R38",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.4",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No technician with id 999"
+      }
+    },
+    {
+      "id": "R39",
+      "method": "POST",
+      "path": "/api/jobs",
+      "ac": "AC-2.5",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "End time {{today}}T19:00 must be after start time {{today}}T20:00"
+      }
+    },
+    {
+      "id": "R40",
+      "method": "GET",
+      "path": "/api/parts",
+      "ac": "AC-5.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "sku": "CAP-40UF",
+          "name": "Capacitor 40uF",
+          "quantityOnHand": 10,
+          "stock": 10,
+          "available": 10
+        },
+        {
+          "id": 2,
+          "sku": "CTR-24V",
+          "name": "Contactor 24V",
+          "quantityOnHand": 3,
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 3,
+          "sku": "THM-STD",
+          "name": "Thermostat",
+          "quantityOnHand": 0,
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 4,
+          "sku": "CMP-CLUTCH",
+          "name": "Compressor Clutch",
+          "quantityOnHand": 1,
+          "stock": 1,
+          "available": 1
+        },
+        {
+          "id": 5,
+          "sku": "FLT-16",
+          "name": "Filter 16in",
+          "quantityOnHand": 5,
+          "stock": 5,
+          "available": 5
+        }
+      ]
+    },
+    {
+      "id": "R41",
+      "method": "GET",
+      "path": "/api/parts/CAP-40UF",
+      "ac": "AC-5.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "sku": "CAP-40UF",
+        "name": "Capacitor 40uF",
+        "quantityOnHand": 10,
+        "stock": 10,
+        "available": 10
+      }
+    },
+    {
+      "id": "R42",
+      "method": "GET",
+      "path": "/api/parts/NOPE",
+      "ac": "AC-5.2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "unknown sku 'NOPE'; known skus are CAP-40UF, CTR-24V, THM-STD, CMP-CLUTCH, FLT-16"
+      }
+    },
+    {
+      "id": "R43",
+      "method": "GET",
+      "path": "/api/parts/low-stock",
+      "ac": "AC-5.3",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "threshold is required and must be a whole number from 0 to 2147483647"
+      }
+    },
+    {
+      "id": "R44",
+      "method": "GET",
+      "path": "/api/parts/low-stock?threshold=5",
+      "ac": "AC-5.3",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 3,
+          "sku": "THM-STD",
+          "name": "Thermostat",
+          "quantityOnHand": 0,
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 4,
+          "sku": "CMP-CLUTCH",
+          "name": "Compressor Clutch",
+          "quantityOnHand": 1,
+          "stock": 1,
+          "available": 1
+        },
+        {
+          "id": 2,
+          "sku": "CTR-24V",
+          "name": "Contactor 24V",
+          "quantityOnHand": 3,
+          "stock": 3,
+          "available": 3
+        },
+        {
+          "id": 5,
+          "sku": "FLT-16",
+          "name": "Filter 16in",
+          "quantityOnHand": 5,
+          "stock": 5,
+          "available": 5
+        }
+      ]
+    },
+    {
+      "id": "R45",
+      "method": "GET",
+      "path": "/api/parts/low-stock?threshold=abc",
+      "ac": "AC-5.4",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "threshold is required and must be a whole number from 0 to 2147483647"
+      }
+    },
+    {
+      "id": "R46",
+      "method": "GET",
+      "path": "/api/parts/low-stock?threshold=-1",
+      "ac": "AC-5.4",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "threshold is required and must be a whole number from 0 to 2147483647"
+      }
+    },
+    {
+      "id": "R50",
+      "method": "POST",
+      "path": "/api/parts/CAP-40UF/reservations",
+      "ac": "AC-6.1",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "sku": "CAP-40UF",
+        "jobId": 1,
+        "quantity": 2,
+        "partId": 1,
+        "user": "api",
+        "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+        "createdAt": "{{today}}T17:57:07.787363100Z",
+        "status": "HELD"
+      }
+    },
+    {
+      "id": "R51",
+      "method": "POST",
+      "path": "/api/parts/CAP-40UF/reservations",
+      "ac": "AC-6.8",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "Job 1 already has an active reservation for CAP-40UF"
+      }
+    },
+    {
+      "id": "R52",
+      "method": "POST",
+      "path": "/api/parts/CAP-40UF/reservations",
+      "ac": "AC-6.7",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "jobId is required"
+      }
+    },
+    {
+      "id": "R53",
+      "method": "POST",
+      "path": "/api/parts/CAP-40UF/reservations",
+      "ac": "AC-6.7",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "quantity must be at least 1"
+      }
+    },
+    {
+      "id": "R54",
+      "method": "POST",
+      "path": "/api/parts/NOPE/reservations",
+      "ac": "AC-6.8",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "unknown sku 'NOPE'; known skus are CAP-40UF, CTR-24V, THM-STD, CMP-CLUTCH, FLT-16"
+      }
+    },
+    {
+      "id": "R55",
+      "method": "POST",
+      "path": "/api/parts/THM-STD/reservations",
+      "ac": "AC-6.9",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "insufficient stock for THM-STD: requested 1, available 0"
+      }
+    },
+    {
+      "id": "R56",
+      "method": "POST",
+      "path": "/api/parts/CTR-24V/reservations",
+      "ac": "AC-6.8",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No job with id 999"
+      }
+    },
+    {
+      "id": "R60",
+      "method": "GET",
+      "path": "/api/reservations",
+      "ac": "AC-10.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "sku": "CAP-40UF",
+          "jobId": 1,
+          "quantity": 2,
+          "partId": 1,
+          "user": "api",
+          "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+          "createdAt": "{{today}}T17:57:07.787363100Z",
+          "status": "HELD"
+        }
+      ]
+    },
+    {
+      "id": "R61",
+      "method": "GET",
+      "path": "/api/reservations?sku=CAP-40UF",
+      "ac": "AC-10.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "sku": "CAP-40UF",
+          "jobId": 1,
+          "quantity": 2,
+          "partId": 1,
+          "user": "api",
+          "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+          "createdAt": "{{today}}T17:57:07.787363100Z",
+          "status": "HELD"
+        }
+      ]
+    },
+    {
+      "id": "R62",
+      "method": "GET",
+      "path": "/api/reservations?sku=NOPE",
+      "ac": "AC-10.2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "unknown sku 'NOPE'; known skus are CAP-40UF, CTR-24V, THM-STD, CMP-CLUTCH, FLT-16"
+      }
+    },
+    {
+      "id": "R63",
+      "method": "GET",
+      "path": "/api/reservations?jobId=1",
+      "ac": "AC-10.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "sku": "CAP-40UF",
+          "jobId": 1,
+          "quantity": 2,
+          "partId": 1,
+          "user": "api",
+          "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+          "createdAt": "{{today}}T17:57:07.787363100Z",
+          "status": "HELD"
+        }
+      ]
+    },
+    {
+      "id": "R64",
+      "method": "GET",
+      "path": "/api/reservations?jobId=abc",
+      "ac": "AC-10.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "timestamp": "{{today}}T17:57:07.830+00:00",
+        "status": 400,
+        "error": "Bad Request",
+        "path": "/api/reservations"
+      }
+    },
+    {
+      "id": "R70",
+      "method": "POST",
+      "path": "/api/jobs/3/reservations",
+      "ac": "AC-7.1",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "requestId": "parity-multi-1",
+        "jobId": 3,
+        "user": "parity",
+        "notes": "plain note",
+        "createdAt": "{{today}}T17:57:07.837385400Z",
+        "reservations": [
+          {
+            "id": 2,
+            "sku": "FLT-16",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 5,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "HELD"
+          },
+          {
+            "id": 3,
+            "sku": "CTR-24V",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 2,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "HELD"
+          }
+        ],
+        "status": "HELD"
+      }
+    },
+    {
+      "id": "R71",
+      "method": "POST",
+      "path": "/api/jobs/3/reservations",
+      "ac": "AC-7.5",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "requestId": "parity-multi-1",
+        "jobId": 3,
+        "user": "parity",
+        "notes": "plain note",
+        "createdAt": "{{today}}T17:57:07.837385400Z",
+        "reservations": [
+          {
+            "id": 2,
+            "sku": "FLT-16",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 5,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "HELD"
+          },
+          {
+            "id": 3,
+            "sku": "CTR-24V",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 2,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "HELD"
+          }
+        ],
+        "status": "HELD"
+      }
+    },
+    {
+      "id": "R72",
+      "method": "POST",
+      "path": "/api/jobs/3/reservations",
+      "ac": "AC-7.5",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "requestId 'parity-multi-1' was already used for a different request"
+      }
+    },
+    {
+      "id": "R73",
+      "method": "POST",
+      "path": "/api/jobs/2/reservations",
+      "ac": "AC-7.8",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "Part unavailable: Thermostat has no available stock (requested 1)"
+      }
+    },
+    {
+      "id": "R73b",
+      "method": "GET",
+      "path": "/api/parts/CAP-40UF",
+      "ac": "AC-7.8",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "sku": "CAP-40UF",
+        "name": "Capacitor 40uF",
+        "quantityOnHand": 10,
+        "stock": 10,
+        "available": 8
+      }
+    },
+    {
+      "id": "R73c",
+      "method": "POST",
+      "path": "/api/jobs/2/reservations",
+      "ac": "AC-7.4",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No part with id 99"
+      }
+    },
+    {
+      "id": "R74",
+      "method": "POST",
+      "path": "/api/jobs/2/reservations",
+      "ac": "AC-7.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "items must contain at least one part"
+      }
+    },
+    {
+      "id": "R75",
+      "method": "POST",
+      "path": "/api/jobs/999/reservations",
+      "ac": "AC-7.3",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No job with id 999"
+      }
+    },
+    {
+      "id": "R76",
+      "method": "POST",
+      "path": "/api/jobs/abc/reservations",
+      "ac": "AC-10.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "path id must be a number"
+      }
+    },
+    {
+      "id": "R80",
+      "method": "POST",
+      "path": "/api/reservations/1/confirm",
+      "ac": "AC-8.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "sku": "CAP-40UF",
+        "jobId": 1,
+        "quantity": 2,
+        "partId": 1,
+        "user": "api",
+        "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+        "createdAt": "{{today}}T17:57:07.787363100Z",
+        "status": "CONFIRMED"
+      }
+    },
+    {
+      "id": "R81",
+      "method": "POST",
+      "path": "/api/reservations/1/confirm",
+      "ac": "AC-8.2",
+      "status": 409,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "Reservation 1 is CONFIRMED; only HELD reservations can be confirmed"
+      }
+    },
+    {
+      "id": "R82",
+      "method": "POST",
+      "path": "/api/reservations/999/confirm",
+      "ac": "AC-8.2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No reservation with id 999"
+      }
+    },
+    {
+      "id": "R83",
+      "method": "POST",
+      "path": "/api/reservations/abc/confirm",
+      "ac": "AC-10.2",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "path id must be a number"
+      }
+    },
+    {
+      "id": "R90",
+      "method": "POST",
+      "path": "/api/reservations/2/release",
+      "ac": "AC-9.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 2,
+        "sku": "FLT-16",
+        "jobId": 3,
+        "quantity": 1,
+        "partId": 5,
+        "user": "parity",
+        "notes": "plain note",
+        "requestId": "parity-multi-1",
+        "createdAt": "{{today}}T17:57:07.837385400Z",
+        "status": "RELEASED"
+      }
+    },
+    {
+      "id": "R91",
+      "method": "POST",
+      "path": "/api/reservations/2/release",
+      "ac": "AC-9.2",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 2,
+        "sku": "FLT-16",
+        "jobId": 3,
+        "quantity": 1,
+        "partId": 5,
+        "user": "parity",
+        "notes": "plain note",
+        "requestId": "parity-multi-1",
+        "createdAt": "{{today}}T17:57:07.837385400Z",
+        "status": "RELEASED"
+      }
+    },
+    {
+      "id": "R92",
+      "method": "POST",
+      "path": "/api/reservations/999/release",
+      "ac": "AC-9.2",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No reservation with id 999"
+      }
+    },
+    {
+      "id": "R93",
+      "method": "DELETE",
+      "path": "/api/reservations/1",
+      "ac": "AC-9.4",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "id": 1,
+        "sku": "CAP-40UF",
+        "jobId": 1,
+        "quantity": 2,
+        "partId": 1,
+        "user": "api",
+        "requestId": "96b8ec52-58d0-4a06-8e02-6acd28024b24",
+        "createdAt": "{{today}}T17:57:07.787363100Z",
+        "status": "CONFIRMED"
+      }
+    },
+    {
+      "id": "R94",
+      "method": "DELETE",
+      "path": "/api/reservations/1",
+      "ac": "AC-9.4",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No reservation with id 1"
+      }
+    },
+    {
+      "id": "R95",
+      "method": "DELETE",
+      "path": "/api/reservations/abc",
+      "ac": "AC-9.5",
+      "status": 400,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "reservation id must be a number, got 'abc'"
+      }
+    },
+    {
+      "id": "R96",
+      "method": "DELETE",
+      "path": "/api/reservations/999",
+      "ac": "AC-9.5",
+      "status": 404,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "message": "No reservation with id 999"
+      }
+    },
+    {
+      "id": "R97",
+      "method": "POST",
+      "path": "/api/jobs/3/reservations",
+      "ac": "AC-7.5",
+      "status": 201,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": {
+        "requestId": "parity-multi-1",
+        "jobId": 3,
+        "user": "parity",
+        "notes": "plain note",
+        "createdAt": "{{today}}T17:57:07.837385400Z",
+        "reservations": [
+          {
+            "id": 2,
+            "sku": "FLT-16",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 5,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "RELEASED"
+          },
+          {
+            "id": 3,
+            "sku": "CTR-24V",
+            "jobId": 3,
+            "quantity": 1,
+            "partId": 2,
+            "user": "parity",
+            "notes": "plain note",
+            "requestId": "parity-multi-1",
+            "createdAt": "{{today}}T17:57:07.837385400Z",
+            "status": "HELD"
+          }
+        ],
+        "status": "RELEASED"
+      }
+    },
+    {
+      "id": "R98",
+      "method": "GET",
+      "path": "/api/parts",
+      "ac": "AC-5.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 1,
+          "sku": "CAP-40UF",
+          "name": "Capacitor 40uF",
+          "quantityOnHand": 10,
+          "stock": 10,
+          "available": 10
+        },
+        {
+          "id": 2,
+          "sku": "CTR-24V",
+          "name": "Contactor 24V",
+          "quantityOnHand": 3,
+          "stock": 3,
+          "available": 2
+        },
+        {
+          "id": 3,
+          "sku": "THM-STD",
+          "name": "Thermostat",
+          "quantityOnHand": 0,
+          "stock": 0,
+          "available": 0
+        },
+        {
+          "id": 4,
+          "sku": "CMP-CLUTCH",
+          "name": "Compressor Clutch",
+          "quantityOnHand": 1,
+          "stock": 1,
+          "available": 1
+        },
+        {
+          "id": 5,
+          "sku": "FLT-16",
+          "name": "Filter 16in",
+          "quantityOnHand": 5,
+          "stock": 5,
+          "available": 5
+        }
+      ]
+    },
+    {
+      "id": "R99",
+      "method": "GET",
+      "path": "/api/reservations",
+      "ac": "AC-10.1",
+      "status": 200,
+      "headers": {
+        "content-type": "application/json",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": [
+        {
+          "id": 3,
+          "sku": "CTR-24V",
+          "jobId": 3,
+          "quantity": 1,
+          "partId": 2,
+          "user": "parity",
+          "notes": "plain note",
+          "requestId": "parity-multi-1",
+          "createdAt": "{{today}}T17:57:07.837385400Z",
+          "status": "HELD"
+        }
+      ]
+    },
+    {
+      "id": "C01",
+      "method": "OPTIONS",
+      "path": "/api/jobs",
+      "ac": "AC-14.6",
+      "status": 200,
+      "headers": {
+        "access-control-allow-origin": "http://localhost:4200",
+        "access-control-allow-methods": "GET,POST,PUT,DELETE,OPTIONS",
+        "access-control-max-age": "1800",
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": ""
+    },
+    {
+      "id": "C02",
+      "method": "OPTIONS",
+      "path": "/api/jobs",
+      "ac": "AC-14.6",
+      "status": 403,
+      "headers": {
+        "vary": "Origin, Access-Control-Request-Method, Access-Control-Request-Headers"
+      },
+      "body": "Invalid CORS request"
+    }
+  ]
+}

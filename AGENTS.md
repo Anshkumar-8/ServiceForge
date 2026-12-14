@@ -36,6 +36,7 @@ npm start                    # serves http://localhost:4200
 | Project-wide rules | `pipeline/rules/` (no-overlap booking, job-notes injection) and `.claude/rules/review-checklist-rule.md` (the code-review standard). New ones are added the first time a shipped bug needs a standing rule |
 | Memory (decisions retrieved just in time) | `memory_pipeline/`; read with `pipeline/memory-read.sh`, write with `pipeline/memory-write.sh` |
 | Guardrails and the MCP dispatcher server | `mcp-server/`, `.mcp.json`, hooks in `.claude/settings.json` |
+| Modernization (reverse engineering E1, target design E2): contract, agents, skills, Step 0 tools | `modernization/README.md`, `.claude/agents/` and `.github/agents/` (12 agents), `.claude/skills/re-*` and `e2-*`, `scripts/re/`; frozen checkpoint is git tag `legacy-frozen-v1` |
 | Review reports | `docs/reviews/feature-N-review.md` |
 
 ## Coding conventions

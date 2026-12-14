@@ -13,3 +13,12 @@ frontend/.angular/
 
 # Local hook evidence
 .claude/hook-logs/
+
+# Private orchestration/memory run evidence (local only, not pushed)
+pipeline/runs/
+
+scripts/re/node_modules/
+
+# Frontend (React) build output
+frontend/.lint-out/
+*.tsbuildinfo

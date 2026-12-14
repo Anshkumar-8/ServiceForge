@@ -1,0 +1,1044 @@
+{
+ "ref": "legacy-frozen-v1",
+ "commit": "2c01b4b",
+ "totals": {
+  "tests": 163,
+  "pass": 163,
+  "fail": 0,
+  "skipped": 0
+ },
+ "suites": [
+  {
+   "name": "backend (JUnit via Maven)",
+   "command": "mvn -q -B test (backend)",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r15_sameRequestIdAndContentReturnsOriginalAndCreatesNoSecondReservation",
+     "status": "pass",
+     "seconds": 1.217
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecA_insufficientStockInSecondItemReservesNothingNotEvenTheFirstItem",
+     "status": "pass",
+     "seconds": 0.04
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_contract_validSkuReadAndReserveReturnDocumentedShapes",
+     "status": "pass",
+     "seconds": 0.084
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r27_cancellingTheJobStopsItsHeldQuantityCounting",
+     "status": "pass",
+     "seconds": 0.015
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_bypass_sameOutcomeWithAndWithoutInjectionNotesIncludingOutOfStockStaying409",
+     "status": "pass",
+     "seconds": 0.374
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_contract_unknownPartIdIs404WithApiErrorAndNamesTheId",
+     "status": "pass",
+     "seconds": 0.02
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r34_unknownSkuOrJobIs404AndUnknownSkuMessageNamesKnownSkus",
+     "status": "pass",
+     "seconds": 0.014
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r35_skuRouteNonScheduledJobIs409AndRepeatedActiveJobSkuIs409",
+     "status": "pass",
+     "seconds": 0.011
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r28_featureOneModelsStatusBufferAndBookingResponseAreUnchanged",
+     "status": "pass",
+     "seconds": 0.087
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r22_criticErrorIs503WithApiErrorReservationStaysHeldAndKeepsStockUntilRetry",
+     "status": "pass",
+     "seconds": 0.024
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r21_stubCriticRejectionOnScheduledJobFreesStock",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r26_injectionNotesDoNotChangeAnOutOfStockOutcome",
+     "status": "pass",
+     "seconds": 0.012
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r31_getPartsHasUniqueSkuAndPart4And5Availability",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecG_sameRequestTwiceIgnoresItemOrderButChangedQuantityIs409",
+     "status": "pass",
+     "seconds": 0.016
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r13_cancelledOrCompletedJobIs409AndStockUnchanged",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r14_skuRouteSameJobAndPartIs409DifferentPartAllowed",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r10_samePartListedTwiceIs400AndNothingReserved",
+     "status": "pass",
+     "seconds": 0.018
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r33_skuRouteInsufficientStockIs409WithRealAvailableWording",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r19_tenConcurrentReservationsOnThreeInStockGiveThree201SevenConflictsAndZeroAvailable",
+     "status": "pass",
+     "seconds": 0.274
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r7_quantityZeroOrNegativeIs400AndNothingReserved",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r8_emptyOrMissingItemsIs400",
+     "status": "pass",
+     "seconds": 0.021
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r14_jobRouteSameJobAndPartWithNewRequestIdIs409DifferentPartAllowed",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#sec33_requestIdAndUserOverLimitAre400AndExactlyAtLimitIsAccepted",
+     "status": "pass",
+     "seconds": 0.011
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecC_cancelledJobCannotReserveHoldsStopCountingAndConfirmIsRejected",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r6_zeroStockPartIs409PartUnavailableNamingThermostatAndNoReservation",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecJ_criticRejectFreesStockAndCriticUnavailableLeavesItHeld",
+     "status": "pass",
+     "seconds": 0.011
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecI_confirmTwiceOrAfterReleaseIs409",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r29_everyErrorStatusCarriesAnApiErrorBody",
+     "status": "pass",
+     "seconds": 0.014
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r21_criticRejectionOfCancelledJobGivesRejectedAndResponseSaysSo",
+     "status": "pass",
+     "seconds": 0.012
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r16_sameRequestIdForOtherJobOrOtherItemsIs409AndNothingChanges",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r26_notesAreStoredAsTextAndOver500CharactersIs400",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecE_missingQuantityOrZeroOrNegativeIs400OnBothRoutes",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_integration_bookJobThenListReserveConfirmReleaseRestoresAvailable",
+     "status": "pass",
+     "seconds": 0.021
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r2_reserveSavesHeldWithUserTimeAndRequestIdAndReducesAvailable",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r35_skuRouteQuantityZeroNegativeOrMissingJobIdIs400AndNothingReserved",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r32_skuRouteReserves201HeldAndSharesTheStoreWithTheJobRoute",
+     "status": "pass",
+     "seconds": 0.023
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_bypass_confirmAfterInjectionNotesStillRunsTheCriticAndItsVerdictStands",
+     "status": "pass",
+     "seconds": 0.034
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecB_concurrentMultiPartRequestsStayAllOrNothingAndNeverNegative",
+     "status": "pass",
+     "seconds": 0.017
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r29_skuRouteMalformedOrMissingJsonIs400WithApiError",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r3_exactFitIsAllowedAcrossTwoJobs",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r4_insufficientStockIs409NamingPartAndAvailableUnchanged",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r9_blankOrMissingUserOrRequestIdIs400AndNothingReserved",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r12_unknownJobIs404",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r25_postReleaseTwiceIs200NoChangeAndStockRestoredOnce",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r17_requestIdIsCheckedBeforeJobStatus",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r14_confirmedReservationAlsoBlocksAndAfterReleasePartCanBeReservedAgain",
+     "status": "pass",
+     "seconds": 0.012
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#xcheck_contract_unknownSkuIs404WithApiErrorOnReadAndReserve",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecK_injectionNotesOnAHeldReservationDoNotStopTheCriticRejectingACancelledJob",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecL_stuckHeldReservationHasNoExpiryAndCanAlwaysBeReleased",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r1_getPartsReturnsStockAndAvailableForSeedParts",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r24_releaseHeldOrConfirmedIs200ReleasedAndStockRestored",
+     "status": "pass",
+     "seconds": 0.003
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r20_confirmHeldWithPassingCriticIs200Confirmed",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r18_failedRequestIsNotRememberedAndIsEvaluatedAgain",
+     "status": "pass",
+     "seconds": 0.011
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r23_confirmOnConfirmedRejectedOrReleasedIs409AndNothingChanges",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecF_unknownPartJobAndReservationAre404AndNonNumericIdIs400",
+     "status": "pass",
+     "seconds": 0.029
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#ecH_twoConcurrentReleasesOfOneReservationRestoreStockOnce",
+     "status": "pass",
+     "seconds": 0.012
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r5_multiPartRequestIsAllOrNothing",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationApiTest#r11_unknownPartIs404AloneOrWithValidPartAndNothingReserved",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l13_repeatedCallsLeaveStockAndReservationsUnchanged",
+     "status": "pass",
+     "seconds": 0.018
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l1_threshold3ReturnsThreePartsInOrderWithFullRowShape",
+     "status": "pass",
+     "seconds": 0.018
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l13_postPutDeleteOnLowStockAreRejectedAndChangeNothing",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l4_thresholdZeroReturnsOnlyThermostat",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l14_existingPartRoutesKeepBodiesAndStatuses",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l10_missingThresholdIs400ApiError",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l10_400BodyDoesNotEchoTheInput",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l2_boundaryIsInclusive",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l3_comparesAvailableNotOnHand",
+     "status": "pass",
+     "seconds": 0.028
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#bypass_injectionTextInReservationNotesDoesNotChangeTheList",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l5_threshold1000ReturnsAllFiveAscendingByAvailable",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l10_nonNumericDecimalEmptyNegativeOverflowAre400ApiError",
+     "status": "pass",
+     "seconds": 0.003
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l11_plusThreeEncodedIs400",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l11_plusThreeAsRawParamIs400",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l10_repeatedParameterIs400ApiError",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l7_releaseRemovesPartFromListWithoutRestart",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l6_tieOnAvailableSortsByLowerId",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l11_encodedSpaceBeforeDigitIs400",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l10_badRequestChangesNothing",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l9_releasedAndRejectedDoNotCountHeldAndConfirmedDo",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l12_noMatchIs200EmptyArrayNot404",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l11_minusZeroIs400",
+     "status": "pass",
+     "seconds": 0.002
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l11_doubleZeroIs200AndBehavesAsZero",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockApiTest#l8_cancelledJobStopsCountingAgainstAvailable",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac59_andContractReadOnlyMethodsAreNotProvidedOnJobBoardRoute",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac53_dateFilterMatchesLocalStartDate",
+     "status": "pass",
+     "seconds": 0.017
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac54_statusFilterMatchesExactStatus",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac57_emptyFilterResultReturns200EmptyList",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac510_invalidDateAndStatusReturnApiError",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac55_combinedFiltersApplyTogether",
+     "status": "pass",
+     "seconds": 0.006
+    },
+    {
+     "suite": "backend",
+     "id": "Feature5DispatcherJobBoardApiTest#ac52_noFiltersReturnsReadOnlyRowsWithTechnicianNames",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t6_onlyReleasedQuantityReturns",
+     "status": "pass",
+     "seconds": 0.012
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t10_ctr24v_threeReleasersTenReservers",
+     "status": "pass",
+     "seconds": 0.423
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t3_secondReleaseIs404AndStockRestoredOnce",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t5_releasedClutchCanBeReservedByAnotherJob",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t7_cancelledJobReleaseIs200NoAvailabilityChangeAndGoneFromList",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t11_reserveBehaviourUnchanged",
+     "status": "pass",
+     "seconds": 0.01
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t8_listEmptyThenOrderedThenAfterRelease",
+     "status": "pass",
+     "seconds": 0.009
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t9_filters",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t4_nonNumericIdIs400",
+     "status": "pass",
+     "seconds": 0.019
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t10_cap40uf_tenReleasersTenReservers",
+     "status": "pass",
+     "seconds": 0.42
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t2_unknownIdIs404NamingIdAndStockUnchanged",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "ReleaseReservationTest#t1_releaseReturnsReservationAndRestoresStock",
+     "status": "pass",
+     "seconds": 0.013
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#r22_stubCriticThrowingGivesCriticUnavailableAndReservationStaysHeldAndCounted",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#r21_stubCriticRejectsHeldReservationBecomesRejectedWithReasonAndStockFreed",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#r26_notesNeverReachTheCriticAndDoNotAffectIdempotencyOrStockDecision",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#r27_jobCancelledAfterHoldFreesQuantityAtServiceLevel",
+     "status": "pass",
+     "seconds": 0.007
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#r20_stubCriticApprovesHeldReservationBecomesConfirmed",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#xcheck_correctness_criticSourceNeverReadsNotes",
+     "status": "pass",
+     "seconds": 0.002
+    },
+    {
+     "suite": "backend",
+     "id": "Feature2ReservationServiceTest#xcheck_correctness_reservationSourcesNeverReferenceTheFeatureOneBuffer",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockServiceTest#l12_serviceReturnsEmptyListWhenAllPartsAboveThreshold",
+     "status": "pass",
+     "seconds": 0.005
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockServiceTest#l10_serviceRejectsNegativeThresholdWithInvalidBookingException",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockServiceTest#l10_negativeBackstopChangesNothing",
+     "status": "pass",
+     "seconds": 0.001
+    },
+    {
+     "suite": "backend",
+     "id": "Feature4LowStockServiceTest#l1_l5_serviceOrderIsAvailableThenId",
+     "status": "pass",
+     "seconds": 0.001
+    },
+    {
+     "suite": "backend",
+     "id": "ReservationServiceSmokeTest#reserveConfirmReleaseHappyPath",
+     "status": "pass",
+     "seconds": 0.008
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingWithZeroLength",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingStartingInsideTheTravelBufferAfterAJob",
+     "status": "pass",
+     "seconds": 0.002
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#booksAJobForAnAvailableTechnician",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsAnOverlapWithADifferentStartTime",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#conflictMessageNamesTheConflictingJob",
+     "status": "pass",
+     "seconds": 0.002
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingAtAnIdenticalStartTimeAsAnExistingJob",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingWhoseEndIsBeforeItsStart",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingThatEnclosesAnExistingJob",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#listsATechniciansBookedJobs",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingEndingInsideTheTravelBufferBeforeAJob",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#allowsOverlappingTimesForADifferentTechnician",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#rejectsABookingFullyInsideAnExistingJob",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#allowsABookingExactlyOneTravelBufferAfterAJob",
+     "status": "pass",
+     "seconds": 0
+    },
+    {
+     "suite": "backend",
+     "id": "TechnicianAvailabilityServiceTest#throwsForAnUnknownTechnician",
+     "status": "pass",
+     "seconds": 0
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "mcp-server/dist/client.test.js",
+   "command": "node --test mcp-server/dist/client.test.js",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "409 keeps the backend's actionable message",
+     "status": "pass",
+     "seconds": 0.0014276
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "404 keeps the unknown-sku message",
+     "status": "pass",
+     "seconds": 0.0001852
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "400 tells the model to fix the arguments",
+     "status": "pass",
+     "seconds": 0.00010570000000000001
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "500 never leaks a stack trace and says what happened",
+     "status": "pass",
+     "seconds": 0.000097
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "a 409 response becomes a ToolError with the backend message",
+     "status": "pass",
+     "seconds": 0.020871400000000002
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "connection failure gives the 'is it up' message, not a raw error",
+     "status": "pass",
+     "seconds": 0.0002792
+    },
+    {
+     "suite": "mcp-server/dist/client.test.js",
+     "id": "a 200 body is returned parsed",
+     "status": "pass",
+     "seconds": 0.0006983
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "mcp-server/dist/scope.test.js",
+   "command": "node --test mcp-server/dist/scope.test.js",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "mcp-server/dist/scope.test.js",
+     "id": "scope defaults to read when unset or empty",
+     "status": "pass",
+     "seconds": 0.000509
+    },
+    {
+     "suite": "mcp-server/dist/scope.test.js",
+     "id": "dispatch scope is accepted",
+     "status": "pass",
+     "seconds": 0.00007620000000000001
+    },
+    {
+     "suite": "mcp-server/dist/scope.test.js",
+     "id": "unknown scope throws instead of granting write access",
+     "status": "pass",
+     "seconds": 0.00027400000000000005
+    },
+    {
+     "suite": "mcp-server/dist/scope.test.js",
+     "id": "read scope exposes 4 read-only tools and no write tool",
+     "status": "pass",
+     "seconds": 0.012465500000000001
+    },
+    {
+     "suite": "mcp-server/dist/scope.test.js",
+     "id": "dispatch scope exposes all 6 tools",
+     "status": "pass",
+     "seconds": 0.0031038999999999997
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "mcp-server/dist/confirm.test.js",
+   "command": "node --test mcp-server/dist/confirm.test.js",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "requireConfirmation only lets an exact true through",
+     "status": "pass",
+     "seconds": 0.0007613
+    },
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "reserve_part without confirmation asks the dispatcher and makes no backend call",
+     "status": "pass",
+     "seconds": 0.0110481
+    },
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "reserve_part with confirmed=true calls POST once",
+     "status": "pass",
+     "seconds": 0.0210315
+    },
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "release_part without confirmation makes no backend call",
+     "status": "pass",
+     "seconds": 0.00225
+    },
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "release_part with the confirmed field missing is rejected and makes no backend call",
+     "status": "pass",
+     "seconds": 0.0020556999999999997
+    },
+    {
+     "suite": "mcp-server/dist/confirm.test.js",
+     "id": "release_part with confirmed=true calls DELETE once",
+     "status": "pass",
+     "seconds": 0.0052092
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "mcp-server/dist/sanitize.test.js",
+   "command": "node --test mcp-server/dist/sanitize.test.js",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "redacts emails",
+     "status": "pass",
+     "seconds": 0.0013578
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "redacts phone numbers in common formats",
+     "status": "pass",
+     "seconds": 0.0003893
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "redacts card-like numbers",
+     "status": "pass",
+     "seconds": 0.0001453
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "leaves ordinary ids, quantities, dates and skus alone",
+     "status": "pass",
+     "seconds": 0.0006847
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "cleans strings nested in arrays and objects",
+     "status": "pass",
+     "seconds": 0.0001955
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "long error text is capped",
+     "status": "pass",
+     "seconds": 0.0015343
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "detects instruction-like text",
+     "status": "pass",
+     "seconds": 0.0001317
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "does not flag normal business text",
+     "status": "pass",
+     "seconds": 0.0001048
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "injection text is replaced, not passed through",
+     "status": "pass",
+     "seconds": 0.0003494
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "tool result: poisoned customerName is flagged, data header is present, nothing is executed",
+     "status": "pass",
+     "seconds": 0.0282746
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "tool result: email in a backend field is redacted before the model sees it",
+     "status": "pass",
+     "seconds": 0.0018575999999999998
+    },
+    {
+     "suite": "mcp-server/dist/sanitize.test.js",
+     "id": "error text echoing an injection is flagged too",
+     "status": "pass",
+     "seconds": 0.0057450999999999995
+    }
+   ],
+   "note": ""
+  },
+  {
+   "name": "mcp-server/dist/budget.test.js",
+   "command": "node --test mcp-server/dist/budget.test.js",
+   "ran": true,
+   "exitCode": 0,
+   "tests": [
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "MAX_CALLS defaults to 100 and rejects bad values",
+     "status": "pass",
+     "seconds": 0.0008667
+    },
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "soft warning fires once at 80%, on the warn channel only",
+     "status": "pass",
+     "seconds": 0.00028710000000000004
+    },
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "hard stop: call 101 of 100 is refused and never reaches the backend",
+     "status": "pass",
+     "seconds": 0.047481699999999995
+    },
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "the same failing call is stopped after 3 attempts",
+     "status": "pass",
+     "seconds": 0.0041256
+    },
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "a different call is not blocked by another call's failures",
+     "status": "pass",
+     "seconds": 0.0019866
+    },
+    {
+     "suite": "mcp-server/dist/budget.test.js",
+     "id": "a success clears the failure count for that call",
+     "status": "pass",
+     "seconds": 0.00012509999999999998
+    }
+   ],
+   "note": ""
+  }
+ ]
+}

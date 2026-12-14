@@ -1,0 +1,988 @@
+{
+ "reached": 171,
+ "total": 263,
+ "candidates": [
+  {
+   "id": "com.serviceforge.service.JobBoardService#toRow/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/service/JobBoardService.java:32",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/how-it-works/how-it-works.component.ts::HowItWorksComponent#cellFill/2",
+   "kind": "method",
+   "at": "frontend/src/app/how-it-works/how-it-works.component.ts:14",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/services/job-board.service.ts::JobBoardService#constructor/1",
+   "kind": "constructor",
+   "at": "frontend/src/app/services/job-board.service.ts:11",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#constructor/1",
+   "kind": "constructor",
+   "at": "frontend/src/app/services/parts.service.ts:12",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#getParts/0",
+   "kind": "method",
+   "at": "frontend/src/app/services/parts.service.ts:14",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/services/technician.service.ts::TechnicianService#constructor/1",
+   "kind": "constructor",
+   "at": "frontend/src/app/services/technician.service.ts:13",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "frontend/src/app/services/technician.service.ts::TechnicianService#getTechnicians/0",
+   "kind": "method",
+   "at": "frontend/src/app/services/technician.service.ts:15",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget#callsUsed/0",
+   "kind": "method",
+   "at": "mcp-server/src/budget.ts:30",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget#constructor/2",
+   "kind": "constructor",
+   "at": "mcp-server/src/budget.ts:25",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/client.ts::Fetch",
+   "kind": "interface",
+   "at": "mcp-server/src/client.ts:9",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/client.ts::ToolError",
+   "kind": "class",
+   "at": "mcp-server/src/client.ts:7",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/confirm.ts::ToolResult",
+   "kind": "interface",
+   "at": "mcp-server/src/confirm.ts:10",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "mcp-server/src/scope.ts::Scope",
+   "kind": "interface",
+   "at": "mcp-server/src/scope.ts:5",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "CANDIDATE"
+  },
+  {
+   "id": "com.serviceforge.dto.ApiError#getMessage/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ApiError.java:11",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.BookJobRequest#setCustomerName/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java:34",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.BookJobRequest#setEndTime/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java:50",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.BookJobRequest#setStartTime/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java:42",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.BookJobRequest#setTechnicianId/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java:26",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.JobBoardRow#getCustomerName/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java:26",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.JobBoardRow#getEndTime/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java:29",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.JobBoardRow#getTechnicianName/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java:27",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReservationResult#getCreatedAt/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java:43",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReservationResult#getNotes/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java:39",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReservationResult#getRequestId/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java:27",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReservationResult#getReservations/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java:52",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReservationResult#getUser/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java:35",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveItemRequest#setPartId/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveItemRequest.java:12",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveItemRequest#setQuantity/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveItemRequest.java:20",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveRequest#setItems/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java:41",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveRequest#setNotes/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java:33",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveRequest#setRequestId/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java:17",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.dto.ReserveRequest#setUser/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java:25",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.Job#getCustomerName/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/Job.java:32",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.Job#setStatus/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/Job.java:48",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.JobStatus",
+   "kind": "enum",
+   "at": "backend/src/main/java/com/serviceforge/model/JobStatus.java:3",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.PartReservation#getDecisionReason/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/PartReservation.java:89",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.PartReservation#getRequestId/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/PartReservation.java:72",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.ReservationStatus",
+   "kind": "enum",
+   "at": "backend/src/main/java/com/serviceforge/model/ReservationStatus.java:4",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.Technician#getRegion/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/Technician.java:27",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.Technician#setName/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/Technician.java:23",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.model.Technician#setRegion/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/model/Technician.java:31",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.ServiceForgeApplication#corsConfigurer/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/ServiceForgeApplication.java:16",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: framework-managed annotation",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/job-board.model.ts::JobBoardRow",
+   "kind": "interface",
+   "at": "frontend/src/app/models/job-board.model.ts:3",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/job.model.ts::BookJobRequest",
+   "kind": "interface",
+   "at": "frontend/src/app/models/job.model.ts:12",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/job.model.ts::Job",
+   "kind": "interface",
+   "at": "frontend/src/app/models/job.model.ts:3",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/job.model.ts::JobStatus",
+   "kind": "interface",
+   "at": "frontend/src/app/models/job.model.ts:1",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/part.model.ts::Part",
+   "kind": "interface",
+   "at": "frontend/src/app/models/part.model.ts:1",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/part.model.ts::PartReservation",
+   "kind": "interface",
+   "at": "frontend/src/app/models/part.model.ts:8",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/models/technician.model.ts::Technician",
+   "kind": "interface",
+   "at": "frontend/src/app/models/technician.model.ts:1",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: member of a serialised DTO or model (called by Jackson or Angular binding)",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/services/job-board.service.ts::JobBoardService",
+   "kind": "class",
+   "at": "frontend/src/app/services/job-board.service.ts:8",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: framework-managed annotation",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService",
+   "kind": "class",
+   "at": "frontend/src/app/services/parts.service.ts:8",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: framework-managed annotation",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "frontend/src/app/services/technician.service.ts::TechnicianService",
+   "kind": "class",
+   "at": "frontend/src/app/services/technician.service.ts:9",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "FALSE-POSITIVE: framework-managed annotation",
+    "testOnly": [],
+    "externalCaller": "clear"
+   },
+   "verdict": "FALSE-POSITIVE"
+  },
+  {
+   "id": "com.serviceforge.data.MockDataStore#seed/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/data/MockDataStore.java:30",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "com.serviceforge.service.CriticVerdict#approve/0",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/service/CriticVerdict.java:6",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "com.serviceforge.service.CriticVerdict#reject/1",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/service/CriticVerdict.java:10",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "com.serviceforge.service.DefaultReservationCritic#review/2",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/service/DefaultReservationCritic.java:23",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "com.serviceforge.service.PartService#reserve/3",
+   "kind": "method",
+   "at": "backend/src/main/java/com/serviceforge/service/PartService.java:93",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/job-board.service.ts::JobBoardService#getJobs/2",
+   "kind": "method",
+   "at": "frontend/src/app/services/job-board.service.ts:13",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "frontend/src/app/job-board/job-board.component.spec.ts",
+     "frontend/src/app/services/job-board.service.spec.ts"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#confirm/1",
+   "kind": "method",
+   "at": "frontend/src/app/services/parts.service.ts:26",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#getReservations/0",
+   "kind": "method",
+   "at": "frontend/src/app/services/parts.service.ts:22",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+     "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#release/1",
+   "kind": "method",
+   "at": "frontend/src/app/services/parts.service.ts:30",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/parts.service.ts::PartsService#reserve/3",
+   "kind": "method",
+   "at": "frontend/src/app/services/parts.service.ts:18",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+     "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/technician.service.ts::TechnicianService#bookJob/1",
+   "kind": "method",
+   "at": "frontend/src/app/services/technician.service.ts:23",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "frontend/src/app/services/technician.service.ts::TechnicianService#getJobsForTechnician/1",
+   "kind": "method",
+   "at": "frontend/src/app/services/technician.service.ts:19",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget",
+   "kind": "class",
+   "at": "mcp-server/src/budget.ts:20",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "mcp-server/src/budget.test.ts"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget#begin/1",
+   "kind": "method",
+   "at": "mcp-server/src/budget.ts:35",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "mcp-server/src/budget.test.ts"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget#failed/1",
+   "kind": "method",
+   "at": "mcp-server/src/budget.ts:60",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "mcp-server/src/budget.test.ts"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  },
+  {
+   "id": "mcp-server/src/budget.ts::CallBudget#succeeded/1",
+   "kind": "method",
+   "at": "mcp-server/src/budget.ts:56",
+   "classification": "unreachable",
+   "checks": {
+    "dynamicDispatch": "clear",
+    "configDriven": "clear",
+    "testOnly": [
+     "mcp-server/src/budget.test.ts"
+    ],
+    "externalCaller": "clear"
+   },
+   "verdict": "TEST-ONLY (production-unreachable; reachable only from the test suite)"
+  }
+ ]
+}

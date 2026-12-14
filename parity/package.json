@@ -1,0 +1,10 @@
+{
+  "name": "serviceforge-parity",
+  "private": true,
+  "type": "module",
+  "description": "Legacy-vs-target parity harness (test tooling only, not shipped; no dependencies)",
+  "scripts": {
+    "test": "node --test parity.test.mjs",
+    "replay": "node run.mjs"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "outDir": ".lint-out",
+    "rootDir": "src",
+    "declaration": false
+  },
+  "include": ["src"]
+}
