@@ -1,0 +1,12 @@
+[
+  {"name":"technicians","method":"GET","path":"/api/technicians"},
+  {"name":"technician-jobs","method":"GET","path":"/api/technicians/1/jobs"},
+  {"name":"availability","method":"GET","path":"/api/technicians/1/availability?date=2026-12-14"},
+  {"name":"jobs","method":"GET","path":"/api/jobs"},
+  {"name":"job-board","method":"GET","path":"/api/jobs?status=SCHEDULED&sort=start"},
+  {"name":"parts","method":"GET","path":"/api/parts"},
+  {"name":"low-stock","method":"GET","path":"/api/parts/low-stock"},
+  {"name":"part","method":"GET","path":"/api/parts/FLT-16"},
+  {"name":"reservations","method":"GET","path":"/api/reservations"},
+  {"name":"invalid-booking","method":"POST","path":"/api/jobs","body":{"technicianId":1,"customerName":"Parity Customer","start":"2026-12-14T10:00:00","end":"2026-12-14T09:00:00","notes":""}}
+]

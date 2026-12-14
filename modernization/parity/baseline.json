@@ -1,0 +1,112 @@
+{
+  "availability": {
+    "body": "{\"timestamp\":\"2026-12-14T10:36:17.513+00:00\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/api/technicians/1/availability\"}",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 400
+  },
+  "invalid-booking": {
+    "body": "{\"timestamp\":\"2026-12-14T10:36:17.652+00:00\",\"status\":400,\"error\":\"Bad Request\",\"path\":\"/api/jobs\"}",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 400
+  },
+  "job-board": {
+    "body": "[{\"id\":1,\"customerName\":\"Acme Corp\",\"technicianName\":\"Jordan Reyes\",\"startTime\":\"2026-12-12T09:00:00\",\"endTime\":\"2026-12-12T11:00:00\",\"status\":\"SCHEDULED\"},{\"id\":3,\"customerName\":\"Globex\",\"technicianName\":\"Priya Nair\",\"startTime\":\"2026-12-12T10:00:00\",\"endTime\":\"2026-12-12T12:00:00\",\"status\":\"SCHEDULED\"},{\"id\":2,\"customerName\":\"Northwind Traders\",\"technicianName\":\"Jordan Reyes\",\"startTime\":\"2026-12-12T14:00:00\",\"endTime\":\"2026-12-12T15:30:00\",\"status\":\"SCHEDULED\"}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "jobs": {
+    "body": "[{\"id\":1,\"customerName\":\"Acme Corp\",\"technicianName\":\"Jordan Reyes\",\"startTime\":\"2026-12-12T09:00:00\",\"endTime\":\"2026-12-12T11:00:00\",\"status\":\"SCHEDULED\"},{\"id\":3,\"customerName\":\"Globex\",\"technicianName\":\"Priya Nair\",\"startTime\":\"2026-12-12T10:00:00\",\"endTime\":\"2026-12-12T12:00:00\",\"status\":\"SCHEDULED\"},{\"id\":2,\"customerName\":\"Northwind Traders\",\"technicianName\":\"Jordan Reyes\",\"startTime\":\"2026-12-12T14:00:00\",\"endTime\":\"2026-12-12T15:30:00\",\"status\":\"SCHEDULED\"}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "low-stock": {
+    "body": "{\"message\":\"threshold is required and must be a whole number from 0 to 2147483647\"}",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 400
+  },
+  "part": {
+    "body": "{\"id\":5,\"sku\":\"FLT-16\",\"name\":\"Filter 16in\",\"quantityOnHand\":5,\"stock\":5,\"available\":5}",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "parts": {
+    "body": "[{\"id\":1,\"sku\":\"CAP-40UF\",\"name\":\"Capacitor 40uF\",\"quantityOnHand\":10,\"stock\":10,\"available\":10},{\"id\":2,\"sku\":\"CTR-24V\",\"name\":\"Contactor 24V\",\"quantityOnHand\":3,\"stock\":3,\"available\":1},{\"id\":3,\"sku\":\"THM-STD\",\"name\":\"Thermostat\",\"quantityOnHand\":0,\"stock\":0,\"available\":0},{\"id\":4,\"sku\":\"CMP-CLUTCH\",\"name\":\"Compressor Clutch\",\"quantityOnHand\":1,\"stock\":1,\"available\":1},{\"id\":5,\"sku\":\"FLT-16\",\"name\":\"Filter 16in\",\"quantityOnHand\":5,\"stock\":5,\"available\":5}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "reservations": {
+    "body": "[{\"id\":1,\"sku\":\"CTR-24V\",\"jobId\":1,\"quantity\":2,\"partId\":2,\"user\":\"api\",\"requestId\":\"859c74a7-7432-4e92-a4cf-1fb445fec882\",\"createdAt\":\"2026-12-14T04:38:33.313113100Z\",\"status\":\"HELD\"}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "technician-jobs": {
+    "body": "[{\"id\":1,\"technicianId\":1,\"customerName\":\"Acme Corp\",\"startTime\":\"2026-12-12T09:00:00\",\"endTime\":\"2026-12-12T11:00:00\",\"status\":\"SCHEDULED\"},{\"id\":2,\"technicianId\":1,\"customerName\":\"Northwind Traders\",\"startTime\":\"2026-12-12T14:00:00\",\"endTime\":\"2026-12-12T15:30:00\",\"status\":\"SCHEDULED\"}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  },
+  "technicians": {
+    "body": "[{\"id\":1,\"name\":\"Jordan Reyes\",\"region\":\"North\"},{\"id\":2,\"name\":\"Priya Nair\",\"region\":\"South\"},{\"id\":3,\"name\":\"Sam Okafor\",\"region\":\"East\"}]",
+    "headers": {
+      "connection": "close",
+      "content-type": "application/json",
+      "date": "Mon, 14 Dec 2026 10:36:17 GMT",
+      "transfer-encoding": "chunked",
+      "vary": "Access-Control-Request-Headers"
+    },
+    "status": 200
+  }
+}
