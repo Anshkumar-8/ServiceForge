@@ -7,3 +7,4 @@
 - 2026-12-14T00:00:00Z | phase=E2 | step=plan | iteration=1 | event=produced | check=e2-checks-plan-ok | modules=15 | tasks=38 | gate=pending-person
 - 2026-12-14T00:00:00Z | phase=E2 | step=stories | iteration=1 | event=produced | check=e2-checks-stories-ok | stories=25 | llds=15 | scenario-files=17 | ac-coverage=118/118-by-id | ac-without-runnable-assertion=18 | gate=pending-person
 - 2026-12-14T18:00:00Z | phase=build | task=T-08 | event=done | evidence=mvn test 127 pass (backend, Java 17) + npm test 36 pass (mcp-server) + ng build ok, subject source identical to legacy-frozen-v1 | ac=T-AC-3
+- 2026-12-14T18:05:00Z | phase=build | task=T-09 | event=done | evidence=parity/captures/legacy-capture.json: 74 legacy responses (15 routes + 2 CORS) recorded from a fresh start at legacy-frozen-v1; framework-produced bodies captured (11 are Spring default error JSON with no message field) | ac=AC-1.3,AC-2.2,AC-3.3,AC-10.2
