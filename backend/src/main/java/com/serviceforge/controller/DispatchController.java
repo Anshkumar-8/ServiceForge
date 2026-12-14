@@ -142,12 +142,6 @@ public class DispatchController {
         }
     }
 
-    /** A missing or malformed JSON body on the sku route must also answer with an ApiError (R29). */
-    @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ApiError> unreadableBody(HttpMessageNotReadableException e) {
-        return ResponseEntity.status(400).body(new ApiError("request body is missing or is not valid JSON"));
-    }
-
     @GetMapping("/api/reservations")
     public ResponseEntity<?> listReservations(@RequestParam(required = false) String sku,
                                               @RequestParam(required = false) Long jobId) {
