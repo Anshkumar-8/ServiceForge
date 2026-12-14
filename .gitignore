@@ -18,3 +18,7 @@ frontend/.angular/
 pipeline/runs/
 
 scripts/re/node_modules/
+
+# Frontend (React) build output
+frontend/.lint-out/
+*.tsbuildinfo
