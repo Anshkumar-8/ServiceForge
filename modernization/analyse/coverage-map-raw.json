@@ -1,0 +1,681 @@
+{
+ "filesWithTests": 35,
+ "files": 44,
+ "rows": [
+  {
+   "type": "com.serviceforge.controller.DispatchController",
+   "file": "backend/src/main/java/com/serviceforge/controller/DispatchController.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java"
+   ],
+   "methods": 9,
+   "coveredMethods": 2,
+   "uncovered": [
+    "com.serviceforge.controller.DispatchController#getJobs/2",
+    "com.serviceforge.controller.DispatchController#getAvailability/3",
+    "com.serviceforge.controller.DispatchController#getParts/0",
+    "com.serviceforge.controller.DispatchController#getLowStockParts/1",
+    "com.serviceforge.controller.DispatchController#reservePart/2",
+    "com.serviceforge.controller.DispatchController#unreadableBody/1",
+    "com.serviceforge.controller.DispatchController#releaseReservation/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.controller.JobController",
+   "file": "backend/src/main/java/com/serviceforge/controller/JobController.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+   ],
+   "methods": 1,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.controller.JobController#bookJob/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.controller.ReservationController",
+   "file": "backend/src/main/java/com/serviceforge/controller/ReservationController.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java"
+   ],
+   "methods": 7,
+   "coveredMethods": 3,
+   "uncovered": [
+    "com.serviceforge.controller.ReservationController#badRequest/1",
+    "com.serviceforge.controller.ReservationController#notFound/1",
+    "com.serviceforge.controller.ReservationController#conflict/1",
+    "com.serviceforge.controller.ReservationController#criticUnavailable/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.controller.TechnicianController",
+   "file": "backend/src/main/java/com/serviceforge/controller/TechnicianController.java",
+   "tests": [],
+   "methods": 3,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.controller.TechnicianController#getAllTechnicians/0",
+    "com.serviceforge.controller.TechnicianController#getTechnician/1",
+    "com.serviceforge.controller.TechnicianController#getJobsForTechnician/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.data.MockDataStore",
+   "file": "backend/src/main/java/com/serviceforge/data/MockDataStore.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java",
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+   ],
+   "methods": 11,
+   "coveredMethods": 7,
+   "uncovered": [
+    "com.serviceforge.data.MockDataStore#getAllTechnicians/0",
+    "com.serviceforge.data.MockDataStore#findTechnician/1",
+    "com.serviceforge.data.MockDataStore#findPartBySku/1",
+    "com.serviceforge.data.MockDataStore#findPart/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.ApiError",
+   "file": "backend/src/main/java/com/serviceforge/dto/ApiError.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+   ],
+   "methods": 1,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.dto.ApiError#getMessage/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.BookJobRequest",
+   "file": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+   ],
+   "methods": 8,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.dto.BookJobRequest#getTechnicianId/0",
+    "com.serviceforge.dto.BookJobRequest#setTechnicianId/1",
+    "com.serviceforge.dto.BookJobRequest#getCustomerName/0",
+    "com.serviceforge.dto.BookJobRequest#setCustomerName/1",
+    "com.serviceforge.dto.BookJobRequest#getStartTime/0",
+    "com.serviceforge.dto.BookJobRequest#setStartTime/1",
+    "com.serviceforge.dto.BookJobRequest#getEndTime/0",
+    "com.serviceforge.dto.BookJobRequest#setEndTime/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.JobBoardRow",
+   "file": "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java",
+   "tests": [
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "frontend/src/app/services/job-board.service.spec.ts"
+   ],
+   "methods": 6,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.dto.JobBoardRow#getId/0",
+    "com.serviceforge.dto.JobBoardRow#getCustomerName/0",
+    "com.serviceforge.dto.JobBoardRow#getTechnicianName/0",
+    "com.serviceforge.dto.JobBoardRow#getStartTime/0",
+    "com.serviceforge.dto.JobBoardRow#getEndTime/0",
+    "com.serviceforge.dto.JobBoardRow#getStatus/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.ReservationResult",
+   "file": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 7,
+   "coveredMethods": 3,
+   "uncovered": [
+    "com.serviceforge.dto.ReservationResult#getRequestId/0",
+    "com.serviceforge.dto.ReservationResult#getJobId/0",
+    "com.serviceforge.dto.ReservationResult#getUser/0",
+    "com.serviceforge.dto.ReservationResult#getCreatedAt/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.ReserveItemRequest",
+   "file": "backend/src/main/java/com/serviceforge/dto/ReserveItemRequest.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 4,
+   "coveredMethods": 2,
+   "uncovered": [
+    "com.serviceforge.dto.ReserveItemRequest#getPartId/0",
+    "com.serviceforge.dto.ReserveItemRequest#getQuantity/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.dto.ReserveRequest",
+   "file": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 8,
+   "coveredMethods": 5,
+   "uncovered": [
+    "com.serviceforge.dto.ReserveRequest#getRequestId/0",
+    "com.serviceforge.dto.ReserveRequest#getUser/0",
+    "com.serviceforge.dto.ReserveRequest#getItems/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.model.Job",
+   "file": "backend/src/main/java/com/serviceforge/model/Job.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java",
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "mcp-server/src/sanitize.test.ts"
+   ],
+   "methods": 7,
+   "coveredMethods": 6,
+   "uncovered": [
+    "com.serviceforge.model.Job#getEndTime/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.model.JobStatus",
+   "file": "backend/src/main/java/com/serviceforge/model/JobStatus.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.model.Part",
+   "file": "backend/src/main/java/com/serviceforge/model/Part.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java"
+   ],
+   "methods": 4,
+   "coveredMethods": 1,
+   "uncovered": [
+    "com.serviceforge.model.Part#getSku/0",
+    "com.serviceforge.model.Part#getName/0",
+    "com.serviceforge.model.Part#getQuantityOnHand/0"
+   ]
+  },
+  {
+   "type": "com.serviceforge.model.PartReservation",
+   "file": "backend/src/main/java/com/serviceforge/model/PartReservation.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 13,
+   "coveredMethods": 5,
+   "uncovered": [
+    "com.serviceforge.model.PartReservation#getSku/0",
+    "com.serviceforge.model.PartReservation#getJobId/0",
+    "com.serviceforge.model.PartReservation#getQuantity/0",
+    "com.serviceforge.model.PartReservation#getPartId/0",
+    "com.serviceforge.model.PartReservation#getUser/0",
+    "com.serviceforge.model.PartReservation#getRequestId/0",
+    "com.serviceforge.model.PartReservation#getCreatedAt/0",
+    "com.serviceforge.model.PartReservation#setDecisionReason/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.model.ReservationStatus",
+   "file": "backend/src/main/java/com/serviceforge/model/ReservationStatus.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.model.Technician",
+   "file": "backend/src/main/java/com/serviceforge/model/Technician.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+   ],
+   "methods": 5,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.model.Technician#getId/0",
+    "com.serviceforge.model.Technician#getName/0",
+    "com.serviceforge.model.Technician#setName/1",
+    "com.serviceforge.model.Technician#getRegion/0",
+    "com.serviceforge.model.Technician#setRegion/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.service.CriticUnavailableException",
+   "file": "backend/src/main/java/com/serviceforge/service/CriticUnavailableException.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.CriticVerdict",
+   "file": "backend/src/main/java/com/serviceforge/service/CriticVerdict.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 2,
+   "coveredMethods": 2,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.DefaultReservationCritic",
+   "file": "backend/src/main/java/com/serviceforge/service/DefaultReservationCritic.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 1,
+   "coveredMethods": 1,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.InvalidBookingException",
+   "file": "backend/src/main/java/com/serviceforge/service/InvalidBookingException.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.JobBoardService",
+   "file": "backend/src/main/java/com/serviceforge/service/JobBoardService.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "frontend/src/app/services/job-board.service.spec.ts"
+   ],
+   "methods": 2,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.service.JobBoardService#listJobs/2",
+    "com.serviceforge.service.JobBoardService#toRow/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.service.PartService",
+   "file": "backend/src/main/java/com/serviceforge/service/PartService.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java"
+   ],
+   "methods": 17,
+   "coveredMethods": 10,
+   "uncovered": [
+    "com.serviceforge.service.PartService#findReservation/1",
+    "com.serviceforge.service.PartService#hasActiveHold/2",
+    "com.serviceforge.service.PartService#validate/1",
+    "com.serviceforge.service.PartService#fingerprint/2",
+    "com.serviceforge.service.PartService#findPart/1",
+    "com.serviceforge.service.PartService#availableOf/1",
+    "com.serviceforge.service.PartService#row/1"
+   ]
+  },
+  {
+   "type": "com.serviceforge.service.PartService.RememberedRequest",
+   "file": "backend/src/main/java/com/serviceforge/service/PartService.java",
+   "tests": [],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.ReservationCritic",
+   "file": "backend/src/main/java/com/serviceforge/service/ReservationCritic.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+   ],
+   "methods": 1,
+   "coveredMethods": 1,
+   "uncovered": []
+  },
+  {
+   "type": "com.serviceforge.service.TechnicianAvailabilityService",
+   "file": "backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+   ],
+   "methods": 6,
+   "coveredMethods": 2,
+   "uncovered": [
+    "com.serviceforge.service.TechnicianAvailabilityService#getAllTechnicians/0",
+    "com.serviceforge.service.TechnicianAvailabilityService#findTechnician/1",
+    "com.serviceforge.service.TechnicianAvailabilityService#isAvailable/3",
+    "com.serviceforge.service.TechnicianAvailabilityService#overlapsWithBuffer/3"
+   ]
+  },
+  {
+   "type": "com.serviceforge.ServiceForgeApplication",
+   "file": "backend/src/main/java/com/serviceforge/ServiceForgeApplication.java",
+   "tests": [],
+   "methods": 2,
+   "coveredMethods": 0,
+   "uncovered": [
+    "com.serviceforge.ServiceForgeApplication#main/1",
+    "com.serviceforge.ServiceForgeApplication#corsConfigurer/0"
+   ]
+  },
+  {
+   "type": "frontend/src/app/app.component.ts::AppComponent",
+   "file": "frontend/src/app/app.component.ts",
+   "tests": [
+    "frontend/src/app/job-board/job-board.component.spec.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/app.module.ts::AppModule",
+   "file": "frontend/src/app/app.module.ts",
+   "tests": [],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/dashboard/dashboard.component.ts::DashboardComponent",
+   "file": "frontend/src/app/dashboard/dashboard.component.ts",
+   "tests": [],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/how-it-works/how-it-works.component.ts::HowItWorksComponent",
+   "file": "frontend/src/app/how-it-works/how-it-works.component.ts",
+   "tests": [],
+   "methods": 2,
+   "coveredMethods": 0,
+   "uncovered": [
+    "frontend/src/app/how-it-works/how-it-works.component.ts::HowItWorksComponent#cellFill/2",
+    "frontend/src/app/how-it-works/how-it-works.component.ts::HowItWorksComponent#scrollTo/2"
+   ]
+  },
+  {
+   "type": "frontend/src/app/job-board/job-board.component.ts::JobBoardComponent",
+   "file": "frontend/src/app/job-board/job-board.component.ts",
+   "tests": [
+    "frontend/src/app/job-board/job-board.component.spec.ts"
+   ],
+   "methods": 2,
+   "coveredMethods": 1,
+   "uncovered": [
+    "frontend/src/app/job-board/job-board.component.ts::JobBoardComponent#ngOnInit/0"
+   ]
+  },
+  {
+   "type": "frontend/src/app/models/job-board.model.ts::JobBoardRow",
+   "file": "frontend/src/app/models/job-board.model.ts",
+   "tests": [
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "frontend/src/app/services/job-board.service.spec.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/job.model.ts::BookJobRequest",
+   "file": "frontend/src/app/models/job.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/job.model.ts::Job",
+   "file": "frontend/src/app/models/job.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java",
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "mcp-server/src/sanitize.test.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/job.model.ts::JobStatus",
+   "file": "frontend/src/app/models/job.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/part.model.ts::Part",
+   "file": "frontend/src/app/models/part.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/part.model.ts::PartReservation",
+   "file": "frontend/src/app/models/part.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/models/technician.model.ts::Technician",
+   "file": "frontend/src/app/models/technician.model.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent",
+   "file": "frontend/src/app/parts-reservation/parts-reservation.component.ts",
+   "tests": [],
+   "methods": 8,
+   "coveredMethods": 0,
+   "uncovered": [
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#ngOnInit/0",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#loadParts/0",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#reserve/0",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#loadReservations/0",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#confirm/1",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#release/1",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#showError/2",
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts::PartsReservationComponent#clearMessages/0"
+   ]
+  },
+  {
+   "type": "frontend/src/app/services/job-board.service.ts::JobBoardService",
+   "file": "frontend/src/app/services/job-board.service.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "frontend/src/app/services/job-board.service.spec.ts"
+   ],
+   "methods": 1,
+   "coveredMethods": 1,
+   "uncovered": []
+  },
+  {
+   "type": "frontend/src/app/services/parts.service.ts::PartsService",
+   "file": "frontend/src/app/services/parts.service.ts",
+   "tests": [],
+   "methods": 5,
+   "coveredMethods": 0,
+   "uncovered": [
+    "frontend/src/app/services/parts.service.ts::PartsService#getParts/0",
+    "frontend/src/app/services/parts.service.ts::PartsService#reserve/3",
+    "frontend/src/app/services/parts.service.ts::PartsService#getReservations/0",
+    "frontend/src/app/services/parts.service.ts::PartsService#confirm/1",
+    "frontend/src/app/services/parts.service.ts::PartsService#release/1"
+   ]
+  },
+  {
+   "type": "frontend/src/app/services/technician.service.ts::TechnicianService",
+   "file": "frontend/src/app/services/technician.service.ts",
+   "tests": [],
+   "methods": 3,
+   "coveredMethods": 0,
+   "uncovered": [
+    "frontend/src/app/services/technician.service.ts::TechnicianService#getTechnicians/0",
+    "frontend/src/app/services/technician.service.ts::TechnicianService#getJobsForTechnician/1",
+    "frontend/src/app/services/technician.service.ts::TechnicianService#bookJob/1"
+   ]
+  },
+  {
+   "type": "frontend/src/app/technician-calendar/technician-calendar.component.ts::TechnicianCalendarComponent",
+   "file": "frontend/src/app/technician-calendar/technician-calendar.component.ts",
+   "tests": [],
+   "methods": 4,
+   "coveredMethods": 0,
+   "uncovered": [
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts::TechnicianCalendarComponent#ngOnInit/0",
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts::TechnicianCalendarComponent#selectTechnician/1",
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts::TechnicianCalendarComponent#loadJobs/0",
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts::TechnicianCalendarComponent#bookJob/0"
+   ]
+  },
+  {
+   "type": "mcp-server/src/budget.ts::CallBudget",
+   "file": "mcp-server/src/budget.ts",
+   "tests": [
+    "mcp-server/src/budget.test.ts"
+   ],
+   "methods": 4,
+   "coveredMethods": 3,
+   "uncovered": [
+    "mcp-server/src/budget.ts::CallBudget#callsUsed/0"
+   ]
+  },
+  {
+   "type": "mcp-server/src/client.ts::Fetch",
+   "file": "mcp-server/src/client.ts",
+   "tests": [
+    "mcp-server/src/budget.test.ts",
+    "mcp-server/src/client.test.ts",
+    "mcp-server/src/confirm.test.ts",
+    "mcp-server/src/sanitize.test.ts",
+    "mcp-server/src/scope.test.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "mcp-server/src/client.ts::ToolError",
+   "file": "mcp-server/src/client.ts",
+   "tests": [
+    "mcp-server/src/budget.test.ts",
+    "mcp-server/src/client.test.ts",
+    "mcp-server/src/confirm.test.ts",
+    "mcp-server/src/sanitize.test.ts",
+    "mcp-server/src/scope.test.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "mcp-server/src/confirm.ts::ToolResult",
+   "file": "mcp-server/src/confirm.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+    "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java",
+    "mcp-server/src/budget.test.ts",
+    "mcp-server/src/confirm.test.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  },
+  {
+   "type": "mcp-server/src/scope.ts::Scope",
+   "file": "mcp-server/src/scope.ts",
+   "tests": [
+    "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+    "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java",
+    "frontend/src/app/job-board/job-board.component.spec.ts",
+    "mcp-server/src/scope.test.ts"
+   ],
+   "methods": 0,
+   "coveredMethods": 0,
+   "uncovered": []
+  }
+ ]
+}

@@ -16,3 +16,5 @@ frontend/.angular/
 
 # Private orchestration/memory run evidence (local only, not pushed)
 pipeline/runs/
+
+scripts/re/node_modules/

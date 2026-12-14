@@ -1,25 +1,32 @@
-# User preferences (binding constraints)
+# User preferences (E2 Step 1)
 
-Status: draft. Source: `AGENTS.md`, `CLAUDE.md`, and the user's request for a PR-style modernization package. They bind the design.
+Source: the orchestrator's brief for E2 Step 1, iteration 1, dated 2026-12-14. The first block is recorded verbatim; nothing was added to it. The target stack is also stated in `modernization/README.md` ("Target stack (E2)") and in `modernization/specify/scope-decision.md` item 6; the brief and those two documents agree.
 
-| ID | Constraint | Source |
-|---|---|---|
-| UP-01 | Target stack is Java 21 + Spring Boot 3.x (backend), React + TypeScript + Vite (frontend), Node 22 + TypeScript (MCP server). | user request (mirrors the reference PR) |
-| UP-02 | Function and the REST contract (paths, status codes, error body) stay unchanged unless an ADR and a human decision say otherwise. | modernization goal |
-| UP-03 | In-memory data only. No database without a recorded decision. | `AGENTS.md` "Coding conventions" |
-| UP-04 | Backend stays package-by-layer, constructor injection, `ResponseEntity<T>`, `ApiError` bodies. | `AGENTS.md` |
-| UP-05 | Frontend keeps HTTP calls in `services/`; components render and delegate. | `AGENTS.md` |
-| UP-06 | Phase 1 (this PR) is documents only. No application code changes. | user request |
-| UP-07 | Work goes through the pipeline in `pipeline/orchestration.md` when Phase 2 starts. | `AGENTS.md` "The one rule" |
-| UP-08 | No self-approval of gates; a person approves. | `modernization/README.md` |
+## Preferences (verbatim from the brief)
 
-## Conflicts
+> migrate the backend from Java 17 to Java 21 (Spring Boot 3.x line, keep Maven); replace the Angular frontend with React (TypeScript, Vite); keep the Node MCP server (mcp-server/) with upgraded dependencies; keep it a mock/in-memory system with no real database (project rule in AGENTS.md: a database needs a recorded decision); behaviour must stay 1:1 with the E1 feature catalog (118 ACs) and the 163-test regression baseline; the 13 Karma specs are not in the baseline. No enterprise guidelines were supplied: use generic guardrails and say so.
 
-| ID | Conflict | Resolution |
-|---|---|---|
-| C-1 | UP-02 (contract frozen) vs. legacy `POST /api/jobs` `@Valid` failures returning Spring's default body instead of `ApiError`. | Surfaced. See `target-architecture.md` §8. Default: keep legacy shape until a human decides. |
-| C-2 | UP-02 vs. unsynchronized `bookJob` (double-booking race). | Surfaced. Default: fix the race (no contract change; only removes a defect). Needs human sign-off. |
-| C-3 | UP-02 vs. two release styles (`DELETE` removes the row, `POST …/release` sets RELEASED). | Keep both. Surfaced for a later decision. |
-| C-4 | UP-03 vs. the NFR gap of no persistence/RPO. | UP-03 wins. Recorded in ADR-006. |
-| C-5 | UP-01 (React rewrite) vs. UP-02 (behaviour unchanged): the Angular screens must be reproduced exactly. | Screens are reproduced by behaviour scenarios, not by pixel match. ADR-004. |
-| C-6 | UP-02 (frozen MCP tool contracts) vs. the `zod` 3→4 upgrade needed for the dependency finding. | Upgrade, then prove tool schemas unchanged with the MCP tests. ADR-010. |
+## Replicate-or-fix instruction (verbatim from the brief)
+
+> Known E1 leads the target must decide on explicitly (do not silently fix or drop): no auth on the six write routes; unused CORS property vs hard-coded CORS (five methods incl. PUT with no PUT route); unsynchronised job booking vs locked reservations; GET /api/reservations exposing user and notes; MCP tool text referring to a technicianId field that job rows lack; confirm of a critic-rejected reservation still showing 'Confirmed'; idempotency memory not cleared by DELETE. Replicate-or-fix must be an ADR each, defaulting to replicate (fidelity) unless E1 evidence says otherwise.
+
+## What was not supplied
+
+| Item | Status |
+|---|---|
+| Hosting, cloud, region, deployment topology | Not supplied. Nothing is assumed beyond what the legacy has (local processes; `modernization/scan/nfr-baseline.md` NFR-23 is NEEDS-EVIDENCE). |
+| Enterprise guidelines | Not supplied. `guardrails.md` holds five generic guardrails, each tagged ASSUMPTION. |
+| Latency, throughput, availability targets | Not supplied. The NFR baseline holds none (NFR-12 to NFR-14 are NEEDS-EVIDENCE). |
+| Authentication or authorisation requirement | Not supplied. The legacy has none (`modernization/scan/nfr-baseline.md` NFR-19). |
+| Exact versions of Spring Boot, React, Vite, Node | Not supplied. The brief fixes lines (Java 21, Spring Boot 3.x, Maven, React with TypeScript, Vite), not versions. Versions are an open assumption (A-5 in `target-architecture.md` section 8). |
+
+## How the preferences are used
+
+| Preference | Where it lands |
+|---|---|
+| Java 21, Spring Boot 3.x, Maven | `target-architecture.md` section 4 (`Backend API`), ADR-002 |
+| React, TypeScript, Vite replacing Angular | section 4 (`Web Frontend`), ADR-003 |
+| Node MCP server kept, dependencies upgraded | section 4 (`MCP Server`), ADR-004 |
+| In-memory, no real database | section 4 (`In-Memory Store`), ADR-005 |
+| 1:1 with 118 ACs and the 163-test baseline | ADR-014 (parity proof), section 9 coverage table; every deviation is its own ADR (011, 015, 017, 018) |
+| Known leads decided explicitly | ADR-007 to ADR-013 |

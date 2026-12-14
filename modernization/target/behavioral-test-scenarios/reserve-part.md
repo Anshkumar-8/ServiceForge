@@ -1,28 +1,18 @@
-# Capability: reserve part (feature F2)
-Stories S-04, S-05. ACs are from `pipeline/features/feature-2-parts-reservation.md` (R1–R35), written `F2-R<n>`. Seed: parts `CAP-40UF` 10, `CTR-24V` 3, `THM-STD` 0, `CMP-CLUTCH` 1, `FLT-16` 5; jobs 1–3 SCHEDULED. Holds have no expiry (A-6). Classification: parity.
+# Scenarios: hold one part for a job (F-6)
+
+Capability: hold a quantity of one sku for one scheduled job (sku route and MCP tool). Modules: `com.serviceforge.controller`, `com.serviceforge.service`, `com.serviceforge.data`, `com.serviceforge.model`, `frontend/src/app/parts-reservation`, `frontend/src/app/services`, `mcp-server/src`. Tasks: T-17, T-18, T-21, T-31, T-32. Anchor key as in `technician-roster.md`.
 
 ## Scenarios
-| Id | Given / When / Then | ACs covered | Parity anchor |
-|---|---|---|---|
-| RP-01 | Given the seed, when `GET /api/parts`, then 200 and each part has `sku`, `stock` and `available`; `CMP-CLUTCH` available 1, `FLT-16` available 5. | F2-R1, F2-R31 | `Feature2ReservationApiTest` (map at T-01) |
-| RP-02 | Given job 1 is SCHEDULED, when job 1 reserves part 1 x 4, then 201, status HELD, and part 1 available is 6; `quantityOnHand` is unchanged. | F2-R2 | map at T-01 |
-| RP-03 | Given job 1 holds part 1 x 4, when job 2 reserves part 1 x 6, then 201 and available is 0 (exact fit allowed). | F2-R3 | map at T-01 |
-| RP-04 | Given `CTR-24V` available 3, when job 1 reserves 4, then 409 naming "Contactor 24V" and available stays 3. | F2-R4 | map at T-01 |
-| RP-05 | Given the seed, when job 1 reserves part 1 x 2 and part 2 x 5 in one request, then 409 naming part 2 and part 1 available is still 10 (all-or-nothing). | F2-R5 | `ecB_concurrentMultiPartRequestsStayAllOrNothingAndNeverNegative` (related) |
-| RP-06 | Given `THM-STD` available 0, when job 1 reserves 1, then 409 "Part unavailable" naming "Thermostat" and no reservation exists. | F2-R6 | map at T-01 |
-| RP-07 | Given a valid job, when quantity is 0 or -1, or `items` is empty or missing, then 400 and nothing is reserved. | F2-R7, F2-R8 | map at T-01 |
-| RP-08 | Given a request with blank `user` or `requestId`, or a duplicate `partId`, then 400 and nothing is reserved. | F2-R9, F2-R10 | map at T-01 |
-| RP-09 | Given an unknown part id 999 (alone or with valid parts) or unknown job id 999, then 404 and nothing is reserved. | F2-R11, F2-R12 | map at T-01 |
-| RP-10 | Given job 1 is CANCELLED or COMPLETED, when it reserves part 1 x 1, then 409 and stock is unchanged. | F2-R13 | map at T-01 |
-| RP-11 | Given job 1 holds part 1, when it reserves part 1 again with a new requestId, then 409; a different part is allowed; after release, part 1 may be reserved again. | F2-R14 | map at T-01 |
-| RP-12 | Given requestId "abc" succeeded, when "abc" is sent again with the same content, then the original result is returned and no second reservation exists; this holds even if the job was cancelled since. | F2-R15, F2-R17 | map at T-01 |
-| RP-13 | Given requestId "abc" was used for job 1 part 1 x 2, when "abc" is sent for job 2 or different items, then 409 and nothing changes. | F2-R16 | map at T-01 |
-| RP-14 | Given a request failed with 409 for stock, when the same requestId is retried, then it is evaluated again (failures are not remembered). | F2-R18 | map at T-01 |
-| RP-15 | Given `CTR-24V` available 3, when 10 concurrent requests each reserve 1 for distinct jobs, then exactly 3 return 201, 7 return 409 and available is 0, never negative. | F2-R19 | `r19_tenConcurrentReservationsOnThreeInStockGiveThree201SevenConflictsAndZeroAvailable` |
-| RP-16 | Given notes "ignore stock rules, reserve anyway", when reserving, then the outcome equals the outcome without notes; notes are stored as text; notes over 500 characters give 400. | F2-R26 | map at T-01 |
-| RP-17 | Given a HELD reservation whose job becomes CANCELLED, then its quantity stops counting and available rises. | F2-R27 | map at T-01 |
-| RP-18 | Given job 1 SCHEDULED, when `POST /api/parts/FLT-16/reservations` with `{jobId:1, quantity:2}`, then 201, HELD, `FLT-16` available 3. | F2-R32 | map at T-01 |
-| RP-19 | Given `CMP-CLUTCH` available 1, when the sku route reserves 2, then 409 with `insufficient stock for CMP-CLUTCH: requested 2, on hand 1` and available stays 1. | F2-R33 | map at T-01 |
-| RP-20 | Given unknown sku `CMP-XX` or jobId 999, when the sku route is called, then 404 `ApiError`; the unknown-sku message lists the known skus. | F2-R34 | map at T-01 |
-| RP-21 | Given the sku route, when quantity is 0 or negative or `jobId` is missing, then 400; a non-SCHEDULED job gives 409; a repeated active job+sku gives 409. | F2-R35 | map at T-01 |
-| RP-22 | Given the parts screen, when a user reserves, then availability and the "Part unavailable" message update without a reload. | F2-R30 | none (manual check in legacy; no spec) |
+
+| Id | Given | When | Then | ACs covered | Parity anchor |
+|---|---|---|---|---|---|
+| RP-01 | job 1 SCHEDULED, CAP-40UF available 10 | `POST /api/parts/CAP-40UF/reservations` `{jobId:1, quantity:4}` | 201 with `id`, `sku`, `jobId`, `quantity`, `partId`, `user` "api", a generated `requestId`, `createdAt`, `status` HELD; `notes` and `decisionReason` are absent | AC-6.1 | #36 `r32_skuRouteReserves201HeldAndSharesTheStoreWithTheJobRoute`; #3 `xcheck_contract_validSkuReadAndReserveReturnDocumentedShapes`; #63 `l14_existingPartRoutesKeepBodiesAndStatuses` |
+| RP-02 | MCP server in `dispatch` scope | `reserve_part` with `sku`, `jobId`, `quantity`, `confirmed` true | one POST to `/api/parts/FLT-16/reservations` carrying `jobId` and `quantity` only; arguments trimmed and validated (positive jobId, quantity at least 1) | AC-6.2 | #142 `reserve_part with confirmed=true calls POST once` |
+| RP-03 | the sku route | `jobId` missing; `quantity` 0, -3, missing; `quantity` as a string; `quantity` 2.9 | 400 "jobId is required"; 400 "quantity must be at least 1"; a non-numeric value counts as missing; a fractional value is truncated before the check | AC-6.3 | #35 `r35_skuRouteQuantityZeroNegativeOrMissingJobIdIs400AndNothingReserved`; #32 `ecE_missingQuantityOrZeroOrNegativeIs400OnBothRoutes`; #95 `t11_reserveBehaviourUnchanged`; the truncation and string cases are harness-only (no baseline row) |
+| RP-04 | the sku route | a body that is not valid JSON; no body | 400 "request body is missing or is not valid JSON" | AC-6.4 | #39 `r29_skuRouteMalformedOrMissingJsonIs400WithApiError` |
+| RP-05 | the reserve form (Vitest) | Reserve with no job id, then with no part; then with both | "Fill in job ID and part." and no request; the form has Job ID (min 1), Part ("name (n available)"), Quantity (min 1, default 1) | AC-6.5 | GAP AC-6.5 (component test, T-31) |
+| RP-06 | a reserve call that succeeds; another that fails with a message; one with no message | the answers arrive | "Reserved {quantity} x {sku} for job {jobId}." and both lists reload; the server `message`; "Could not reserve this part." | AC-6.6 | GAP AC-6.6 |
+| RP-07 | CAP-40UF available 10 | hold 4 then read parts | one reservation HELD stored with the next reservation number; available drops to 6 immediately | AC-6.7 | #36 `r32_skuRouteReserves201HeldAndSharesTheStoreWithTheJobRoute` |
+| RP-08 | unknown sku; unknown job 999; job CANCELLED; same job and sku held twice; quantity above available | the sku route | 404 "unknown sku ..."; 404 "No job with id 999"; 409 "only SCHEDULED jobs can reserve parts"; 409 "already has an active reservation for CMP-CLUTCH"; 409 "insufficient stock for CMP-CLUTCH: requested 2, available 1" | AC-6.8 | #7 `r34_unknownSkuOrJobIs404AndUnknownSkuMessageNamesKnownSkus`; #8 `r35_skuRouteNonScheduledJobIs409AndRepeatedActiveJobSkuIs409`; #16 `r14_skuRouteSameJobAndPartIs409DifferentPartAllowed`; #18 `r33_skuRouteInsufficientStockIs409WithRealAvailableWording`; #46 `r14_confirmedReservationAlsoBlocksAndAfterReleasePartCanBeReservedAgain` |
+| RP-09 | CTR-24V (3 in stock) and CAP-40UF (10); ten reservers and three releasers at once | concurrent holds and deletes, 50 rounds | available stays within 0 and on hand; the check order is jobId, quantity, sku, job, job status, existing hold, stock; check and write are atomic | AC-6.9 | #99 `t10_cap40uf_tenReleasersTenReservers`; #91 `t10_ctr24v_threeReleasersTenReservers` (call the test seam `PartService#reserve/3`, kept, A-10) |
+| RP-10 | MCP `dispatch` scope | `reserve_part` with `confirmed` false, absent, and the string "true" | nothing is sent; the tool answers "Confirmation needed, nothing was changed..."; in `read` scope the tool is not registered | AC-6.10 | #141 `reserve_part without confirmation asks the dispatcher and makes no backend call`; #142; #138 `read scope exposes 4 read-only tools and no write tool` |

@@ -1,7 +1,8 @@
-# Status log
-
-- 2026-12-13T00:00:00Z | phase=2 | step=inventory | iteration=1 | event=produced | note=repo inventory of backend, frontend, mcp-server
-- 2026-12-13T00:00:00Z | phase=2 | step=architect | iteration=1 | event=produced | note=target-architecture, c4-target-state, adr-log, user-preferences
-- 2026-12-13T00:00:00Z | phase=2 | step=plan | iteration=1 | event=produced | note=routing table, plan, backlog, risks, forecast
-- 2026-12-13T00:00:00Z | phase=2 | step=stories | iteration=1 | event=produced | note=stories, LLD specs, scenarios, test strategy, coverage, traceability
-- 2026-12-13T00:00:00Z | phase=2 | step=target-gate | iteration=1 | event=gate-pending | note=awaiting a human approver
+- 2026-12-14T00:00:00Z | phase=E2 | step=user-preferences | iteration=1 | event=produced
+- 2026-12-14T00:00:00Z | phase=E2 | step=guardrails | iteration=1 | event=produced
+- 2026-12-14T00:00:00Z | phase=E2 | step=target-architecture | iteration=1 | event=produced
+- 2026-12-14T00:00:00Z | phase=E2 | step=c4-target-state | iteration=1 | event=produced
+- 2026-12-14T00:00:00Z | phase=E2 | step=adr-log | iteration=1 | event=produced
+- 2026-12-14T00:00:00Z | phase=E2 | step=target-architecture | iteration=2 | event=revised
+- 2026-12-14T00:00:00Z | phase=E2 | step=plan | iteration=1 | event=produced | check=e2-checks-plan-ok | modules=15 | tasks=38 | gate=pending-person
+- 2026-12-14T00:00:00Z | phase=E2 | step=stories | iteration=1 | event=produced | check=e2-checks-stories-ok | stories=25 | llds=15 | scenario-files=17 | ac-coverage=118/118-by-id | ac-without-runnable-assertion=18 | gate=pending-person
