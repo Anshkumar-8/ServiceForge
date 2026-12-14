@@ -1,0 +1,412 @@
+{
+  "sdk": "1.32.2",
+  "zod": "3.25.76",
+  "node": "v24.22.1",
+  "cases": [
+    {
+      "tool": "get_jobs",
+      "case": "unknown argument scope",
+      "arguments": {
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "ServiceForge at [REDACTED]:1 did not respond; is mvn spring-boot:run up?"
+    },
+    {
+      "tool": "get_jobs",
+      "case": "arguments is a string-valued field junk",
+      "arguments": {
+        "junk": 5
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "ServiceForge at [REDACTED]:1 did not respond; is mvn spring-boot:run up?"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "no arguments",
+      "arguments": null,
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at technicianId\nRequired at start\nRequired at end"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "missing technicianId",
+      "arguments": {
+        "start": "2026-12-02T14:00:00",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at technicianId"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "missing start",
+      "arguments": {
+        "technicianId": 1,
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at start"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "missing end",
+      "arguments": {
+        "technicianId": 1,
+        "start": "2026-12-02T14:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at end"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "technicianId wrong type (string)",
+      "arguments": {
+        "technicianId": "1",
+        "start": "2026-12-02T14:00:00",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected number, received string at technicianId"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "technicianId 0",
+      "arguments": {
+        "technicianId": 0,
+        "start": "2026-12-02T14:00:00",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Number must be greater than 0 at technicianId"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "technicianId 1.5",
+      "arguments": {
+        "technicianId": 1.5,
+        "start": "2026-12-02T14:00:00",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected integer, received float at technicianId"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "start tomorrow",
+      "arguments": {
+        "technicianId": 1,
+        "start": "tomorrow",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: use ISO local date-time, e.g. 2026-12-02T14:00:00 at start"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "technicianId 0 and start tomorrow",
+      "arguments": {
+        "technicianId": 0,
+        "start": "tomorrow",
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Number must be greater than 0 at technicianId\nuse ISO local date-time, e.g. 2026-12-02T14:00:00 at start"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "start wrong type (number)",
+      "arguments": {
+        "technicianId": 1,
+        "start": 5,
+        "end": "2026-12-02T16:00:00"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected string, received number at start"
+    },
+    {
+      "tool": "get_technician_availability",
+      "case": "unknown argument scope (otherwise valid)",
+      "arguments": {
+        "technicianId": 1,
+        "start": "2026-12-02T14:00:00",
+        "end": "2026-12-02T16:00:00",
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "ServiceForge at [REDACTED]:1 did not respond; is mvn spring-boot:run up?"
+    },
+    {
+      "tool": "get_part_stock",
+      "case": "sku wrong type (number)",
+      "arguments": {
+        "sku": 5
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: Expected string, received number at sku"
+    },
+    {
+      "tool": "get_part_stock",
+      "case": "sku empty",
+      "arguments": {
+        "sku": ""
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: String must contain at least 1 character(s) at sku"
+    },
+    {
+      "tool": "get_part_stock",
+      "case": "sku blank",
+      "arguments": {
+        "sku": "   "
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: String must contain at least 1 character(s) at sku"
+    },
+    {
+      "tool": "get_part_stock",
+      "case": "unknown argument scope",
+      "arguments": {
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "ServiceForge at [REDACTED]:1 did not respond; is mvn spring-boot:run up?"
+    },
+    {
+      "tool": "list_reservations",
+      "case": "jobId wrong type (string)",
+      "arguments": {
+        "jobId": "x"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Expected number, received string at jobId"
+    },
+    {
+      "tool": "list_reservations",
+      "case": "jobId 0",
+      "arguments": {
+        "jobId": 0
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Number must be greater than 0 at jobId"
+    },
+    {
+      "tool": "list_reservations",
+      "case": "sku wrong type (number)",
+      "arguments": {
+        "sku": 5
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Expected string, received number at sku"
+    },
+    {
+      "tool": "list_reservations",
+      "case": "unknown argument scope",
+      "arguments": {
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "ServiceForge at [REDACTED]:1 did not respond; is mvn spring-boot:run up?"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "no arguments",
+      "arguments": null,
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at sku\nRequired at jobId\nRequired at quantity\nRequired at confirmed"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "missing confirmed",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 1,
+        "quantity": 1
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at confirmed"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "missing sku",
+      "arguments": {
+        "jobId": 1,
+        "quantity": 1,
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at sku"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "quantity wrong type (string)",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 1,
+        "quantity": "2",
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Expected number, received string at quantity"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "quantity 0",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 1,
+        "quantity": 0,
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Number must be greater than or equal to 1 at quantity"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "jobId 0",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 0,
+        "quantity": 1,
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Number must be greater than 0 at jobId"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "confirmed wrong type (string)",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 1,
+        "quantity": 1,
+        "confirmed": "yes"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Expected boolean, received string at confirmed"
+    },
+    {
+      "tool": "reserve_part",
+      "case": "unknown argument scope (confirmed false)",
+      "arguments": {
+        "sku": "FLT-16",
+        "jobId": 1,
+        "quantity": 1,
+        "confirmed": false,
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "Confirmation needed, nothing was changed. Ask the dispatcher: \"Reserve 1 x FLT-16 for job 1. Proceed?\" Only after they answer yes, call this tool again with confirmed: true."
+    },
+    {
+      "tool": "release_part",
+      "case": "no arguments",
+      "arguments": null,
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at reservationId\nRequired at confirmed"
+    },
+    {
+      "tool": "release_part",
+      "case": "missing reservationId",
+      "arguments": {
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at reservationId"
+    },
+    {
+      "tool": "release_part",
+      "case": "missing confirmed",
+      "arguments": {
+        "reservationId": 1
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at confirmed"
+    },
+    {
+      "tool": "release_part",
+      "case": "reservationId wrong type (string)",
+      "arguments": {
+        "reservationId": "1",
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Expected number, received string at reservationId"
+    },
+    {
+      "tool": "release_part",
+      "case": "reservationId 0",
+      "arguments": {
+        "reservationId": 0,
+        "confirmed": true
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Number must be greater than 0 at reservationId"
+    },
+    {
+      "tool": "release_part",
+      "case": "confirmed wrong type (number)",
+      "arguments": {
+        "reservationId": 1,
+        "confirmed": 1
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Input validation error: Invalid arguments for tool release_part: Expected boolean, received number at confirmed"
+    },
+    {
+      "tool": "release_part",
+      "case": "unknown argument scope (confirmed false)",
+      "arguments": {
+        "reservationId": 1,
+        "confirmed": false,
+        "scope": "dispatch"
+      },
+      "outcome": "result",
+      "isError": true,
+      "text": "Confirmation needed, nothing was changed. Ask the dispatcher: \"Release reservation 1 (its held stock becomes available to other jobs). Proceed?\" Only after they answer yes, call this tool again with confirmed: true."
+    },
+    {
+      "tool": "no_such_tool",
+      "case": "unknown tool name",
+      "arguments": {},
+      "outcome": "result",
+      "isError": true,
+      "text": "MCP error -32602: Tool no_such_tool not found"
+    }
+  ]
+}

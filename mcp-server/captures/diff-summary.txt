@@ -1,0 +1,114 @@
+legacy sdk 1.32.2 zod 3.25.76; upgraded sdk 1.32.2 zod 4.6.7
+37 cases: 9 identical, 28 different
+
+### get_technician_availability / no arguments
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at technicianId\nRequired at start\nRequired at end"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected number, received undefined at technicianId\nInvalid input: expected string, received undefined at start\nInvalid input: expected string, received undefined at end"}
+
+### get_technician_availability / missing technicianId
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at technicianId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected number, received undefined at technicianId"}
+
+### get_technician_availability / missing start
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at start"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected string, received undefined at start"}
+
+### get_technician_availability / missing end
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Required at end"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected string, received undefined at end"}
+
+### get_technician_availability / technicianId wrong type (string)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected number, received string at technicianId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected number, received string at technicianId"}
+
+### get_technician_availability / technicianId 0
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Number must be greater than 0 at technicianId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Too small: expected number to be >0 at technicianId"}
+
+### get_technician_availability / technicianId 1.5
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected integer, received float at technicianId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected int, received number at technicianId"}
+
+### get_technician_availability / technicianId 0 and start tomorrow
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Number must be greater than 0 at technicianId\nuse ISO local date-time, e.g. 2026-12-02T14:00:00 at start"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Too small: expected number to be >0 at technicianId\nuse ISO local date-time, e.g. 2026-12-02T14:00:00 at start"}
+
+### get_technician_availability / start wrong type (number)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Expected string, received number at start"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_technician_availability: Invalid input: expected string, received number at start"}
+
+### get_part_stock / sku wrong type (number)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: Expected string, received number at sku"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: Invalid input: expected string, received number at sku"}
+
+### get_part_stock / sku empty
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: String must contain at least 1 character(s) at sku"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: Too small: expected string to have >=1 characters at sku"}
+
+### get_part_stock / sku blank
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: String must contain at least 1 character(s) at sku"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool get_part_stock: Too small: expected string to have >=1 characters at sku"}
+
+### list_reservations / jobId wrong type (string)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Expected number, received string at jobId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Invalid input: expected number, received string at jobId"}
+
+### list_reservations / jobId 0
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Number must be greater than 0 at jobId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Too small: expected number to be >0 at jobId"}
+
+### list_reservations / sku wrong type (number)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Expected string, received number at sku"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool list_reservations: Invalid input: expected string, received number at sku"}
+
+### reserve_part / no arguments
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at sku\nRequired at jobId\nRequired at quantity\nRequired at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Invalid input: expected string, received undefined at sku\nInvalid input: expected number, received undefined at jobId\nInvalid input: expected number, received undefined at quantity\nInvalid input: expected boolean, received undefined at confirmed"}
+
+### reserve_part / missing confirmed
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Invalid input: expected boolean, received undefined at confirmed"}
+
+### reserve_part / missing sku
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Required at sku"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Invalid input: expected string, received undefined at sku"}
+
+### reserve_part / quantity wrong type (string)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Expected number, received string at quantity"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Invalid input: expected number, received string at quantity"}
+
+### reserve_part / quantity 0
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Number must be greater than or equal to 1 at quantity"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Too small: expected number to be >=1 at quantity"}
+
+### reserve_part / jobId 0
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Number must be greater than 0 at jobId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Too small: expected number to be >0 at jobId"}
+
+### reserve_part / confirmed wrong type (string)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Expected boolean, received string at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool reserve_part: Invalid input: expected boolean, received string at confirmed"}
+
+### release_part / no arguments
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at reservationId\nRequired at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Invalid input: expected number, received undefined at reservationId\nInvalid input: expected boolean, received undefined at confirmed"}
+
+### release_part / missing reservationId
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at reservationId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Invalid input: expected number, received undefined at reservationId"}
+
+### release_part / missing confirmed
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Required at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Invalid input: expected boolean, received undefined at confirmed"}
+
+### release_part / reservationId wrong type (string)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Expected number, received string at reservationId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Invalid input: expected number, received string at reservationId"}
+
+### release_part / reservationId 0
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Number must be greater than 0 at reservationId"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Too small: expected number to be >0 at reservationId"}
+
+### release_part / confirmed wrong type (number)
+LEGACY:   {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Expected boolean, received number at confirmed"}
+UPGRADED: {"outcome":"result","isError":true,"text":"MCP error -32602: Input validation error: Invalid arguments for tool release_part: Invalid input: expected boolean, received number at confirmed"}
