@@ -6,6 +6,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDateTime;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.List;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -119,6 +125,48 @@ class TechnicianAvailabilityServiceTest {
         // Technician 1 already has a seeded job starting at 09:00 (see MockDataStore.seed()).
 
         assertThrows(IllegalStateException.class, () -> service.bookJob(1L, "Conflicting Customer", start, end));
+    }
+
+    @Test
+    void concurrentBookingsForOneSlotAllowOnlyOneBooking() throws Exception {
+        LocalDateTime start = at(20, 0);
+        LocalDateTime end = at(21, 0);
+        ExecutorService executor = Executors.newFixedThreadPool(2);
+        CountDownLatch ready = new CountDownLatch(2);
+        CountDownLatch startTogether = new CountDownLatch(1);
+        List<Future<Job>> futures = new ArrayList<>();
+
+        try {
+            for (int i = 0; i < 2; i++) {
+                String customer = "Concurrent " + i;
+                futures.add(executor.submit(() -> {
+                    ready.countDown();
+                    startTogether.await();
+                    return service.bookJob(3L, customer, start, end);
+                }));
+            }
+            ready.await();
+            startTogether.countDown();
+
+            int successes = 0;
+            int conflicts = 0;
+            for (Future<Job> future : futures) {
+                try {
+                    future.get();
+                    successes++;
+                } catch (java.util.concurrent.ExecutionException e) {
+                    if (e.getCause() instanceof IllegalStateException) {
+                        conflicts++;
+                    } else {
+                        throw e;
+                    }
+                }
+            }
+            assertEquals(1, successes);
+            assertEquals(1, conflicts);
+        } finally {
+            executor.shutdownNow();
+        }
     }
 
     @Test

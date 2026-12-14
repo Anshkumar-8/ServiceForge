@@ -16,3 +16,4 @@ frontend/.angular/
 
 # Private orchestration/memory run evidence (local only, not pushed)
 pipeline/runs/
+*/__pycache__/

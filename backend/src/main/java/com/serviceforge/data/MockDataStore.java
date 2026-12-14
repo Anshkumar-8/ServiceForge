@@ -13,6 +13,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.concurrent.locks.ReentrantLock;
+import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 /**
@@ -26,6 +28,7 @@ public class MockDataStore {
     private final List<Job> jobs = new ArrayList<>();
     private final List<Part> parts = new ArrayList<>();
     private final AtomicLong jobIdSequence = new AtomicLong(1);
+    private final ReentrantLock writeLock = new ReentrantLock();
 
     @PostConstruct
     public void seed() {
@@ -85,6 +88,15 @@ public class MockDataStore {
 
     public Optional<Part> findPart(Long id) {
         return parts.stream().filter(p -> p.getId() != null && p.getId().equals(id)).findFirst();
+    }
+
+    public <T> T withWriteLock(Supplier<T> operation) {
+        writeLock.lock();
+        try {
+            return operation.get();
+        } finally {
+            writeLock.unlock();
+        }
     }
 
     public Job save(Job job) {

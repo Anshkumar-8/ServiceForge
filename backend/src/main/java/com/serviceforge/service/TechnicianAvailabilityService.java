@@ -56,32 +56,34 @@ public class TechnicianAvailabilityService {
      * TRAVEL_BUFFER_MINUTES apart (exactly that gap is allowed).
      */
     public Job bookJob(Long technicianId, String customerName, LocalDateTime startTime, LocalDateTime endTime) {
-        if (!endTime.isAfter(startTime)) {
-            throw new InvalidBookingException(
-                    "End time " + endTime + " must be after start time " + startTime);
-        }
+        return dataStore.withWriteLock(() -> {
+            if (!endTime.isAfter(startTime)) {
+                throw new InvalidBookingException(
+                        "End time " + endTime + " must be after start time " + startTime);
+            }
 
-        Technician technician = dataStore.findTechnician(technicianId)
-                .orElseThrow(() -> new IllegalArgumentException("No technician with id " + technicianId));
+            Technician technician = dataStore.findTechnician(technicianId)
+                    .orElseThrow(() -> new IllegalArgumentException("No technician with id " + technicianId));
 
-        List<Job> existingJobs = dataStore.getJobsForTechnician(technicianId);
+            List<Job> existingJobs = dataStore.getJobsForTechnician(technicianId);
 
-        Optional<Job> conflict = existingJobs.stream()
-                .filter(existing -> existing.getStatus() != JobStatus.CANCELLED)
-                .filter(existing -> overlapsWithBuffer(existing, startTime, endTime))
-                .findFirst();
+            Optional<Job> conflict = existingJobs.stream()
+                    .filter(existing -> existing.getStatus() != JobStatus.CANCELLED)
+                    .filter(existing -> overlapsWithBuffer(existing, startTime, endTime))
+                    .findFirst();
 
-        if (conflict.isPresent()) {
-            Job existing = conflict.get();
-            throw new IllegalStateException(
-                    "Technician " + technician.getName() + " already has a job from "
-                            + existing.getStartTime() + " to " + existing.getEndTime()
-                            + " that conflicts with " + startTime + " to " + endTime
-                            + " (including a " + TRAVEL_BUFFER_MINUTES + "-minute travel buffer)");
-        }
+            if (conflict.isPresent()) {
+                Job existing = conflict.get();
+                throw new IllegalStateException(
+                        "Technician " + technician.getName() + " already has a job from "
+                                + existing.getStartTime() + " to " + existing.getEndTime()
+                                + " that conflicts with " + startTime + " to " + endTime
+                                + " (including a " + TRAVEL_BUFFER_MINUTES + "-minute travel buffer)");
+            }
 
-        Job job = new Job(dataStore.nextJobId(), technicianId, customerName, startTime, endTime, JobStatus.SCHEDULED);
-        return dataStore.save(job);
+            Job job = new Job(dataStore.nextJobId(), technicianId, customerName, startTime, endTime, JobStatus.SCHEDULED);
+            return dataStore.save(job);
+        });
     }
 
     /**
