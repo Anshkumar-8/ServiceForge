@@ -27,10 +27,6 @@ export class CallBudget {
     private readonly warn: (msg: string) => void = (m) => console.error(m)
   ) {}
 
-  get callsUsed(): number {
-    return this.used;
-  }
-
   /** Call before doing any work. Returns a message to hand to the model if the call must not run, otherwise null. */
   begin(key: string): string | null {
     if (this.used >= this.maxCalls) {
