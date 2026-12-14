@@ -24,10 +24,6 @@ public class PartReservation {
     private volatile ReservationStatus status = ReservationStatus.HELD;
     private volatile String decisionReason;
 
-    public PartReservation(Long id, String sku, Long jobId, int quantity) {
-        this(id, sku, jobId, quantity, null, null, null, null);
-    }
-
     public PartReservation(Long id, String sku, Long jobId, int quantity, Long partId, String user, String notes,
                            String requestId) {
         this.id = id;

@@ -15,10 +15,6 @@ public class Part {
         this.quantityOnHand = quantityOnHand;
     }
 
-    public Part(String sku, String name, int quantityOnHand) {
-        this(null, sku, name, quantityOnHand);
-    }
-
     public Long getId() {
         return id;
     }
