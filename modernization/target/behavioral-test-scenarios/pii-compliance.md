@@ -1,0 +1,18 @@
+# Scenarios: personal data and compliance flows (cross-cutting)
+
+Capability: the four PII flows of `modernization/scan/compliance-map.md` (PII-01 customerName, PII-02 technician name, PII-03 reservation user, PII-04 reservation notes), the process-memory isolation of `target-architecture.md` section 7, and PII-free logging (ADR-017). Modules: `com.serviceforge.service`, `com.serviceforge.controller`, `com.serviceforge.data`, `mcp-server/src`, `frontend/src/app/parts-reservation`. Tasks: T-21, T-34, T-36. The compliance map is `Status: draft` and not in `locks.json` (C-7); no regulation is asserted. Anchor key as in `technician-roster.md`.
+
+## Scenarios
+
+| Id | Given | When | Then | ACs covered | Parity anchor |
+|---|---|---|---|---|---|
+| PC-01 | the `pii-log-exclusion` test captures all log output (logger appender) | a job is booked with customer "Probe Customer", a 409 conflict is forced for a technician, a job-route reservation is made with `user` "probe-user" and `notes` "probe-notes" | no captured log line contains "Probe Customer", the technician name, "probe-user" or "probe-notes"; at most start-up and unexpected-error lines exist (threshold: zero matches) | AC-2.7, AC-7.1, AC-10.1 | no baseline test (the legacy has no logging); T-34; ADR-017; T-AC-10 |
+| PC-02 | seeded and booked jobs | `GET /api/jobs` on legacy and target | bodies equal, `customerName` unredacted and returned to any caller as in the legacy (PII-01 replicated); no field filtering | AC-4.1, AC-4.2 | #89 `ac52_noFiltersReturnsReadOnlyRowsWithTechnicianNames`; harness diff |
+| PC-03 | a 409 booking conflict | `POST /api/jobs` | the message names the technician (PII-02) because AC-2.7 pins it; the same text is absent from the logs (PC-01) | AC-2.7 | #118 `conflictMessageNamesTheConflictingJob`; PC-01 |
+| PC-04 | a job-route reservation with `user` and `notes` | `GET /api/reservations` | `user` and `notes` are serialised as in the legacy (ADR-010 replicated); the screen does not render them | AC-10.1, AC-7.5 | #31 `r26_notesAreStoredAsTextAndOver500CharactersIs400`; harness diff of the list; LR-07 |
+| PC-05 | `user` of 100 and 101 characters; `notes` of 500 and 501 | the job route | 100 and 500 accepted, 101 and 501 answer 400 (NFR-07, NFR-08) | AC-7.2 | #23 `sec33_requestIdAndUserOverLimitAre400AndExactlyAtLimitIsAccepted`; #31 |
+| PC-06 | notes with injection text | critic and idempotency run | the critic never reads notes (BR-23) and the outcome is unchanged | AC-7.9, AC-8.7 | #107 `xcheck_correctness_criticSourceNeverReadsNotes`; #12 `r26_injectionNotesDoNotChangeAnOutOfStockOutcome` |
+| PC-07 | a backend result with an email, a card-like number, a phone-like number | any MCP tool | redacted before the model sees it; customer names left as they are (replicated, flagged for a person under C-4) | AC-11.9 | #146 to #150, #156 |
+| PC-08 | the target repository | a search over `backend/src`, `frontend/src`, `mcp-server/src` for payment card, government identifier, health, date of birth, postal address, email, phone and credential field names | none found other than the sanitiser patterns and the three SVG coordinates of the guide page (SEC-9) | AC-13.1, AC-11.9 | `compliance-map.md` "Regulated data not found"; search re-run by T-34 |
+| PC-09 | the target backend | a search for a retention, purge, consent, export or erase function | none found; none is designed; NEEDS-EVIDENCE for any rule until a person supplies one | AC-10.4 | `compliance-map.md` Notes; T-34 |
+| PC-10 | the target backend dependencies | the build runs | the log framework and any new dependency add no endpoint (no actuator), the route table is the 15 routes | AC-14.3 | harness route-table diff; ADR-017 |

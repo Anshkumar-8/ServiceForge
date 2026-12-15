@@ -33,3 +33,11 @@ Skills live under `.claude/skills/<skill-name>/SKILL.md` (standard Claude Agent 
 ## Memory note for this repo
 
 Feature-by-feature decisions (the facts a later feature may need to retrieve) are logged under `pipeline/decisions/`, one file per feature — starting with `pipeline/decisions/feature-1-decisions.md`. Do not rely on conversation history alone to carry these facts forward; they are committed here specifically so they can be retrieved on demand instead of kept in context permanently.
+
+## Modernization (reverse engineering and target design)
+
+Reverse engineering (E1) and target design (E2) of the frozen legacy checkpoint (git tag `legacy-frozen-v1`) are run interactively, phase by phase, using the agents and skills below. The contract, artifact paths, gates and the validator RESULT line are in **`modernization/README.md`**; read it first.
+
+- Producers: `code-inventory-agent`, `code-analysis-agent`, `extraction-agent`, `synthesis-agent`, `test-agent`, `architecture-agent`, `modernization-planner`, `feature-test-agent`. Validators (read-only): `domain-validator`, `feature-validator`, `arch-reviewer`, `design-validator`.
+- Skills: `re-*` (E1) and `e2-*` (E2) under `.claude/skills/`. Deterministic Step 0 tools: `scripts/re/` (run `npm ci` there once).
+- No agent writes `APPROVED`; a person signs each gate file. The legacy source is never edited by these agents.

@@ -1,0 +1,21 @@
+# Scenarios: parity harness and delivery gates (target-only)
+
+Capability: prove 1:1 behaviour and the delivery conditions of the plan. These are the scenarios of the target-only criteria defined in `target/task-backlog.md` ("Target-only acceptance criteria") and carried in `target/feature-stories.md`. Modules: `com.serviceforge`, `com.serviceforge.controller`, `com.serviceforge.service`, `mcp-server/src`, `frontend/src/app` (and every module through T-36). Tasks: T-05, T-07, T-08, T-09, T-10, T-11, T-19, T-20, T-24, T-32, T-33, T-35, T-36, T-38. Anchor key as in `technician-roster.md`. There is no E1 behaviour here, so the "ACs covered" column holds target-only ids; `AC-x.y` ids appear where the delivery condition proves them.
+
+## Scenarios
+
+| Id | Given | When | Then | ACs covered | Parity anchor |
+|---|---|---|---|---|---|
+| PH-01 | the legacy tag `legacy-frozen-v1` on the build machine | `mvn -B -f backend/pom.xml test` and `npm --prefix mcp-server test` | 127 JUnit and 36 `node --test` tests pass (163 of 163, 0 failed, 0 skipped), closing A-11 | T-AC-3 | baseline `regression-baseline-raw.json`; T-08 |
+| PH-02 | a recorded legacy run | `node --test parity/` | the harness checks itself against the recorded run and reports zero diffs | T-AC-4 | T-10; ADR-014 |
+| PH-03 | the script lists dead items X1 to X7 and test seams T1 to T3 | a search over `backend/src/test` and `mcp-server/src/*.test.ts` for the seven items | no baseline test calls X1 to X7 (a hit blocks the deletion of that item and is reported); T1 to T3 are kept | T-AC-5 | T-11; A-10 |
+| PH-04 | the ported backend | `mvn -B -f backend/pom.xml test` | 127 of 127 baseline JUnit tests pass unchanged, none skipped | T-AC-6 | T-19 |
+| PH-05 | the legacy and the target both running | `node parity/run.mjs --legacy <url> --target <url>` | all 15 routes, every documented status and body, and the gap scenarios replayed; zero unexplained diffs; whitelisted differences are exactly the ADR-018 strings and, only if T-03 confirms, the ADR-011 text; a diff in a framework-produced body is reported to a person | T-AC-7 | T-20; ADR-014; ADR-015 |
+| PH-06 | each container's build | lint and audit or dependency-check run | `mvn checkstyle:check` and `dependency-check-maven:check`, `npm --prefix frontend run lint` and `audit --audit-level=high`, `npm --prefix mcp-server run lint` and `audit --audit-level=high` pass; the first result of each is recorded; a high or critical finding fails the build | T-AC-8 | T-24, T-33, T-35; ADR-016 |
+| PH-07 | the five converted screens | `npm --prefix frontend test` | every UI-axis AC of F-1, F-4, F-6, F-8, F-12, F-13 has a passing component test: AC-1.4, AC-1.5, AC-2.4, AC-2.5, AC-2.8, AC-4.4, AC-4.5, AC-4.7, AC-5.4, AC-5.5, AC-6.5, AC-6.6, AC-8.3, AC-8.6, AC-9.3, AC-10.3, AC-10.5, AC-12.3, AC-12.4, AC-12.5, AC-12.7, AC-13.1, AC-13.3, AC-13.4, AC-13.5 | T-AC-9 | T-32; GAP rows listed in `gap-scenarios.md`, "UI rows" |
+| PH-08 | booking, a conflict and a reservation | the `pii-log-exclusion` test | zero log lines contain a personal-data value | T-AC-10 | T-34; PC-01 |
+| PH-09 | the assembled target (frontend, backend, MCP) | the full run | the parity harness is green and all 163 baseline tests pass together; every one of the 118 ACs is pinned by a baseline test (57) or a new test (61) | T-AC-11 | T-36 |
+| PH-10 | the gate files | a person edits them | `gates/locks.json` lists the SHA-256 of the three locked E1 files and each gate file is signed by a person or recorded as unsigned; no agent writes APPROVED | T-AC-1 | T-05 |
+| PH-11 | the build stage | versions are pinned | Spring Boot 3.x, React, Vite, MCP SDK, zod and the Node LTS line are recorded in the lock files or the parent BOM; none chosen without a record | T-AC-2 | T-07 |
+| PH-12 | the release-readiness gate | a person reviews plan, risk register and T-36 evidence | the gate file is signed by a person | T-AC-12 | T-38 |
+| PH-13 | the legacy and target concurrent runs (ten parallel holds, eight parallel two-part requests) | the harness takes the NFR-12 and NFR-13 measurements on one machine in one session | the numbers are recorded as evidence only; no pass threshold is written until a person decides one | T-AC-7 | NFR-12, NFR-13 (NEEDS-EVIDENCE); #19 and #38 must pass unchanged |

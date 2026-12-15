@@ -1,0 +1,425 @@
+{
+ "ref": "legacy-frozen-v1",
+ "modules": [
+  {
+   "module": "com.serviceforge",
+   "files": [
+    "backend/src/main/java/com/serviceforge/ServiceForgeApplication.java"
+   ],
+   "types": 1,
+   "lines": 27,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 5,
+   "testedFileRatio": 0,
+   "complexity": 1,
+   "complexityProxy": {
+    "lines": 27,
+    "branches": 0,
+    "density": 0,
+    "proxy": 1.4
+   },
+   "compliance": 1,
+   "piiFiles": [],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "com.serviceforge.controller",
+   "files": [
+    "backend/src/main/java/com/serviceforge/controller/DispatchController.java",
+    "backend/src/main/java/com/serviceforge/controller/JobController.java",
+    "backend/src/main/java/com/serviceforge/controller/ReservationController.java",
+    "backend/src/main/java/com/serviceforge/controller/TechnicianController.java"
+   ],
+   "types": 4,
+   "lines": 333,
+   "fanIn": 9,
+   "fanOut": 53,
+   "coupling": 4,
+   "testCoverage": 2,
+   "testedFileRatio": 0.75,
+   "complexity": 5,
+   "complexityProxy": {
+    "lines": 333,
+    "branches": 27,
+    "density": 8.1,
+    "proxy": 43.6
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "backend/src/main/java/com/serviceforge/controller/DispatchController.java",
+    "backend/src/main/java/com/serviceforge/controller/JobController.java",
+    "backend/src/main/java/com/serviceforge/controller/ReservationController.java",
+    "backend/src/main/java/com/serviceforge/controller/TechnicianController.java"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "com.serviceforge.data",
+   "files": [
+    "backend/src/main/java/com/serviceforge/data/MockDataStore.java"
+   ],
+   "types": 1,
+   "lines": 98,
+   "fanIn": 26,
+   "fanOut": 30,
+   "coupling": 4,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 2,
+   "complexityProxy": {
+    "lines": 98,
+    "branches": 2,
+    "density": 2,
+    "proxy": 6.9
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "backend/src/main/java/com/serviceforge/data/MockDataStore.java"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "com.serviceforge.dto",
+   "files": [
+    "backend/src/main/java/com/serviceforge/dto/ApiError.java",
+    "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java",
+    "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java",
+    "backend/src/main/java/com/serviceforge/dto/ReservationResult.java",
+    "backend/src/main/java/com/serviceforge/dto/ReserveItemRequest.java",
+    "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java"
+   ],
+   "types": 6,
+   "lines": 220,
+   "fanIn": 78,
+   "fanOut": 0,
+   "coupling": 5,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 3,
+   "complexityProxy": {
+    "lines": 220,
+    "branches": 0,
+    "density": 0,
+    "proxy": 11
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java",
+    "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java",
+    "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "com.serviceforge.model",
+   "files": [
+    "backend/src/main/java/com/serviceforge/model/Job.java",
+    "backend/src/main/java/com/serviceforge/model/JobStatus.java",
+    "backend/src/main/java/com/serviceforge/model/Part.java",
+    "backend/src/main/java/com/serviceforge/model/PartReservation.java",
+    "backend/src/main/java/com/serviceforge/model/ReservationStatus.java",
+    "backend/src/main/java/com/serviceforge/model/Technician.java"
+   ],
+   "types": 6,
+   "lines": 237,
+   "fanIn": 102,
+   "fanOut": 0,
+   "coupling": 5,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 4,
+   "complexityProxy": {
+    "lines": 237,
+    "branches": 2,
+    "density": 0.8,
+    "proxy": 13.8
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "backend/src/main/java/com/serviceforge/model/Job.java",
+    "backend/src/main/java/com/serviceforge/model/PartReservation.java",
+    "backend/src/main/java/com/serviceforge/model/Technician.java"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "com.serviceforge.service",
+   "files": [
+    "backend/src/main/java/com/serviceforge/service/CriticUnavailableException.java",
+    "backend/src/main/java/com/serviceforge/service/CriticVerdict.java",
+    "backend/src/main/java/com/serviceforge/service/DefaultReservationCritic.java",
+    "backend/src/main/java/com/serviceforge/service/InvalidBookingException.java",
+    "backend/src/main/java/com/serviceforge/service/JobBoardService.java",
+    "backend/src/main/java/com/serviceforge/service/PartService.java",
+    "backend/src/main/java/com/serviceforge/service/ReservationCritic.java",
+    "backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java"
+   ],
+   "types": 9,
+   "lines": 581,
+   "fanIn": 22,
+   "fanOut": 145,
+   "coupling": 5,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 5,
+   "complexityProxy": {
+    "lines": 581,
+    "branches": 75,
+    "density": 12.9,
+    "proxy": 104
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "backend/src/main/java/com/serviceforge/service/JobBoardService.java",
+    "backend/src/main/java/com/serviceforge/service/PartService.java",
+    "backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app",
+   "files": [
+    "frontend/src/app/app.component.ts",
+    "frontend/src/app/app.module.ts"
+   ],
+   "types": 2,
+   "lines": 51,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 3,
+   "testedFileRatio": 0.5,
+   "complexity": 2,
+   "complexityProxy": {
+    "lines": 51,
+    "branches": 0,
+    "density": 0,
+    "proxy": 2.5
+   },
+   "compliance": 1,
+   "piiFiles": [],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/dashboard",
+   "files": [
+    "frontend/src/app/dashboard/dashboard.component.ts"
+   ],
+   "types": 1,
+   "lines": 8,
+   "fanIn": 0,
+   "fanOut": 2,
+   "coupling": 3,
+   "testCoverage": 5,
+   "testedFileRatio": 0,
+   "complexity": 1,
+   "complexityProxy": {
+    "lines": 8,
+    "branches": 0,
+    "density": 0,
+    "proxy": 0.4
+   },
+   "compliance": 1,
+   "piiFiles": [],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/how-it-works",
+   "files": [
+    "frontend/src/app/how-it-works/how-it-works.component.ts"
+   ],
+   "types": 1,
+   "lines": 25,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 5,
+   "testedFileRatio": 0,
+   "complexity": 2,
+   "complexityProxy": {
+    "lines": 25,
+    "branches": 2,
+    "density": 8,
+    "proxy": 3.3
+   },
+   "compliance": 1,
+   "piiFiles": [],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/job-board",
+   "files": [
+    "frontend/src/app/job-board/job-board.component.ts"
+   ],
+   "types": 1,
+   "lines": 69,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 4,
+   "complexityProxy": {
+    "lines": 69,
+    "branches": 18,
+    "density": 26.1,
+    "proxy": 21.4
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "frontend/src/app/job-board/job-board.component.ts"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/models",
+   "files": [
+    "frontend/src/app/models/job-board.model.ts",
+    "frontend/src/app/models/job.model.ts",
+    "frontend/src/app/models/part.model.ts",
+    "frontend/src/app/models/technician.model.ts"
+   ],
+   "types": 7,
+   "lines": 46,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 1,
+   "complexityProxy": {
+    "lines": 46,
+    "branches": 0,
+    "density": 0,
+    "proxy": 2.3
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "frontend/src/app/models/job-board.model.ts",
+    "frontend/src/app/models/job.model.ts"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/parts-reservation",
+   "files": [
+    "frontend/src/app/parts-reservation/parts-reservation.component.ts"
+   ],
+   "types": 1,
+   "lines": 102,
+   "fanIn": 1,
+   "fanOut": 0,
+   "coupling": 3,
+   "testCoverage": 5,
+   "testedFileRatio": 0,
+   "complexity": 4,
+   "complexityProxy": {
+    "lines": 102,
+    "branches": 6,
+    "density": 5.9,
+    "proxy": 11.1
+   },
+   "compliance": 1,
+   "piiFiles": [],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/services",
+   "files": [
+    "frontend/src/app/services/job-board.service.ts",
+    "frontend/src/app/services/parts.service.ts",
+    "frontend/src/app/services/technician.service.ts"
+   ],
+   "types": 3,
+   "lines": 82,
+   "fanIn": 0,
+   "fanOut": 9,
+   "coupling": 4,
+   "testCoverage": 4,
+   "testedFileRatio": 0.33,
+   "complexity": 3,
+   "complexityProxy": {
+    "lines": 82,
+    "branches": 3,
+    "density": 3.7,
+    "proxy": 7.1
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "frontend/src/app/services/parts.service.ts",
+    "frontend/src/app/services/technician.service.ts"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "frontend/src/app/technician-calendar",
+   "files": [
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts"
+   ],
+   "types": 1,
+   "lines": 75,
+   "fanIn": 1,
+   "fanOut": 0,
+   "coupling": 3,
+   "testCoverage": 5,
+   "testedFileRatio": 0,
+   "complexity": 3,
+   "complexityProxy": {
+    "lines": 75,
+    "branches": 7,
+    "density": 9.3,
+    "proxy": 10.8
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "frontend/src/app/technician-calendar/technician-calendar.component.ts"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  },
+  {
+   "module": "mcp-server/src",
+   "files": [
+    "mcp-server/src/budget.ts",
+    "mcp-server/src/client.ts",
+    "mcp-server/src/confirm.ts",
+    "mcp-server/src/scope.ts"
+   ],
+   "types": 5,
+   "lines": 174,
+   "fanIn": 0,
+   "fanOut": 0,
+   "coupling": 1,
+   "testCoverage": 1,
+   "testedFileRatio": 1,
+   "complexity": 5,
+   "complexityProxy": {
+    "lines": 174,
+    "branches": 40,
+    "density": 23,
+    "proxy": 48.7
+   },
+   "compliance": 5,
+   "piiFiles": [
+    "mcp-server/src/budget.ts"
+   ],
+   "frameworkGap": null,
+   "nfrCriticality": null
+  }
+ ]
+}

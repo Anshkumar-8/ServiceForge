@@ -9,9 +9,11 @@ import { TechnicianCalendarComponent } from './technician-calendar/technician-ca
 import { PartsReservationComponent } from './parts-reservation/parts-reservation.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { HowItWorksComponent } from './how-it-works/how-it-works.component';
+import { JobBoardComponent } from './job-board/job-board.component';
 
 const routes: Routes = [
   { path: '', component: DashboardComponent },
+  { path: 'job-board', component: JobBoardComponent },
   { path: 'how-it-works', component: HowItWorksComponent },
   { path: '**', redirectTo: '' }
 ];
@@ -22,7 +24,8 @@ const routes: Routes = [
     TechnicianCalendarComponent,
     PartsReservationComponent,
     DashboardComponent,
-    HowItWorksComponent
+    HowItWorksComponent,
+    JobBoardComponent
   ],
   imports: [
     BrowserModule,

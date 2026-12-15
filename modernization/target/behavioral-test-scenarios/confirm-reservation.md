@@ -1,0 +1,23 @@
+# Scenarios: confirm a held reservation (F-8)
+
+Capability: confirm a HELD reservation through the rule-check critic (not an AI model); approve or reject with a reason that frees stock. Modules: `com.serviceforge.controller`, `com.serviceforge.service`, `com.serviceforge.data`, `com.serviceforge.model`, `frontend/src/app/parts-reservation`, `frontend/src/app/services`. Tasks: T-04 (HUMAN), T-17, T-18, T-31. Anchor key as in `technician-roster.md`.
+
+## Scenarios
+
+| Id | Given | When | Then | ACs covered | Parity anchor |
+|---|---|---|---|---|---|
+| CF-01 | a HELD hold on a SCHEDULED job; a stub critic that rejects; a real critic on a CANCELLED job | `POST /api/reservations/{id}/confirm` | 200 with status `CONFIRMED`, or `REJECTED` with `decisionReason` "Rejected by reservation critic: {reason}" (stub: "stub says no") | AC-8.1 | #52 `r20_confirmHeldWithPassingCriticIs200Confirmed`; #11 `r21_stubCriticRejectionOnScheduledJobFreesStock`; #29 `r21_criticRejectionOfCancelledJobGivesRejectedAndResponseSaysSo`; #103 `r21_stubCriticRejectsHeldReservationBecomesRejectedWithReasonAndStockFreed`; #106 `r20_stubCriticApprovesHeldReservationBecomesConfirmed` |
+| CF-02 | a CONFIRMED, a REJECTED and a RELEASED reservation; a non-numeric id | confirm each | 409 "Reservation {id} is {status}; only HELD reservations can be confirmed"; 400 "path id must be a number" | AC-8.2 | #54 `r23_confirmOnConfirmedRejectedOrReleasedIs409AndNothingChanges`; #27 `ecI_confirmTwiceOrAfterReleaseIs409`; #55 `ecF_unknownPartJobAndReservationAre404AndNonNumericIdIs400` |
+| CF-03 | rows HELD and CONFIRMED in the table; a confirm call that answers 200 (also with status REJECTED) | the table renders; Confirm is clicked on a HELD row | the Confirm button appears only on HELD rows; the text after any 200 is decided by ADR-012 below; both lists reload | AC-8.3 | GAP AC-8.3 (component test, T-31) |
+| CF-04 | HELD reservation | approve; reject | HELD to CONFIRMED (still counted) or HELD to REJECTED (not active, stock freed, reason stored); a 503 leaves it HELD and counted until a later rejection frees it | AC-8.4 | #46 `r14_confirmedReservationAlsoBlocksAndAfterReleasePartCanBeReservedAgain`; #26 `ecJ_criticRejectFreesStockAndCriticUnavailableLeavesItHeld`; #10 `r22_criticErrorIs503WithApiErrorReservationStaysHeldAndKeepsStockUntilRetry` |
+| CF-05 | unknown reservation 999; a critic that throws | confirm 999; confirm with the throwing critic, repeatedly | 404 "No reservation with id 999"; 503 "Reservation critic unavailable; reservation {id} stays HELD, retry or release it", still HELD with no expiry and always releasable | AC-8.5 | #55; #10; #102 `r22_stubCriticThrowingGivesCriticUnavailableAndReservationStaysHeldAndCounted`; #49 `ecL_stuckHeldReservationHasNoExpiryAndCanAlwaysBeReleased`; #28 `r29_everyErrorStatusCarriesAnApiErrorBody` |
+| CF-06 | a confirm call that fails with a `message`; one without | the answer arrives | the server `message`, or "Could not confirm this reservation."; stock and reservations still reload | AC-8.6 | GAP AC-8.6 (component test) |
+| CF-07 | a cancelled job; a missing job; quantity below 1; negative available (service-level); notes with injection text | the default critic reviews | rejects when not HELD, job missing or not SCHEDULED, quantity below 1, available below 0; otherwise approves; never reads notes | AC-8.7 | #24 `ecC_cancelledJobCannotReserveHoldsStopCountingAndConfirmIsRejected`; #48 `ecK_injectionNotesOnAHeldReservationDoNotStopTheCriticRejectingACancelledJob`; #107 `xcheck_correctness_criticSourceNeverReadsNotes` |
+| CF-08 | a 4-unit hold of CAP-40UF (10 on hand) for job 1 | confirm, then `GET /api/parts/CAP-40UF` | `quantityOnHand` is still 10 and `available` is 6 | AC-8.8 | GAP AC-8.8 |
+
+## Conditional on open decision ADR-012 (T-04, HUMAN)
+
+| Id | Given | When | Then | ACs covered | Parity anchor |
+|---|---|---|---|---|---|
+| CF-IF-REPLICATE | T-04 records replicate | confirm answers 200 with status `REJECTED` | the screen shows "Confirmed reservation {id} ({quantity} x {sku})." exactly as for an approval, both lists reload and the row disappears from the list (a rejected row is not active) | AC-8.3, AC-10.6 | GAP AC-8.3; legacy `parts-reservation.component.ts:59-66` |
+| CF-IF-FIX | T-04 records fix | confirm answers 200 with status `REJECTED` and a `decisionReason` | the screen shows a rejection message built from `status` and `decisionReason`; the wording is NEEDS-EVIDENCE until the person supplies it; an approval still shows the "Confirmed reservation ..." text; the backend response is unchanged | AC-8.3, AC-8.1 | T-31 new test; ADR-012 |

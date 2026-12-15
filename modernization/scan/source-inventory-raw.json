@@ -1,0 +1,601 @@
+{
+  "ref": "legacy-frozen-v1",
+  "files": [
+    {
+      "file": "backend/pom.xml",
+      "language": "XML",
+      "kind": "build/config",
+      "lines": 48
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/controller/DispatchController.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 176
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/controller/JobController.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 42
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/controller/ReservationController.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 70
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/controller/TechnicianController.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 45
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/data/MockDataStore.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 98
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/ApiError.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 14
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/BookJobRequest.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 53
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/JobBoardRow.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 31
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/ReservationResult.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 55
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/ReserveItemRequest.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 23
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/dto/ReserveRequest.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 44
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/Job.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 51
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/JobStatus.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 7
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/Part.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 38
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/PartReservation.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 96
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/ReservationStatus.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 11
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/model/Technician.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 34
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/CriticUnavailableException.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 9
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/CriticVerdict.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 13
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/DefaultReservationCritic.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 41
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/InvalidBookingException.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 12
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/JobBoardService.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 39
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/PartService.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 347
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/ReservationCritic.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 13
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/service/TechnicianAvailabilityService.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 107
+    },
+    {
+      "file": "backend/src/main/java/com/serviceforge/ServiceForgeApplication.java",
+      "language": "Java",
+      "kind": "production",
+      "lines": 27
+    },
+    {
+      "file": "backend/src/main/resources/application.properties",
+      "language": "Properties",
+      "kind": "build/config",
+      "lines": 5
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/controller/Feature2ReservationApiTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 909
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/controller/Feature4LowStockApiTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 353
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/controller/Feature5DispatcherJobBoardApiTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 98
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/controller/ReleaseReservationTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 258
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/service/Feature2ReservationServiceTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 148
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/service/Feature4LowStockServiceTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 61
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/service/ReservationServiceSmokeTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 35
+    },
+    {
+      "file": "backend/src/test/java/com/serviceforge/service/TechnicianAvailabilityServiceTest.java",
+      "language": "Java",
+      "kind": "test",
+      "lines": 131
+    },
+    {
+      "file": "frontend/angular.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 60
+    },
+    {
+      "file": "frontend/karma.conf.js",
+      "language": "JavaScript",
+      "kind": "other",
+      "lines": 28
+    },
+    {
+      "file": "frontend/package-lock.json",
+      "language": "JSON",
+      "kind": "generated (lock file)",
+      "lines": 13167
+    },
+    {
+      "file": "frontend/package.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 36
+    },
+    {
+      "file": "frontend/src/app/app.component.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 3
+    },
+    {
+      "file": "frontend/src/app/app.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 25
+    },
+    {
+      "file": "frontend/src/app/app.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 10
+    },
+    {
+      "file": "frontend/src/app/app.module.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 41
+    },
+    {
+      "file": "frontend/src/app/dashboard/dashboard.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 23
+    },
+    {
+      "file": "frontend/src/app/dashboard/dashboard.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 8
+    },
+    {
+      "file": "frontend/src/app/how-it-works/how-it-works.component.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 62
+    },
+    {
+      "file": "frontend/src/app/how-it-works/how-it-works.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 259
+    },
+    {
+      "file": "frontend/src/app/how-it-works/how-it-works.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 25
+    },
+    {
+      "file": "frontend/src/app/job-board/job-board.component.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 5
+    },
+    {
+      "file": "frontend/src/app/job-board/job-board.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 57
+    },
+    {
+      "file": "frontend/src/app/job-board/job-board.component.spec.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 212
+    },
+    {
+      "file": "frontend/src/app/job-board/job-board.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 69
+    },
+    {
+      "file": "frontend/src/app/models/job-board.model.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 10
+    },
+    {
+      "file": "frontend/src/app/models/job.model.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 17
+    },
+    {
+      "file": "frontend/src/app/models/part.model.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 14
+    },
+    {
+      "file": "frontend/src/app/models/technician.model.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 5
+    },
+    {
+      "file": "frontend/src/app/parts-reservation/parts-reservation.component.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 38
+    },
+    {
+      "file": "frontend/src/app/parts-reservation/parts-reservation.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 74
+    },
+    {
+      "file": "frontend/src/app/parts-reservation/parts-reservation.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 102
+    },
+    {
+      "file": "frontend/src/app/services/job-board.service.spec.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 42
+    },
+    {
+      "file": "frontend/src/app/services/job-board.service.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 23
+    },
+    {
+      "file": "frontend/src/app/services/parts.service.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 33
+    },
+    {
+      "file": "frontend/src/app/services/technician.service.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 26
+    },
+    {
+      "file": "frontend/src/app/technician-calendar/technician-calendar.component.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 49
+    },
+    {
+      "file": "frontend/src/app/technician-calendar/technician-calendar.component.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 53
+    },
+    {
+      "file": "frontend/src/app/technician-calendar/technician-calendar.component.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 75
+    },
+    {
+      "file": "frontend/src/assets/how-it-works/01-home.png",
+      "language": "Other",
+      "kind": "other",
+      "lines": 545
+    },
+    {
+      "file": "frontend/src/assets/how-it-works/02-booking-error.png",
+      "language": "Other",
+      "kind": "other",
+      "lines": 641
+    },
+    {
+      "file": "frontend/src/assets/how-it-works/03-held.png",
+      "language": "Other",
+      "kind": "other",
+      "lines": 552
+    },
+    {
+      "file": "frontend/src/assets/how-it-works/04-confirmed.png",
+      "language": "Other",
+      "kind": "other",
+      "lines": 563
+    },
+    {
+      "file": "frontend/src/assets/how-it-works/05-error.png",
+      "language": "Other",
+      "kind": "other",
+      "lines": 547
+    },
+    {
+      "file": "frontend/src/environments/environment.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 4
+    },
+    {
+      "file": "frontend/src/index.html",
+      "language": "HTML",
+      "kind": "production",
+      "lines": 12
+    },
+    {
+      "file": "frontend/src/main.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 5
+    },
+    {
+      "file": "frontend/src/styles.css",
+      "language": "CSS",
+      "kind": "production",
+      "lines": 202
+    },
+    {
+      "file": "frontend/tsconfig.app.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 9
+    },
+    {
+      "file": "frontend/tsconfig.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 25
+    },
+    {
+      "file": "frontend/tsconfig.spec.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 8
+    },
+    {
+      "file": "mcp-server/.gitignore",
+      "language": "Other",
+      "kind": "other",
+      "lines": 2
+    },
+    {
+      "file": "mcp-server/package-lock.json",
+      "language": "JSON",
+      "kind": "generated (lock file)",
+      "lines": 1263
+    },
+    {
+      "file": "mcp-server/package.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 20
+    },
+    {
+      "file": "mcp-server/README.md",
+      "language": "Markdown",
+      "kind": "other",
+      "lines": 87
+    },
+    {
+      "file": "mcp-server/src/budget.test.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 86
+    },
+    {
+      "file": "mcp-server/src/budget.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 63
+    },
+    {
+      "file": "mcp-server/src/client.test.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 48
+    },
+    {
+      "file": "mcp-server/src/client.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 70
+    },
+    {
+      "file": "mcp-server/src/confirm.test.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 78
+    },
+    {
+      "file": "mcp-server/src/confirm.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 26
+    },
+    {
+      "file": "mcp-server/src/index.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 18
+    },
+    {
+      "file": "mcp-server/src/sanitize.test.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 118
+    },
+    {
+      "file": "mcp-server/src/sanitize.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 63
+    },
+    {
+      "file": "mcp-server/src/scope.test.ts",
+      "language": "TypeScript",
+      "kind": "test",
+      "lines": 43
+    },
+    {
+      "file": "mcp-server/src/scope.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 15
+    },
+    {
+      "file": "mcp-server/src/server.ts",
+      "language": "TypeScript",
+      "kind": "production",
+      "lines": 183
+    },
+    {
+      "file": "mcp-server/tsconfig.json",
+      "language": "JSON",
+      "kind": "build/config",
+      "lines": 13
+    }
+  ],
+  "outsideScope": {
+    ".claude-plugin": 1,
+    ".claude": 11,
+    ".github": 4,
+    ".gitignore": 1,
+    ".mcp.json": 1,
+    "AGENTS.md": 1,
+    "CLAUDE.md": 1,
+    "README.md": 1,
+    "docs": 6,
+    "memory_pipeline": 16,
+    "modernization": 36,
+    "pipeline": 37,
+    "plugins": 8,
+    "session-02": 1,
+    "session-03": 4,
+    "session-04": 1,
+    "session-05": 1,
+    "session-07": 1
+  }
+}

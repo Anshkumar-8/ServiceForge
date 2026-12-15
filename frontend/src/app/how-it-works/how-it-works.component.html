@@ -4,7 +4,7 @@
     <h2 class="hw-title">From a click in the browser to a rule in the server</h2>
     <p class="hw-sub">A field service platform. Dispatchers see which technician is free and book jobs, and they hold, confirm and release spare parts for those jobs. This page walks through every moving part with pictures.</p>
     <nav class="hw-nav" aria-label="On this page">
-      <a href="#map" (click)="scrollTo('map', $event)">1 · System map</a><a href="#screens" (click)="scrollTo('screens', $event)">2 · The screens</a><a href="#booking" (click)="scrollTo('booking', $event)">3 · Booking a job</a><a href="#parts" (click)="scrollTo('parts', $event)">4 · Reserving parts</a><a href="#api" (click)="scrollTo('api', $event)">5 · API</a><a href="#ai" (click)="scrollTo('ai', $event)">6 · AI layer</a><a href="#built" (click)="scrollTo('built', $event)">7 · How it was built</a><a href="#demo" (click)="scrollTo('demo', $event)">8 · Demo script</a>
+      <a href="#map" (click)="scrollTo('map', $event)">1 · System map</a><a href="#screens" (click)="scrollTo('screens', $event)">2 · The screens</a><a href="#booking" (click)="scrollTo('booking', $event)">3 · Booking a job</a><a href="#parts" (click)="scrollTo('parts', $event)">4 · Reserving parts</a><a href="#api" (click)="scrollTo('api', $event)">5 · API</a><a href="#ai" (click)="scrollTo('ai', $event)">6 · AI layer</a><a href="#built" (click)="scrollTo('built', $event)">7 · How it was built</a><a href="#modernization" (click)="scrollTo('modernization', $event)">8 · Modernization</a><a href="#demo" (click)="scrollTo('demo', $event)">9 · Demo script</a>
     </nav>
   </div>
 <section id="map">
@@ -176,7 +176,7 @@
 <section id="built">
   <p class="hkick">7 · How it was built</p>
   <h2>Ten days, one pipeline</h2>
-  <p class="lead">Each feature goes through the same stages. Each stage writes a file; the next one reads it. Humans own the three yellow gates.</p>
+  <p class="lead">Each feature moves through defined stages, with artifacts passed forward. Spec and design approval are human checkpoints; Review is a recommendation, and merge requires explicit human approval.</p>
   <div class="hcard">
   <svg viewBox="0 0 1040 130" role="img" aria-label="Pipeline stages">
     <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b6b7c"/></marker></defs>
@@ -186,7 +186,7 @@
       <rect x="300" y="30" width="120" height="60" rx="12" fill="#fdf0dc" stroke="#d97706" stroke-width="2"/><text x="360" y="58">Design</text><text x="360" y="76" font-size="11" font-weight="400" fill="#5b6b7c">design gate</text>
       <rect x="450" y="30" width="120" height="60" rx="12" fill="#fff" stroke="#11304f"/><text x="510" y="65">Developer</text>
       <rect x="600" y="30" width="110" height="60" rx="12" fill="#fff" stroke="#11304f"/><text x="655" y="65">Tester</text>
-      <rect x="740" y="30" width="120" height="60" rx="12" fill="#fdf0dc" stroke="#d97706" stroke-width="2"/><text x="800" y="58">Review</text><text x="800" y="76" font-size="11" font-weight="400" fill="#5b6b7c">Ship gate</text>
+      <rect x="740" y="30" width="120" height="60" rx="12" fill="#fff" stroke="#11304f"/><text x="800" y="58">Review</text><text x="800" y="76" font-size="11" font-weight="400" fill="#5b6b7c">recommendation</text>
       <rect x="890" y="30" width="140" height="60" rx="12" fill="#fff" stroke="#11304f"/><text x="960" y="65">Memory write</text>
     </g>
     <g stroke="#5b6b7c" stroke-width="2" marker-end="url(#ar3)"><path d="M130 60H158"/><path d="M270 60H298"/><path d="M420 60H448"/><path d="M570 60H598"/><path d="M710 60H738"/><path d="M860 60H888"/></g>
@@ -203,8 +203,42 @@
   </div>
 </section>
 
+<section id="modernization">
+  <p class="hkick">8 · Modernization engineering</p>
+  <h2>Understand the current system, then design its target</h2>
+  <p class="lead">Modernization is split into reverse engineering (E1), which builds evidence about the system we have, and target engineering (E2), which turns that evidence into an approved design and an actionable delivery plan.</p>
+  <div class="grid2">
+    <div class="hcard">
+      <p class="phase-label">E1 · Reverse engineering</p>
+      <h3>Discover and describe the existing system</h3>
+      <div class="hstep"><span class="n">1</span><p><b>Scan:</b> inventory source files and technologies, map dependencies, and capture security, non-functional, and compliance baselines.</p></div>
+      <div class="hstep"><span class="n">2</span><p><b>Analyse:</b> identify domain concepts, bounded contexts, business rules, code relationships, dead-code candidates, and test coverage.</p></div>
+      <div class="hstep"><span class="n">3</span><p><b>Specify:</b> make functional requirements and acceptance criteria explicit, and record the modernization scope.</p></div>
+      <div class="hstep"><span class="n">4</span><p><b>Document:</b> describe the as-is architecture and establish the test/regression baseline, including known gaps.</p></div>
+      <p class="cap">Evidence lives under <code>modernization/scan/</code>, <code>analyse/</code>, <code>specify/</code>, and <code>document/</code>.</p>
+    </div>
+    <div class="hcard">
+      <p class="phase-label">E2 · Target engineering</p>
+      <h3>Design and prepare the future system</h3>
+      <div class="hstep"><span class="n">1</span><p><b>Target architecture:</b> describe the proposed system and record decisions in the target architecture, C4 views, and ADR log.</p></div>
+      <div class="hstep"><span class="n">2</span><p><b>Modernization plan:</b> route modules by complexity, sequence the work, and track tasks, risks, and estimates.</p></div>
+      <div class="hstep"><span class="n">3</span><p><b>Stories and designs:</b> map user stories and acceptance criteria to low-level designs and behavioral scenarios.</p></div>
+      <div class="hstep"><span class="n">4</span><p><b>Test and trace:</b> define the target test strategy and check coverage and links from requirements through implementation tasks to tests.</p></div>
+      <p class="cap">These E2 artifacts are design and planning; they do not by themselves mean the modernization has been implemented.</p>
+    </div>
+  </div>
+  <div class="hcard">
+    <p class="phase-label">Human checkpoints and safe recovery</p>
+    <div class="grid3">
+      <div class="intervention-card"><b>Approval gates</b><p>People review the feature spec before design, approve the design before development, and authorize the final PR merge after review comments and required checks are resolved.</p></div>
+      <div class="intervention-card"><b>Pause instead of guessing</b><p>Stop and ask for human input when requirements conflict, evidence is missing, the output does not match its input, or safe recovery is unclear. Keep the flow open while blocked.</p></div>
+      <div class="intervention-card"><b>Failure and retry behavior</b><p>Failed tests or review findings return to implementation for a fix. The feature pipeline does not currently define a global two- or three-attempt cap. The separate MCP dispatcher stops the same exact tool call after 3 failed attempts and asks the dispatcher what to do next.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="demo">
-  <p class="hkick">8 · Show time</p>
+  <p class="hkick">9 · Show time</p>
   <h2>A two-minute live demo that works</h2>
   <div class="hcard">
     <div class="hstep"><span class="n">1</span><p>Open <code>http://localhost:4200</code>. Point at the three technicians and the stock bars. <i>Say:</i> "Everything you see is calculated by the server."</p></div>
