@@ -5,7 +5,7 @@ Two deliberate actions and one guard, packaged as one installable unit.
 | Component | Path | What it does |
 |---|---|---|
 | Skill `create-pr` | `skills/create-pr/SKILL.md` | Opens and verifies a **draft** PR through the GitHub MCP server when invoked by orchestration after its gates pass. Refuses on `No-Ship`. Never merges or pushes. |
-| Agent `pr-review-agent` | `agents/pr-review-agent.md` | Invoked by orchestration to review a PR by number: read with `pull_request_read`, create/submit with `pull_request_review_write`, anchor checklist-traced inline comments with `add_comment_to_pending_review`, then verify and return GitHub links. |
+| Agent `pr-review-agent` | `agents/pr-review-agent.agent.md` | Invoked by orchestration to review a PR by number: read with `pull_request_read`, create/submit with `pull_request_review_write`, anchor checklist-traced inline comments with `add_comment_to_pending_review`, then verify and return GitHub links. |
 | Skill `review-checklist` | `skills/review-checklist/SKILL.md` | The five-area checklist the agent judges against. ServiceForge-specific text; replace the items for another project. |
 | Hook | `hooks/hooks.json`, `scripts/secrets-scan-hook.mjs` | PreToolUse on `Edit` and `Write`: blocks content that matches a secret pattern (exit 2). Logs to `.claude/hook-logs/` in the consuming project. |
 | MCP | `.mcp.json` | The official GitHub MCP server. Claude Code reads the token from `GITHUB_PERSONAL_ACCESS_TOKEN`; no value is stored in the plugin. Copilot uses the workspace-root `.mcp.json` and the IDE's GitHub OAuth authorization. |
