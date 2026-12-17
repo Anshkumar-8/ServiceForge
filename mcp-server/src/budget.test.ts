@@ -47,9 +47,9 @@ test("soft warning fires once at 80%, on the warn channel only", () => {
 test("hard stop: call 101 of 100 is refused and never reaches the backend", async () => {
   stub(200, []);
   const client = await connect(new CallBudget(100, () => {}));
-  for (let i = 0; i < 100; i++) await client.callTool({ name: "get_jobs", arguments: {} });
+  for (let i = 0; i < 100; i++) await client.callTool({ name: "list_reservations", arguments: {} });
   assert.equal(fetchCount, 100);
-  const r = await client.callTool({ name: "get_jobs", arguments: {} });
+  const r = await client.callTool({ name: "list_reservations", arguments: {} });
   assert.equal(r.isError, true);
   assert.match(textOf(r), /Call budget used \(100 calls/);
   assert.equal(fetchCount, 100);

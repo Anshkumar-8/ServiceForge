@@ -30,14 +30,14 @@ test("unknown scope throws instead of granting write access", () => {
   assert.throws(() => parseScope("write"), /invalid SERVICEFORGE_SCOPE/);
 });
 
-test("read scope exposes 4 read-only tools and no write tool", async () => {
+test("read scope is the B3 surface: 3 read-only tools and no write tool", async () => {
   const names = await toolNames("read");
-  assert.deepEqual(names, ["get_jobs", "get_part_stock", "get_technician_availability", "list_reservations"]);
+  assert.deepEqual(names, ["get_jobs", "get_part_stock", "get_technician_availability"]);
   for (const w of WRITE_TOOLS) assert.ok(!names.includes(w), `${w} must not be registered in read scope`);
+  assert.ok(!names.includes("list_reservations"));
 });
 
-test("dispatch scope exposes all 6 tools", async () => {
+test("dispatch scope is the write surface only: list_reservations, reserve_part, release_part", async () => {
   const names = await toolNames("dispatch");
-  assert.equal(names.length, 6);
-  for (const w of WRITE_TOOLS) assert.ok(names.includes(w));
+  assert.deepEqual(names, ["list_reservations", "release_part", "reserve_part"]);
 });

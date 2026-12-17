@@ -6,7 +6,7 @@ Target: **Claude Code** (v2.1.322). Copilot in VS Code is not covered and not cl
 | Deliverable | State |
 |---|---|
 | `create-pr` mechanism (skill) | Built: `plugins/review-tools/skills/create-pr/SKILL.md`. Not yet run against GitHub. |
-| PR review agent | Built: `plugins/review-tools/agents/pr-review-agent.md`. Not yet run against GitHub. |
+| PR review agent | Built: `plugins/review-tools/agents/pr-review-agent.agent.md`. Not yet run against GitHub. |
 | Draft PR with one submitted inline review | **Not done.** Needs `GITHUB_PERSONAL_ACCESS_TOKEN` and a human "yes" to create a remote PR. |
 | Plugin source and manifest | Built and validated. |
 | Clean install | Done on a throwaway project (below). |

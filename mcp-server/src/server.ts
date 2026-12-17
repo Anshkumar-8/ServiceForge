@@ -4,6 +4,8 @@ import { callBackend, ToolError } from "./client.js";
 import type { Scope } from "./scope.js";
 import { requireConfirmation, type ToolResult } from "./confirm.js";
 import { CallBudget } from "./budget.js";
+import { registerBriefAndCatalog } from "./resources.js";
+import { registerPrepJobDispatchPrompt } from "./prompts.js";
 import { cleanError, cleanValue, DATA_HEADER } from "./sanitize.js";
 
 // stdout is the MCP channel on stdio. Never console.log here; use console.error for diagnostics.
@@ -38,84 +40,91 @@ const isoLocal = z
   .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$/, "use ISO local date-time, e.g. 2026-12-02T14:00:00");
 
 /**
- * Guardrail 5 (scope limits): in "read" scope the write tools are never registered,
- * so the model cannot call them at all. "dispatch" scope adds reserve_part and release_part.
+ * B3 surface vs write surface (also guardrail 5, scope limits). One server process exposes ONE surface:
+ *   read     (default) the B3 surface: 3 read-only tools, 2 resources, 1 prompt. No write tool exists here.
+ *   dispatch the write surface: list_reservations (to find an id), reserve_part and release_part. Nothing else.
+ * The model cannot call a tool that is not registered.
  */
 export function createServer(scope: Scope, budget: CallBudget = new CallBudget()): McpServer {
   const server = new McpServer({ name: "serviceforge-dispatch", version: "0.1.0" });
   const guarded = (tool: string, args: unknown, fn: () => Promise<unknown>) =>
     run(budget, `${tool}:${JSON.stringify(args)}`, fn);
 
-  server.registerTool(
-    "get_jobs",
-    {
-      title: "List jobs",
-      description:
-        "Use first when the dispatcher mentions a job (by customer or time) and you need its numeric id, window, assigned technician or status. " +
-        "Returns all jobs. Read-only. Do not use it to check technician freedom (use get_technician_availability) or stock (use get_part_stock).",
-      inputSchema: {},
-    },
-    async () => guarded("get_jobs", {}, () => callBackend("/api/jobs"))
-  );
-
-  server.registerTool(
-    "get_technician_availability",
-    {
-      title: "Check technician availability",
-      description:
-        "Use when the dispatcher asks whether a technician can take a job in a time window. Input is a numeric technicianId and an ISO start and end. " +
-        "Applies ServiceForge's 45-minute travel buffer around the technician's other non-cancelled jobs, so 'available: false' can mean a job ends within 45 minutes of the window. " +
-        "Read-only; it does not book anything. Get technician ids from the job list (technicianId field).",
-      inputSchema: {
-        technicianId: z.number().int().positive().describe("Numeric technician id, e.g. 1"),
-        start: isoLocal.describe("Window start, ISO local date-time, e.g. 2026-12-02T14:00:00"),
-        end: isoLocal.describe("Window end, ISO local date-time, after start"),
+  if (scope === "read") {
+    server.registerTool(
+      "get_jobs",
+      {
+        title: "List jobs",
+        description:
+          "Use first when the dispatcher mentions a job (by customer or time) and you need its numeric id, window, assigned technician or status. " +
+          "Returns all jobs. Read-only. Do not use it to check technician freedom (use get_technician_availability) or stock (use get_part_stock).",
+        inputSchema: {},
       },
-    },
-    async ({ technicianId, start, end }) =>
-      guarded("get_technician_availability", { technicianId, start, end }, () =>
-        callBackend(
-          `/api/technicians/${technicianId}/availability?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`
+      async () => guarded("get_jobs", {}, () => callBackend("/api/jobs"))
+    );
+
+    server.registerTool(
+      "get_technician_availability",
+      {
+        title: "Check technician availability",
+        description:
+          "Use when the dispatcher asks whether a technician can take a job in a time window. Input is a numeric technicianId and an ISO start and end. " +
+          "Applies ServiceForge's 45-minute travel buffer around the technician's other non-cancelled jobs, so 'available: false' can mean a job ends within 45 minutes of the window. " +
+          "Read-only; it does not book anything. Get technician ids from the job list (technicianId field).",
+        inputSchema: {
+          technicianId: z.number().int().positive().describe("Numeric technician id, e.g. 1"),
+          start: isoLocal.describe("Window start, ISO local date-time, e.g. 2026-12-02T14:00:00"),
+          end: isoLocal.describe("Window end, ISO local date-time, after start"),
+        },
+      },
+      async ({ technicianId, start, end }) =>
+        guarded("get_technician_availability", { technicianId, start, end }, () =>
+          callBackend(
+            `/api/technicians/${technicianId}/availability?start=${encodeURIComponent(start)}&end=${encodeURIComponent(end)}`
+          )
         )
-      )
-  );
+    );
 
-  server.registerTool(
-    "get_part_stock",
-    {
-      title: "Check part stock",
-      description:
-        "Use when the dispatcher asks whether a part can be committed to a job, or how many are left after existing reservations. " +
-        "Input is a sku (for example CMP-CLUTCH), not a free-text name. If you only have a part name, call this with no sku to list every part with its sku and available quantity first. " +
-        "Read-only. Returns quantityOnHand and available (on hand minus current reservations).",
-      inputSchema: {
-        sku: z.string().trim().min(1).optional().describe("Part sku, e.g. CMP-CLUTCH. Omit to list all parts."),
+    server.registerTool(
+      "get_part_stock",
+      {
+        title: "Check part stock",
+        description:
+          "Use when the dispatcher asks whether a part can be committed to a job, or how many are left after existing reservations. " +
+          "Input is a sku (for example CMP-CLUTCH), not a free-text name. If you only have a part name, call this with no sku to list every part with its sku and available quantity first. " +
+          "Read-only. Returns quantityOnHand and available (on hand minus current reservations).",
+        inputSchema: {
+          sku: z.string().trim().min(1).optional().describe("Part sku, e.g. CMP-CLUTCH. Omit to list all parts."),
+        },
       },
-    },
-    async ({ sku }) => guarded("get_part_stock", { sku }, () => callBackend(sku ? `/api/parts/${encodeURIComponent(sku)}` : "/api/parts"))
-  );
+      async ({ sku }) => guarded("get_part_stock", { sku }, () => callBackend(sku ? `/api/parts/${encodeURIComponent(sku)}` : "/api/parts"))
+    );
 
-  server.registerTool(
-    "list_reservations",
-    {
-      title: "List part reservations",
-      description:
-        "Use when the dispatcher wants to see current part reservations, or you need a reservation id before release_part. " +
-        "Optional filters: sku and numeric jobId. Returns id, sku, jobId and quantity for each reservation, in creation order. Read-only.",
-      inputSchema: {
-        sku: z.string().trim().min(1).optional().describe("Only reservations for this sku, e.g. FLT-16"),
-        jobId: z.number().int().positive().optional().describe("Only reservations for this job id"),
-      },
-    },
-    async ({ sku, jobId }) => {
-      const qs: string[] = [];
-      if (sku) qs.push(`sku=${encodeURIComponent(sku)}`);
-      if (jobId !== undefined) qs.push(`jobId=${jobId}`);
-      return guarded("list_reservations", { sku, jobId }, () => callBackend(`/api/reservations${qs.length ? "?" + qs.join("&") : ""}`));
-    }
-  );
+    registerBriefAndCatalog(server, budget);
+    registerPrepJobDispatchPrompt(server);
+  }
 
   if (scope === "dispatch") {
+    server.registerTool(
+      "list_reservations",
+      {
+        title: "List part reservations",
+        description:
+          "Use when the dispatcher wants to see current part reservations, or you need a reservation id before release_part. " +
+          "Optional filters: sku and numeric jobId. Returns id, sku, jobId and quantity for each reservation, in creation order. Read-only.",
+        inputSchema: {
+          sku: z.string().trim().min(1).optional().describe("Only reservations for this sku, e.g. FLT-16"),
+          jobId: z.number().int().positive().optional().describe("Only reservations for this job id"),
+        },
+      },
+      async ({ sku, jobId }) => {
+        const qs: string[] = [];
+        if (sku) qs.push(`sku=${encodeURIComponent(sku)}`);
+        if (jobId !== undefined) qs.push(`jobId=${jobId}`);
+        return guarded("list_reservations", { sku, jobId }, () => callBackend(`/api/reservations${qs.length ? "?" + qs.join("&") : ""}`));
+      }
+    );
+
     server.registerTool(
       "reserve_part",
       {

@@ -10,8 +10,8 @@ It is a *client of ServiceForge* (`http://localhost:8080`); it does not change t
 
 | Scope | Tools registered |
 |---|---|
-| `read` (default) | `get_jobs`, `get_technician_availability`, `get_part_stock`, `list_reservations` |
-| `dispatch` | the four above plus `reserve_part` and `release_part` |
+| `read` (default) | **the B3 surface**: tools `get_jobs`, `get_technician_availability`, `get_part_stock`; resources `serviceforge://catalog/parts` and `serviceforge://session/dispatch-brief`; prompt `prep-job-dispatch`. No write tool exists |
+| `dispatch` | **the write surface only**: `list_reservations` (to find an id), `reserve_part`, `release_part`. No other tool, resource or prompt |
 
 An unset value means `read`. An unknown value stops the server at startup; it never falls back to write access.
 In read scope the write tools are not registered, so the model cannot call them.
@@ -38,7 +38,15 @@ In read scope the write tools are not registered, so the model cannot call them.
 | `reserve_part` | Dispatcher **confirmed** holding stock for a job (`dispatch` scope only) | **writes** | `POST /api/parts/{sku}/reservations` |
 | `release_part` | Dispatcher **confirmed** releasing a reservation (`dispatch` scope only) | **writes** | `DELETE /api/reservations/{id}` |
 
-Not built yet: the two resources and the `prep-job-dispatch` prompt from the home task.
+## Resources and prompt (read scope)
+
+| Primitive | Name | What it gives | Notes |
+|---|---|---|---|
+| Resource | `serviceforge://catalog/parts` | sku, name, quantityOnHand for every part | from `GET /api/parts` |
+| Resource | `serviceforge://session/dispatch-brief` | open (SCHEDULED) jobs starting from 12:00 today, with technicianId and their reservations | under 2048 bytes, rows are dropped and `truncated: true` is set if it would be larger; tested |
+| Prompt | `prep-job-dispatch` (`jobId`) | workflow text: read brief, check availability, pick part (HVAC heuristic lives here), check stock, ask the dispatcher, then reserve through the write server | no side effects, not a tool |
+
+**Approved deviation (mentor confirmed):** the Day 6 table lists `reserve_part_for_job` as the third tool. Writes were moved out of B3 as asked, so the third B3 tool is the read-only `get_jobs` (job ids are numeric and must be looked up). `list_reservations` moved to the write surface because its only purpose is finding an id for `release_part`.
 
 Errors are returned as short, actionable text (for example `insufficient stock for CMP-CLUTCH: requested 2, available 0`,
 `unknown sku 'CMP-XX'; known skus are ...`, `ServiceForge at localhost:8080 did not respond; is mvn spring-boot:run up?`).

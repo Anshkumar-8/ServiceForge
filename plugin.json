@@ -1,0 +1,10 @@
+{
+  "name": "review-tools",
+  "description": "Deliberate draft-PR creation and checklist-traced PR review through the official GitHub MCP server, with a secrets-scan guard on file writes.",
+  "version": "0.1.0",
+  "author": { "name": "Anshkumar-8" },
+  "keywords": ["pull-request", "code-review", "github-mcp"],
+  "skills": ["plugins/review-tools/skills/create-pr", "plugins/review-tools/skills/review-checklist"],
+  "agents": ["plugins/review-tools/agents"],
+  "mcpServers": "plugins/review-tools/.mcp.json"
+}
