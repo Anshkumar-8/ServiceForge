@@ -7,7 +7,7 @@ Target: **Claude Code** (v2.1.322). Copilot in VS Code is not covered and not cl
 |---|---|
 | `create-pr` mechanism (skill) | Built: `plugins/review-tools/skills/create-pr/SKILL.md`. Not yet run against GitHub. |
 | PR review agent | Built: `plugins/review-tools/agents/pr-review-agent.agent.md`. Not yet run against GitHub. |
-| Draft PR with one submitted inline review | **Not done.** Needs `GITHUB_PERSONAL_ACCESS_TOKEN` and a human "yes" to create a remote PR. |
+| Draft PR with one submitted inline review | **Done on 2026-12-17** through the GitHub REST API (not the plugin's MCP tools; the MCP server was not started with a token). Draft PR: https://github.com/Anshkumar-8/ServiceForge/pull/20. Submitted review: https://github.com/Anshkumar-8/ServiceForge/pull/20#pullrequestreview-6393591180. Inline comment starting `DES-5.1`: https://github.com/Anshkumar-8/ServiceForge/pull/20#discussion_r4963965710 |
 | Plugin source and manifest | Built and validated. |
 | Clean install | Done on a throwaway project (below). |
 | README and AI-use log | `plugins/review-tools/README.md` and the log below. |
